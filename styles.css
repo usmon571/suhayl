@@ -135,3 +135,16 @@ textarea { font-size: 1.35rem; line-height: 2; resize: vertical; } .count { colo
   .text { font-size: 1.38rem; } .tools { flex-wrap: wrap; gap: 0 16px; } .sides { gap: 14px; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .suhail path { animation: none; } }
+
+/* Mock exam, writing check, backup */
+.mock .dots { margin: 0 0 24px; justify-content: flex-start; } .mock .title { font-size: 1.6rem; margin: 24px 0 8px; text-align: right; } .mock .text { font-size: 1.35rem; margin-top: 10px; }
+.mitem { display: grid; grid-template-columns: 34px 1fr; gap: 12px; padding: 18px 0; border-bottom: 1px solid var(--line); } .num { font-variant-numeric: tabular-nums; padding-top: 4px; }
+.mq { font-size: 1.3rem; line-height: 1.9; text-align: right; margin-bottom: 8px; } .mitem select { font-size: 1.15rem; }
+.picks { display: grid; gap: 6px; } .picks label { display: flex; gap: 12px; align-items: center; padding: 6px 14px 8px; background: var(--card); border: 1px solid #b4bdd2; border-radius: 10px; font-size: 1.22rem; cursor: pointer; }
+.picks label:has(:checked) { border-color: var(--night); background: #e9edf8; } .picks input { width: 20px; height: 20px; flex: none; accent-color: var(--night); }
+.bank { list-style: none; margin: 18px 0; padding: 14px 20px; background: var(--tint); border-radius: 10px; font-size: 1.2rem; line-height: 1.9; } .bank b { font: 600 .9rem var(--body); margin-left: 6px; }
+.play.small { padding: 10px 22px 10px 16px; font-size: 1rem; gap: 10px; margin-top: 24px; } .script { border-bottom: 1px solid var(--line); padding: 8px 0 14px; }
+.checks { list-style: none; padding: 0; margin: 12px 0; display: grid; gap: 6px; } .checks li { padding: 8px 14px; border-radius: 8px; background: var(--good-bg); } .checks .no { background: var(--bad-bg); }
+.backup { margin-top: 48px; padding-top: 28px; border-top: 1px solid var(--line); display: grid; gap: 10px; } .backup .foot { justify-content: flex-start; margin-top: 6px; } .backup label { cursor: pointer; } .backup label:focus-within { outline: 3px solid #d98a5f; outline-offset: 3px; }
+.wclock { display: flex; gap: 16px; align-items: center; } .wclock time { font-weight: 600; font-size: 1.25rem; font-variant-numeric: tabular-nums; } .exam p + p { margin-top: 18px; }
+.backup label { position: relative; } .backup label input.vh[type=file] { width: 1px; padding: 0; border: 0; }

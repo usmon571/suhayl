@@ -328,6 +328,169 @@ const SETS = [
     ]
   },
 
+  {
+    id: "s9", type: "read", level: "B1", theme: "islom", title: "Abdurrahmon ibn Avf bozorda", src: "Sahihi Buxoriy, 2048 va 3780",
+    text: "هَاجَرَ عَبْدُ الرَّحْمَنِ بْنُ عَوْفٍ رَضِيَ اللهُ عَنْهُ إِلَى المَدِينَةِ، فَآخَى النَّبِيُّ ﷺ بَيْنَهُ وَبَيْنَ سَعْدِ بْنِ الرَّبِيعِ. كَانَ سَعْدٌ مِنْ أَغْنَى الأَنْصَارِ، فَعَرَضَ عَلَى أَخِيهِ نِصْفَ مَالِهِ. شَكَرَهُ عَبْدُ الرَّحْمَنِ وَدَعَا لَهُ بِالبَرَكَةِ، ثُمَّ سَأَلَ: أَيْنَ السُّوقُ؟ فَدَلُّوهُ عَلَى سُوقِ بَنِي قَيْنُقَاعَ. ذَهَبَ إِلَيْهَا فِي الصَّبَاحِ، وَبَاعَ وَاشْتَرَى، وَعَادَ وَمَعَهُ شَيْءٌ مِنَ الجُبْنِ وَالسَّمْنِ. وَظَلَّ يَذْهَبُ كُلَّ يَوْمٍ حَتَّى كَسَبَ مَالًا وَتَزَوَّجَ. فَقَالَ لَهُ النَّبِيُّ ﷺ: أَوْلِمْ وَلَوْ بِشَاةٍ.",
+    gloss: {
+      "فآخى": ["shunda birodar qildi", "أ خ و"], "أغنى": ["eng boy", "غ ن ي"], "فعرض": ["shunda taklif qildi", "ع ر ض"], "فدلوه": ["shunda unga ko‘rsatdilar", "د ل ل"],
+      "والسمن": ["va sariyog‘", "س م ن"], "كسب": ["ishlab topdi", "ك س ب"], "أولم": ["to‘y oshi ber", "و ل م"], "بشاة": ["bitta qo‘y bilan", "ش و ه"]
+    },
+    questions: [
+      { id: "s9a", q: "ماذا عرض سعد على عبد الرحمن؟", o: ["عملًا في السوق", "نصف ماله", "شاة للوليمة", "بيتًا قرب المسجد"], a: 1, why: [
+        "Ishni Abdurrahmonning o‘zi topgan.",
+        "To‘g‘ri. فعرض على أخيه نصف ماله. عرض على — «...ga taklif qildi».",
+        "Qo‘y haqidagi gap Nabiy ﷺ ning so‘zlarida, to‘ydan keyin.",
+        "Uy matnda aytilmagan."] },
+      { id: "s9b", q: "كيف كان رد عبد الرحمن؟", o: ["قبل المال كله", "غضب من العرض", "طلب مالًا أكثر", "شكره وسأل عن السوق"], a: 3, why: [
+        "Olmadi, o‘zi ishlashni tanladi.",
+        "Aksincha, minnatdor bo‘lib duo qildi: دعا له بالبركة.",
+        "Bunday iltimos yo‘q.",
+        "To‘g‘ri. شكره ... ثم سأل: أين السوق؟ — tayyor moldan ko‘ra mehnatni afzal ko‘rdi."] },
+      { id: "s9c", q: "ما معنى «ظل يذهب كل يوم»؟", o: ["استمر في الذهاب", "توقف عن الذهاب", "نسي الذهاب", "ذهب مرة واحدة"], a: 0, why: [
+        "To‘g‘ri. ظل + muzori’ — «davom etdi». استمر في shu ma’noni beradi.",
+        "توقف — «to‘xtadi», ya’ni teskarisi.",
+        "Unutish haqida gap yo‘q.",
+        "كل يوم («har kuni») bunga zid."] },
+      { id: "s9d", q: "«تزوج عبد الرحمن قبل الهجرة.»", o: ["صحيح", "خطأ", "غير مذكور"], a: 2, why: [
+        "Matnda faqat Madinadagi nikoh aytilgan.",
+        "Rad etadigan gap ham yo‘q: hijratgacha bo‘lgan hayoti haqida matn jim.",
+        "To‘g‘ri. Matn faqat hijratdan keyingi nikohni aytadi, avvalgisi haqida ma’lumot bermaydi."] }
+    ]
+  },
+  {
+    id: "s10", type: "read", level: "B1", theme: "islom", title: "Mehmon va o‘chirilgan chiroq", src: "Sahihi Buxoriy, 3798. Oyat: Hashr surasi, 9",
+    text: "جَاءَ رَجُلٌ جَائِعٌ إِلَى النَّبِيِّ ﷺ، وَلَمْ يَكُنْ فِي بُيُوتِهِ إِلَّا المَاءُ. فَسَأَلَ أَصْحَابَهُ: مَنْ يُضِيفُ هَذَا؟ فَقَالَ رَجُلٌ مِنَ الأَنْصَارِ: أَنَا. وَأَخَذَ الضَّيْفَ إِلَى بَيْتِهِ. قَالَتْ زَوْجَتُهُ: لَيْسَ عِنْدَنَا إِلَّا طَعَامُ الأَطْفَالِ. فَنَوَّمَتِ الأَطْفَالَ وَقَدَّمَتِ الطَّعَامَ، ثُمَّ أَطْفَأَتِ السِّرَاجَ كَأَنَّهَا تُصْلِحُهُ. وَجَلَسَ الزَّوْجَانِ مَعَ الضَّيْفِ فِي الظَّلَامِ يَتَظَاهَرَانِ بِالأَكْلِ، وَبَاتَا جَائِعَيْنِ. وَفِي هَذَا نَزَلَتْ آيَةٌ تَمْدَحُ الَّذِينَ يُفَضِّلُونَ غَيْرَهُمْ عَلَى أَنْفُسِهِمْ.",
+    gloss: {
+      "جائع": ["och", "ج و ع"], "يضيف": ["mehmon qiladi", "ض ي ف"], "فنومت": ["shunda uxlatdi", "ن و م"], "أطفأت": ["o‘chirdi", "ط ف أ"],
+      "السراج": ["chiroq", "س ر ج"], "يتظاهران": ["o‘zini ... qilib ko‘rsatadilar (ikkisi)", "ظ ه ر"], "وباتا": ["va tunni o‘tkazdilar (ikkisi)", "ب ي ت"], "تمدح": ["maqtaydi", "م د ح"]
+    },
+    questions: [
+      { id: "s10a", q: "لماذا أطفأت المرأة السراج؟", o: ["لأنه كان مكسورًا", "لينام الضيف", "حتى لا يعرف الضيف أنهما لا يأكلان", "لتوفر الزيت"], a: 2, why: [
+        "Buzilmagan: كأنها تصلحه — «go‘yo tuzatayotgandek».",
+        "Mehmon ovqatlanayotgan edi.",
+        "To‘g‘ri. Qorong‘ida er-xotin o‘zini ovqat yeyayotgandek ko‘rsatgan: يتظاهران بالأكل.",
+        "Yog‘ tejash haqida gap yo‘q."] },
+      { id: "s10b", q: "ماذا كان في البيت من الطعام؟", o: ["طعام الأطفال فقط", "طعام كثير", "ماء فقط", "طعام اشتراه الرجل"], a: 0, why: [
+        "To‘g‘ri. ليس عندنا إلا طعام الأطفال. ليس ... إلا — «faqat».",
+        "Aksincha, juda oz edi.",
+        "Faqat suv Nabiy ﷺ ning uylarida edi.",
+        "Sotib olgani aytilmagan."] },
+      { id: "s10c", q: "كيف قضى الزوجان الليلة؟", o: ["عند الجيران", "في المسجد", "مع أطفالهما في السوق", "دون عشاء"], a: 3, why: [
+        "Qo‘shnilar tilga olinmagan.",
+        "Voqea uyda bo‘lgan.",
+        "Bolalar uxlagan edi.",
+        "To‘g‘ri. باتا جائعين — «och holda tunadilar» = دون عشاء."] },
+      { id: "s10d", q: "«يذكر النص اسم الضيف.»", o: ["صحيح", "خطأ", "غير مذكور"], a: 1, why: [
+        "Matnda faqat رجل («bir kishi») deyilgan.",
+        "To‘g‘ri. Ism aytilmagan: رجل nakra holatda, ya’ni noma’lum kishi.",
+        "Gap matnning o‘zi haqida: unda ism yo‘qligi ko‘rinib turibdi."] }
+    ]
+  },
+  {
+    id: "s11", type: "read", level: "B2", theme: "islom", title: "Abu Hurayra va bir kosa sut", src: "Sahihi Buxoriy, 6452",
+    text: "كَانَ أَبُو هُرَيْرَةَ رَضِيَ اللهُ عَنْهُ مِنْ أَهْلِ الصُّفَّةِ، وَهُمْ فُقَرَاءُ لَا أَهْلَ لَهُمْ وَلَا مَالَ. وَذَاتَ يَوْمٍ اشْتَدَّ بِهِ الجُوعُ فَجَلَسَ فِي الطَّرِيقِ. مَرَّ بِهِ أَبُو بَكْرٍ ثُمَّ عُمَرُ، فَسَأَلَ كُلًّا مِنْهُمَا عَنْ آيَةٍ، وَلَمْ يَكُنْ يُرِيدُ الجَوَابَ، بَلْ كَانَ يَرْجُو أَنْ يُدْعَى إِلَى الطَّعَامِ، فَلَمْ يَنْتَبِهَا. ثُمَّ مَرَّ النَّبِيُّ ﷺ، فَتَبَسَّمَ وَعَرَفَ مَا فِي نَفْسِهِ. وَوَجَدَ فِي بَيْتِهِ قَدَحًا مِنْ لَبَنٍ، فَأَمَرَهُ أَنْ يَدْعُوَ أَهْلَ الصُّفَّةِ جَمِيعًا. حَزِنَ أَبُو هُرَيْرَةَ وَقَالَ فِي نَفْسِهِ: وَمَاذَا يَكْفِي هَذَا اللَّبَنُ؟ لَكِنَّهُ أَطَاعَ. فَشَرِبَ القَوْمُ وَاحِدًا بَعْدَ وَاحِدٍ حَتَّى شَبِعُوا، ثُمَّ شَرِبَ هُوَ حَتَّى لَمْ يَجِدْ لِلَّبَنِ مَكَانًا، وَشَرِبَ النَّبِيُّ ﷺ آخِرَهُمْ.",
+    gloss: {
+      "الصفة": ["Suffa: masjid yonidagi soyabon joy", "ص ف ف"], "اشتد": ["kuchaydi", "ش د د"], "يرجو": ["umid qiladi", "ر ج و"], "ينتبها": ["payqashlari (ikkisi)", "ن ب ه"],
+      "فتبسم": ["shunda tabassum qildi", "ب س م"], "قدحا": ["kosa, qadah", "ق د ح"], "يكفي": ["yetadi", "ك ف ي"], "أطاع": ["itoat qildi", "ط و ع"], "شبعوا": ["to‘ydilar", "ش ب ع"]
+    },
+    questions: [
+      { id: "s11a", q: "لماذا سأل أبو هريرة عن الآية؟", o: ["لأنه نسيها", "ليختبر علم عمر", "لأنه كان يكتب القرآن", "أملًا في أن يُطعمه أحد"], a: 3, why: [
+        "Unutgani aytilmagan.",
+        "Sinash niyati yo‘q edi.",
+        "Yozish haqida gap yo‘q.",
+        "To‘g‘ri. لم يكن يريد الجواب، بل كان يرجو أن يدعى إلى الطعام. Haqiqiy sabab بل dan keyin."] },
+      { id: "s11b", q: "لماذا حزن أبو هريرة؟", o: ["ظن أن اللبن لن يكفي الجميع", "لأن اللبن كان فاسدًا", "لأن أهل الصفة رفضوا المجيء", "لأنه شرب قبلهم"], a: 0, why: [
+        "To‘g‘ri. وماذا يكفي هذا اللبن؟ — savol shaklida, ma’nosi inkor: «yetmaydi».",
+        "Sutning buzilgani aytilmagan.",
+        "Ular kelib, sut ichganlar.",
+        "U ulardan keyin ichgan."] },
+      { id: "s11c", q: "من شرب آخر الجميع؟", o: ["أبو هريرة", "النبي ﷺ", "أبو بكر", "أهل الصفة"], a: 1, why: [
+        "Abu Hurayra boshqalardan keyin, ammo oxirgi emas.",
+        "To‘g‘ri. وشرب النبي ﷺ آخرهم.",
+        "Abu Bakr bu uyda bo‘lgani aytilmagan.",
+        "Ular birinchi ichganlar."] },
+      { id: "s11d", q: "أي عبارة تصف أهل الصفة؟", o: ["تجار من مكة", "حراس المدينة", "فقراء بلا أهل ولا مال", "ضيوف ليوم واحد"], a: 2, why: [
+        "Savdogar emas, kambag‘al edilar.",
+        "Qo‘riqchilik aytilmagan.",
+        "To‘g‘ri. فقراء لا أهل لهم ولا مال. لا أهل = بلا أهل.",
+        "Bir kunlik mehmon deyilmagan."] }
+    ]
+  },
+  {
+    id: "s12", type: "read", level: "C1", theme: "islom", title: "Ummu Salamaning maslahati", src: "Hudaybiya: Sahihi Buxoriy, 2731–2732",
+    text: "خَرَجَ المُسْلِمُونَ يُرِيدُونَ العُمْرَةَ، فَمَنَعَتْهُمْ قُرَيْشٌ عِنْدَ الحُدَيْبِيَةِ، ثُمَّ عُقِدَ صُلْحٌ رَأَى فِيهِ كَثِيرٌ مِنَ الصَّحَابَةِ شُرُوطًا قَاسِيَةً. وَلَمَّا فَرَغَ النَّبِيُّ ﷺ مِنْ كِتَابَةِ الصُّلْحِ أَمَرَ أَصْحَابَهُ أَنْ يَنْحَرُوا وَيَحْلِقُوا، فَلَمْ يَقُمْ مِنْهُمْ أَحَدٌ، حَتَّى كَرَّرَ ذَلِكَ ثَلَاثَ مَرَّاتٍ. وَلَمْ يَكُنْ ذَلِكَ عِصْيَانًا بِقَدْرِ مَا كَانَ ذُهُولًا مِنْ شِدَّةِ الحُزْنِ. فَدَخَلَ عَلَى زَوْجَتِهِ أُمِّ سَلَمَةَ رَضِيَ اللهُ عَنْهَا وَذَكَرَ لَهَا مَا لَقِيَ مِنَ النَّاسِ، فَأَشَارَتْ عَلَيْهِ أَنْ يَخْرُجَ وَلَا يُكَلِّمَ أَحَدًا حَتَّى يَنْحَرَ وَيَحْلِقَ هُوَ. فَفَعَلَ، فَلَمَّا رَأَوْا ذَلِكَ قَامُوا فَنَحَرُوا وَحَلَقَ بَعْضُهُمْ لِبَعْضٍ. وَهَكَذَا نَجَحَ الفِعْلُ حَيْثُ لَمْ يَكْفِ القَوْلُ.",
+    gloss: {
+      "فمنعتهم": ["shunda ularni to‘sdi", "م ن ع"], "عقد": ["tuzildi", "ع ق د"], "صلح": ["sulh", "ص ل ح"], "قاسية": ["og‘ir, qattiq", "ق س و"], "ينحروا": ["qurbonlik so‘yishlari", "ن ح ر"],
+      "ويحلقوا": ["va soch oldirishlari", "ح ل ق"], "عصيانا": ["itoatsizlik", "ع ص ي"], "ذهولا": ["esankirash", "ذ ه ل"], "فأشارت": ["shunda maslahat berdi", "ش و ر"]
+    },
+    questions: [
+      { id: "s12a", q: "كيف يفسر النص عدم قيام الصحابة؟", o: ["بالحزن الشديد", "برفض القيادة", "بعدم سماع الأمر", "بالتعب من السفر"], a: 0, why: [
+        "To‘g‘ri. لم يكن عصيانًا بقدر ما كان ذهولًا من شدة الحزن. لم يكن X بقدر ما كان Y — «X emas, ko‘proq Y edi».",
+        "Matn aynan shuni rad etadi: ولم يكن ذلك عصيانًا.",
+        "Buyruq uch marta takrorlangan.",
+        "Charchoq aytilmagan."] },
+      { id: "s12b", q: "بم أشارت أم سلمة؟", o: ["بأن يكرر الأمر", "بأن يعود إلى المدينة", "بأن يبدأ بنفسه صامتًا", "بأن يغير شروط الصلح"], a: 2, why: [
+        "Takrorlash foyda bermagan edi.",
+        "Qaytish taklif qilinmagan.",
+        "To‘g‘ri. أن يخرج ولا يكلم أحدًا حتى ينحر ويحلق هو. لا يكلم أحدًا = صامتًا.",
+        "Shartlarni o‘zgartirish haqida gap yo‘q."] },
+      { id: "s12c", q: "ما معنى «أشار عليه»؟", o: ["أمره", "نصحه", "غضب منه", "أشار إليه بيده"], a: 1, why: [
+        "Buyurish — أمر.",
+        "To‘g‘ri. أشار على — «maslahat berdi». مشورة, استشار ham shu ildizdan.",
+        "G‘azab — غضب.",
+        "Predlogga qarang: أشار إلى — «ko‘rsatdi», أشار على — «maslahat berdi»."] },
+      { id: "s12d", q: "ما الفكرة التي يختم بها النص؟", o: ["الصمت علامة الرضا", "الصلح أفضل من الحرب", "كثرة الكلام تقنع الناس", "القدوة العملية أقوى من الكلام أحيانًا"], a: 3, why: [
+        "Bunday xulosa qilinmagan.",
+        "To‘g‘ri fikr bo‘lishi mumkin, ammo matn boshqa narsa bilan tugaydi.",
+        "Xulosa buning teskarisi.",
+        "To‘g‘ri. نجح الفعل حيث لم يكف القول — «so‘z yetmagan joyda amal natija berdi»."] }
+    ]
+  },
+  {
+    id: "t5", type: "listen", level: "B1", theme: "islom", title: "Quduq oldidagi it", src: "Sahihi Buxoriy, 2363",
+    text: "حَكَى النَّبِيُّ ﷺ قِصَّةَ رَجُلٍ كَانَ يَمْشِي فِي الطَّرِيقِ، فَاشْتَدَّ عَلَيْهِ العَطَشُ. وَجَدَ بِئْرًا فَنَزَلَ فِيهَا وَشَرِبَ، ثُمَّ خَرَجَ. فَرَأَى كَلْبًا يَلْهَثُ وَيَأْكُلُ التُّرَابَ مِنَ العَطَشِ. قَالَ الرَّجُلُ: هَذَا الكَلْبُ عَطْشَانُ كَمَا كُنْتُ. فَنَزَلَ البِئْرَ مَرَّةً أُخْرَى، وَمَلَأَ خُفَّهُ بِالمَاءِ، وَسَقَى الكَلْبَ. فَغَفَرَ اللهُ لَهُ. سَأَلَ الصَّحَابَةُ: هَلْ لَنَا أَجْرٌ فِي الحَيَوَانَاتِ؟ فَأَخْبَرَهُمْ أَنَّ فِي الإِحْسَانِ إِلَى كُلِّ حَيٍّ أَجْرًا.",
+    gloss: { "العطش": ["chanqoq", "ع ط ش"], "بئرا": ["quduq", "ب أ ر"], "يلهث": ["hansiraydi", "ل ه ث"], "التراب": ["tuproq", "ت ر ب"], "خفه": ["uning mahsisi", "خ ف ف"], "وسقى": ["va suv ichirdi", "س ق ي"], "أجر": ["ajr, savob", "أ ج ر"] },
+    questions: [
+      { id: "t5a", q: "بم سقى الرجل الكلب؟", o: ["بيده", "بخفه", "بإناء كبير", "بثوبه"], a: 1, why: [
+        "Qo‘l bilan emas.",
+        "To‘g‘ri. ملأ خفه بالماء — mahsisini suvga to‘ldirdi.",
+        "Idish aytilmagan.",
+        "Kiyim aytilmagan."] },
+      { id: "t5b", q: "لماذا رحم الرجل الكلب؟", o: ["لأن الكلب كان له", "لأن الناس طلبوا ذلك", "لأنه كان يخاف منه", "لأنه جرب العطش قبله"], a: 3, why: [
+        "It uniki ekani aytilmagan.",
+        "Odamlar yo‘q edi.",
+        "Qo‘rquv haqida gap yo‘q.",
+        "To‘g‘ri. عطشان كما كنت — «men kabi chanqagan»."] },
+      { id: "t5c", q: "ما الدرس من القصة؟", o: ["في الإحسان إلى الحيوان أجر", "يجب حفر الآبار", "السفر وحيدًا خطر", "الكلاب تحرس البيوت"], a: 0, why: [
+        "To‘g‘ri. في الإحسان إلى كل حيٍّ أجرًا — har bir jonzotga yaxshilikda savob bor.",
+        "Quduq qazish haqida gap yo‘q.",
+        "Bunday xulosa qilinmagan.",
+        "Qo‘riqlash tilga olinmagan."] }
+    ]
+  },
+  {
+    id: "t6", type: "listen", level: "B2", theme: "islom", title: "Omonat qolgan ish haqi", src: "G‘ordagi uch kishi qissasidan: Sahihi Buxoriy, 2272",
+    text: "حَكَى النَّبِيُّ ﷺ قِصَّةَ ثَلَاثَةِ رِجَالٍ سَدَّتْ صَخْرَةٌ بَابَ الغَارِ عَلَيْهِمْ، فَدَعَا كُلٌّ مِنْهُمُ اللهَ بِعَمَلٍ صَالِحٍ عَمِلَهُ. قَالَ الثَّالِثُ إِنَّهُ اسْتَأْجَرَ عُمَّالًا وَأَعْطَاهُمْ أُجُورَهُمْ، إِلَّا وَاحِدًا ذَهَبَ وَتَرَكَ أَجْرَهُ. فَاسْتَثْمَرَ الرَّجُلُ هَذَا الأَجْرَ حَتَّى صَارَ مَالًا كَثِيرًا. وَبَعْدَ زَمَنٍ عَادَ العَامِلُ يَطْلُبُ حَقَّهُ، فَقَالَ لَهُ: كُلُّ مَا تَرَى مِنَ الإِبِلِ وَالبَقَرِ وَالغَنَمِ لَكَ. ظَنَّ العَامِلُ أَنَّهُ يَسْخَرُ مِنْهُ، لَكِنَّهُ أَعْطَاهُ المَالَ كُلَّهُ وَلَمْ يَأْخُذْ مِنْهُ شَيْئًا. فَانْفَرَجَتِ الصَّخْرَةُ وَخَرَجُوا يَمْشُونَ.",
+    gloss: { "سدت": ["to‘sib qo‘ydi", "س د د"], "صخرة": ["katta tosh, qoya", "ص خ ر"], "استأجر": ["yolladi", "أ ج ر"], "فاستثمر": ["shunda ko‘paytirdi, ishga soldi", "ث م ر"], "الإبل": ["tuyalar", "أ ب ل"], "يسخر": ["masxara qiladi", "س خ ر"], "فانفرجت": ["shunda ochildi", "ف ر ج"] },
+    questions: [
+      { id: "t6a", q: "ماذا فعل الرجل بأجر العامل الغائب؟", o: ["أنفقه على نفسه", "تصدق به", "استثمره حتى كثر", "أرسله إلى أهله"], a: 2, why: [
+        "O‘ziga sarflamagan.",
+        "Sadaqa qilgani aytilmagan.",
+        "To‘g‘ri. فاستثمر ... حتى صار مالًا كثيرًا. صار كثيرًا = كثر.",
+        "Oilasi tilga olinmagan."] },
+      { id: "t6b", q: "ماذا ظن العامل عندما سمع الجواب؟", o: ["أن الرجل يمزح", "أن المال قليل", "أن الرجل نسيه", "أن المال مسروق"], a: 0, why: [
+        "To‘g‘ri. ظن أنه يسخر منه. يمزح («hazillashyapti») shunga yaqin.",
+        "Aksincha, mol juda ko‘p edi.",
+        "Unutgani aytilmagan.",
+        "O‘g‘irlik haqida gap yo‘q."] },
+      { id: "t6c", q: "كم أخذ الرجل لنفسه من المال؟", o: ["النصف", "أجر عمله فقط", "الغنم وحدها", "لم يأخذ شيئًا"], a: 3, why: [
+        "Yarmi aytilmagan.",
+        "O‘z haqi haqida gap yo‘q.",
+        "Qo‘ylar ham ishchiga berilgan.",
+        "To‘g‘ri. أعطاه المال كله ولم يأخذ منه شيئًا."] }
+    ]
+  },
+
   // Umumiy mavzular
   {
     id: "r1", type: "read", level: "B1", title: "Samarqandga sayohat",
@@ -706,6 +869,9 @@ const SETS = [
   }
 ];
 
+// Recordings: audio/<id>.mp3. Now made with a computer voice; replace a file to use a human reader.
+SETS.filter(s => s.type === "listen").forEach(s => s.audio ??= `audio/${s.id}.mp3`);
+
 const GRAMMAR = [
   { id: "gi1", type: "grammar", theme: "islom", title: "Fe’l qoidalari", questions: [
     { id: "gi1a", rule: "Majhul nisbat", q: "______ الإمام البخاري في بخارى.", o: ["وَلَدَ", "وُلِدَ", "يُولَدُ", "مَوْلِدُ"], a: 1, why: [
@@ -908,6 +1074,67 @@ const WORDS = [
   { ar: "اِخْتَارَ", uz: "tanladi", root: "خ ي ر", ex: "اِخْتَارَ المُسْلِمُونَ خَلِيفَةً.", exuz: "Musulmonlar xalifa tanladilar.", kind: "same", note: "«Ixtiyor» bilan bir ildizdan" },
   { ar: "شَارَكَ فِي", uz: "qatnashdi", root: "ش ر ك", ex: "شَارَكَ الجَمِيعُ فِي حَفْرِ الخَنْدَقِ.", exuz: "Hamma xandaq qazishda qatnashdi.", kind: "same", note: "«Ishtirok», «sherik» shu ildizdan. Predlogi — في" },
   { ar: "تَحَقَّقَ مِنْ", uz: "tekshirdi, aniqlashtirdi", root: "ح ق ق", ex: "تَحَقَّقْ مِنَ الخَبَرِ قَبْلَ نَشْرِهِ.", exuz: "Xabarni tarqatishdan oldin tekshir.", kind: "same", note: "«Haqiqat», «tahqiq» shu ildizdan" },
+
+  { ar: "تَوْبَةٌ", uz: "tavba", root: "ت و ب", ex: "بَابُ التَّوْبَةِ مَفْتُوحٌ.", exuz: "Tavba eshigi ochiq.", kind: "same", note: "O‘zbekcha «tavba» bilan bir xil" },
+  { ar: "إِيمَانٌ", uz: "iymon", root: "أ م ن", ex: "الحَيَاءُ مِنَ الإِيمَانِ.", exuz: "Hayo — iymondandir. (Buxoriy, 24)", kind: "same", note: "«Omonat», «amin» bilan ildizi bir" },
+  { ar: "زَكَاةٌ", uz: "zakot", root: "ز ك و", ex: "الزَّكَاةُ حَقُّ الفُقَرَاءِ.", exuz: "Zakot — kambag‘allarning haqqi.", kind: "same", note: "Asl ma’nosi — «poklik, o‘sish»" },
+  { ar: "نَصِيحَةٌ", uz: "nasihat, maslahat", root: "ن ص ح", ex: "قَبِلَ الشَّابُّ نَصِيحَةَ أَبِيهِ.", exuz: "Yigit otasining nasihatini qabul qildi.", kind: "same", note: "Fe’li: نَصَحَ — «nasihat qildi»" },
+  { ar: "مَجْلِسٌ", uz: "majlis, o‘tiriladigan joy", root: "ج ل س", ex: "جَلَسْنَا فِي مَجْلِسِ العِلْمِ.", exuz: "Ilm majlisida o‘tirdik.", kind: "same", note: "جَلَسَ — «o‘tirdi», joy oti مَفْعِل qolipida" },
+  { ar: "أَجْرٌ", uz: "savob; ish haqi", root: "أ ج ر", ex: "أَخَذَ العَامِلُ أَجْرَهُ.", exuz: "Ishchi haqini oldi.", kind: "same", note: "«Ajr» — savob. Dunyoviy matnda esa «ish haqi», ko‘pligi أُجُور" },
+  { ar: "حَقٌّ", uz: "haq, haqiqat, huquq", root: "ح ق ق", ex: "لِكُلِّ طِفْلٍ حَقٌّ فِي التَّعْلِيمِ.", exuz: "Har bir bolaning ta’lim olishga haqqi bor.", kind: "same", note: "Ko‘pligi حُقُوق — «huquq»" },
+  { ar: "شُكْرٌ", uz: "shukr, minnatdorlik", root: "ش ك ر", ex: "كَتَبْتُ رِسَالَةَ شُكْرٍ.", exuz: "Minnatdorchilik xati yozdim.", kind: "same", note: "شُكْرًا — «rahmat»" },
+  { ar: "ظُلْمٌ", uz: "zulm", root: "ظ ل م", ex: "الظُّلْمُ لَا يَدُومُ.", exuz: "Zulm uzoq davom etmaydi.", kind: "same", note: "ظَلَام — «qorong‘ilik» ham shu ildizdan" },
+  { ar: "مُعْجِزَةٌ", uz: "mo‘jiza", root: "ع ج ز", ex: "القُرْآنُ مُعْجِزَةُ النَّبِيِّ ﷺ.", exuz: "Qur’on — Nabiy ﷺ ning mo‘jizasi.", kind: "same", note: "عَجَزَ — «ojiz qoldi»: boshqalarni ojiz qoldiradigan ish" },
+  { ar: "قَافِلَةٌ", uz: "karvon", root: "ق ف ل", ex: "وَصَلَتِ القَافِلَةُ إِلَى الشَّامِ.", exuz: "Karvon Shomga yetib keldi.", note: "Siyrat matnlarida ko‘p uchraydi" },
+  { ar: "قَبِيلَةٌ", uz: "qabila", root: "ق ب ل", ex: "أَسْلَمَتِ القَبِيلَةُ كُلُّهَا.", exuz: "Butun qabila Islomni qabul qildi.", kind: "same", note: "Ko‘pligi: قَبَائِل" },
+  { ar: "صُلْحٌ", uz: "sulh", root: "ص ل ح", ex: "الصُّلْحُ خَيْرٌ.", exuz: "Sulh yaxshidir. (Niso surasi, 128)", kind: "same", note: "«Isloh», «maslahat» shu ildizdan" },
+  { ar: "نَجَاحٌ", uz: "muvaffaqiyat", root: "ن ج ح", ex: "الصَّبْرُ طَرِيقُ النَّجَاحِ.", exuz: "Sabr — muvaffaqiyat yo‘li.", note: "Fe’li: نَجَحَ في — «...da muvaffaqiyat qozondi»" },
+  { ar: "عَلَاقَةٌ", uz: "munosabat, aloqa", root: "ع ل ق", ex: "عَلَاقَتِي بِجِيرَانِي طَيِّبَةٌ.", exuz: "Qo‘shnilarim bilan munosabatim yaxshi.", kind: "same", note: "«Aloqa» shu so‘zning o‘zi" },
+  { ar: "مُشْكِلَةٌ", uz: "muammo", root: "ش ك ل", ex: "نَاقَشْنَا المُشْكِلَةَ مَعًا.", exuz: "Muammoni birga muhokama qildik.", kind: "same", note: "«Mushkul» — qiyin. Arabchada ot: «muammo»" },
+  { ar: "تَعْلِيمٌ", uz: "ta’lim", root: "ع ل م", ex: "التَّعْلِيمُ مَجَّانِيٌّ هُنَا.", exuz: "Bu yerda ta’lim bepul.", kind: "same", note: "تَعَلُّم — «o‘rganish», تَعْلِيم — «o‘rgatish»" },
+  { ar: "صِحَّةٌ", uz: "sog‘liq", root: "ص ح ح", ex: "الرِّيَاضَةُ مُفِيدَةٌ لِلصِّحَّةِ.", exuz: "Sport sog‘liqqa foydali.", kind: "same", note: "«Sihat» shu so‘z. صَحِيح — «to‘g‘ri, sog‘lom»" },
+  { ar: "وَظِيفَةٌ", uz: "ish, lavozim", root: "و ظ ف", ex: "وَجَدَ أَخِي وَظِيفَةً جَدِيدَةً.", exuz: "Akam yangi ish topdi.", kind: "false", note: "O‘zbekcha «vazifa» (topshiriq) emas. Topshiriq — مُهِمَّة، وَاجِب" },
+  { ar: "شَرِكَةٌ", uz: "kompaniya", root: "ش ر ك", ex: "تَعْمَلُ أُخْتِي فِي شَرِكَةٍ كَبِيرَةٍ.", exuz: "Opam katta kompaniyada ishlaydi.", kind: "same", note: "«Shirkat», «sherik» bilan bir ildizdan" },
+  { ar: "سِعْرٌ", uz: "narx", root: "س ع ر", ex: "اِرْتَفَعَ سِعْرُ الخُبْزِ.", exuz: "Non narxi ko‘tarildi.", note: "Ko‘pligi: أَسْعَار. ثَمَن ham yaqin ma’noda" },
+  { ar: "مِيزَةٌ", uz: "afzallik, xususiyat", root: "م ي ز", ex: "لِكُلِّ مَدِينَةٍ مَزَايَا وَعُيُوبٌ.", exuz: "Har shaharning afzallik va kamchiliklari bor.", kind: "same", note: "«Imtiyoz» shu ildizdan. مَزَايَا وَعُيُوب — inshoda tayyor juftlik" },
+  { ar: "عَيْبٌ", uz: "kamchilik", root: "ع ي ب", ex: "أَكْبَرُ عَيْبٍ هُوَ الضَّجِيجُ.", exuz: "Eng katta kamchilik — shovqin.", kind: "same", note: "«Ayb» bilan bir so‘z, ammo aybdorlik emas, «nuqson»" },
+  { ar: "حُكُومَةٌ", uz: "hukumat", root: "ح ك م", ex: "أَعْلَنَتِ الحُكُومَةُ خُطَّةً جَدِيدَةً.", exuz: "Hukumat yangi rejani e’lon qildi.", kind: "same", note: "«Hukm», «hokim», «mahkama» shu ildizdan" },
+  { ar: "قَرَارٌ", uz: "qaror", root: "ق ر ر", ex: "اِتَّخَذَ المُدِيرُ قَرَارًا صَعْبًا.", exuz: "Direktor qiyin qaror qabul qildi.", kind: "same", note: "Birikma: اِتَّخَذَ قَرَارًا — «qaror qabul qildi»" },
+  { ar: "دَلِيلٌ", uz: "dalil; yo‘l ko‘rsatuvchi, qo‘llanma", root: "د ل ل", ex: "هَلْ عِنْدَكَ دَلِيلٌ عَلَى ذَلِكَ؟", exuz: "Bunga dalilingiz bormi?", kind: "same", note: "دَلِيل سِيَاحِيّ — «gid»" },
+  { ar: "مِثَالٌ", uz: "misol", root: "م ث ل", ex: "عَلَى سَبِيلِ المِثَالِ", exuz: "Misol uchun", kind: "same", note: "Inshoda dalildan oldin yozing: على سبيل المثال" },
+  { ar: "مُقَارَنَةٌ", uz: "solishtirish, qiyos", root: "ق ر ن", ex: "بِالمُقَارَنَةِ مَعَ العَامِ المَاضِي", exuz: "O‘tgan yilga nisbatan", note: "Gapirishning 1.2-qismida kerak bo‘ladi" },
+  { ar: "وَافَقَ عَلَى", uz: "rozi bo‘ldi", root: "و ف ق", ex: "وَافَقَ المُدِيرُ عَلَى الفِكْرَةِ.", exuz: "Direktor g‘oyaga rozi bo‘ldi.", kind: "same", note: "«Muvofiq» shu ildizdan. Predlogi — على" },
+  { ar: "رَفَضَ", uz: "rad etdi", root: "ر ف ض", ex: "رَفَضَ التَّاجِرُ العَرْضَ.", exuz: "Savdogar taklifni rad etdi.", note: "وافق على ning teskarisi" },
+  { ar: "اِقْتَرَحَ", uz: "taklif qildi", root: "ق ر ح", ex: "أَقْتَرِحُ أَنْ نَبْدَأَ مُبَكِّرًا.", exuz: "Erta boshlashni taklif qilaman.", note: "Rasmiy xat uchun: أَقْتَرِحُ أَنْ + muzori’ mansub" },
+  { ar: "اِسْتَطَاعَ", uz: "qodir bo‘ldi, qila oldi", root: "ط و ع", ex: "لَا أَسْتَطِيعُ الحُضُورَ غَدًا.", exuz: "Ertaga kela olmayman.", kind: "same", note: "«Itoat» bilan ildizi bir" },
+  { ar: "حَاوَلَ", uz: "urinib ko‘rdi", root: "ح و ل", ex: "حَاوِلْ مَرَّةً أُخْرَى.", exuz: "Yana bir marta urinib ko‘ring.", note: "Oti: مُحَاوَلَة — «urinish»" },
+  { ar: "حَصَلَ عَلَى", uz: "oldi, qo‘lga kiritdi", root: "ح ص ل", ex: "حَصَلَتْ عَلَى شَهَادَةٍ.", exuz: "U sertifikat oldi.", kind: "same", note: "«Hosil», «mahsulot» shu ildizdan" },
+  { ar: "شَهَادَةٌ", uz: "sertifikat; guvohlik", root: "ش ه د", ex: "أَحْتَاجُ إِلَى شَهَادَةٍ فِي العَرَبِيَّةِ.", exuz: "Menga arab tilidan sertifikat kerak.", kind: "false", note: "O‘zbekchada «shahodat» — kalima yoki shahidlik. Arabchada «diplom, sertifikat» ham" },
+  { ar: "اِزْدَادَ", uz: "ortdi, ko‘paydi", root: "ز ي د", ex: "اِزْدَادَ عَدَدُ السُّيَّاحِ.", exuz: "Sayyohlar soni ortdi.", kind: "same", note: "«Ziyoda» bilan bir ildizdan" },
+  { ar: "اِنْخَفَضَ", uz: "pasaydi, kamaydi", root: "خ ف ض", ex: "اِنْخَفَضَتْ دَرَجَةُ الحَرَارَةِ.", exuz: "Harorat pasaydi.", note: "Teskarisi: اِرْتَفَعَ — «ko‘tarildi»" },
+  { ar: "تَسَبَّبَ فِي", uz: "...ga sabab bo‘ldi", root: "س ب ب", ex: "تَسَبَّبَ المَطَرُ فِي ازْدِحَامٍ شَدِيدٍ.", exuz: "Yomg‘ir kuchli tirbandlikka sabab bo‘ldi.", kind: "same", note: "«Sabab» dan yasalgan. Predlogi — في" },
+  { ar: "اِزْدِحَامٌ", uz: "tirbandlik, tiqilinch", root: "ز ح م", ex: "تَأَخَّرْتُ بِسَبَبِ الِازْدِحَامِ.", exuz: "Tirbandlik tufayli kechikdim.", note: "Shahar mavzusidagi asosiy so‘z" },
+  { ar: "مُوَاصَلَاتٌ", uz: "transport", root: "و ص ل", ex: "المُوَاصَلَاتُ العَامَّةُ رَخِيصَةٌ.", exuz: "Jamoat transporti arzon.", note: "وَصَلَ — «yetib keldi, ulandi»" },
+  { ar: "سَكَنٌ", uz: "turar joy", root: "س ك ن", ex: "أَعِيشُ فِي سَكَنِ الطُّلَّابِ.", exuz: "Talabalar turar joyida yashayman.", kind: "same", note: "«Maskan», «sokin» shu ildizdan" },
+  { ar: "خِدْمَةٌ", uz: "xizmat", root: "خ د م", ex: "الخِدْمَةُ فِي الفُنْدُقِ مُمْتَازَةٌ.", exuz: "Mehmonxonadagi xizmat a’lo.", kind: "same", note: "O‘zbekcha «xizmat» shu so‘zdan" },
+  { ar: "إِعْلَانٌ", uz: "e’lon, reklama", root: "ع ل ن", ex: "قَرَأْتُ الإِعْلَانَ فِي الجَرِيدَةِ.", exuz: "E’lonni gazetada o‘qidim.", kind: "same", note: "O‘qishning 2-qismi e’lonlardan iborat" },
+  { ar: "مَوْعِدٌ", uz: "belgilangan vaqt, uchrashuv", root: "و ع د", ex: "عِنْدِي مَوْعِدٌ مَعَ الطَّبِيبِ.", exuz: "Shifokor bilan belgilangan uchrashuvim bor.", kind: "same", note: "«Va’da» bilan ildizi bir" },
+  { ar: "دَوَاءٌ", uz: "dori", root: "د و ي", ex: "خُذِ الدَّوَاءَ بَعْدَ الأَكْلِ.", exuz: "Dorini ovqatdan keyin iching.", kind: "same", note: "«Davo» shu so‘z" },
+  { ar: "عِلَاجٌ", uz: "davolash", root: "ع ل ج", ex: "العِلَاجُ يَسْتَغْرِقُ شَهْرًا.", exuz: "Davolash bir oy oladi.", kind: "same", note: "«Iloj» — chora. Arabchada tibbiy davolash" },
+  { ar: "مُسْتَقْبَلٌ", uz: "kelajak", root: "ق ب ل", ex: "أُفَكِّرُ فِي مُسْتَقْبَلِ أَوْلَادِي.", exuz: "Farzandlarimning kelajagi haqida o‘ylayman.", kind: "same", note: "«Istiqbol» shu ildizdan" },
+  { ar: "ثَقَافَةٌ", uz: "madaniyat", root: "ث ق ف", ex: "أُحِبُّ التَّعَرُّفَ إِلَى ثَقَافَاتٍ أُخْرَى.", exuz: "Boshqa madaniyatlar bilan tanishishni yoqtiraman.", note: "مُثَقَّف — «ziyoli»" },
+  { ar: "عَادَةٌ", uz: "odat", root: "ع و د", ex: "القِرَاءَةُ عَادَةٌ جَمِيلَةٌ.", exuz: "Kitob o‘qish — go‘zal odat.", kind: "same", note: "عَادَةً — «odatda» (ravish)" },
+  { ar: "بَحْثٌ", uz: "tadqiqot; izlash", root: "ب ح ث", ex: "نَشَرَ العَالِمُ بَحْثًا جَدِيدًا.", exuz: "Olim yangi tadqiqot e’lon qildi.", kind: "false", note: "O‘zbekcha «bahs» (tortishuv) emas. Bahs — نِقَاش، جِدَال" },
+  { ar: "نِقَاشٌ", uz: "muhokama, bahs", root: "ن ق ش", ex: "دَارَ نِقَاشٌ طَوِيلٌ.", exuz: "Uzoq muhokama bo‘ldi.", note: "Fe’li: نَاقَشَ — «muhokama qildi»" },
+  { ar: "حَاجَةٌ", uz: "ehtiyoj", root: "ح و ج", ex: "الحَاجَةُ أُمُّ الِاخْتِرَاعِ.", exuz: "Ehtiyoj — ixtiro onasi.", kind: "same", note: "«Hojat», «muhtoj», «ehtiyoj» shu ildizdan" },
+  { ar: "اِحْتَاجَ إِلَى", uz: "muhtoj bo‘ldi, kerak bo‘ldi", root: "ح و ج", ex: "نَحْتَاجُ إِلَى وَقْتٍ أَطْوَلَ.", exuz: "Bizga ko‘proq vaqt kerak.", kind: "same", note: "Predlogi — إلى. Yozishda ko‘p unutiladi" },
+  { ar: "لِذَلِكَ", uz: "shuning uchun", root: "ذ ل ك", ex: "كَانَ مَرِيضًا، لِذَلِكَ لَمْ يَحْضُرْ.", exuz: "U kasal edi, shuning uchun kelmadi.", note: "Bog‘lovchi: sabab oldin, natija keyin" },
+  { ar: "وَمَعَ ذَلِكَ", uz: "shunga qaramay", root: "ذ ل ك", ex: "الطَّرِيقُ طَوِيلٌ، وَمَعَ ذَلِكَ سَأَذْهَبُ.", exuz: "Yo‘l uzoq, shunga qaramay boraman.", note: "Maqolada qarama-qarshi fikrni bog‘laydi" },
+  { ar: "بَيْنَمَا", uz: "...ayotganda; holbuki", root: "ب ي ن", ex: "يُحِبُّ المَدِينَةَ بَيْنَمَا أُحِبُّ القَرْيَةَ.", exuz: "U shaharni yoqtiradi, men esa qishloqni.", note: "Ikki narsani qiyoslashda foydali" },
+  { ar: "فِي رَأْيِي", uz: "menimcha", root: "ر أ ي", ex: "فِي رَأْيِي، الكِتَابُ أَفْضَلُ مِنَ الفِيلْمِ.", exuz: "Menimcha, kitob filmdan yaxshiroq.", kind: "same", note: "«Ra’y» — fikr" },
+  { ar: "لَا سِيَّمَا", uz: "ayniqsa", root: "س و ي", ex: "أُحِبُّ الفَاكِهَةَ وَلَا سِيَّمَا التَّمْرَ.", exuz: "Mevani, ayniqsa xurmoni yaxshi ko‘raman.", note: "B2–C1 darajasidagi yozma ibora" },
+  { ar: "أَثَّرَ فِي", uz: "ta’sir qildi", root: "أ ث ر", ex: "أَثَّرَ الكِتَابُ فِيَّ كَثِيرًا.", exuz: "Kitob menga juda ta’sir qildi.", kind: "same", note: "«Ta’sir», «asar» shu ildizdan" },
+  { ar: "سَاهَمَ فِي", uz: "hissa qo‘shdi", root: "س ه م", ex: "سَاهَمَ الشَّبَابُ فِي تَنْظِيفِ الحَيِّ.", exuz: "Yoshlar mahallani tozalashga hissa qo‘shdi.", note: "سَهْم — «ulush, o‘q»" },
 
   // Umumiy so‘zlar
   { ar: "سَبَبٌ", uz: "sabab", root: "س ب ب", ex: "مَا سَبَبُ التَّأَخُّرِ؟", exuz: "Kechikishning sababi nima?", kind: "same", note: "O‘zbekcha «sabab» bilan bir xil" },

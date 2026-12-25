@@ -4,7 +4,7 @@ const http = require("http"), fs = require("fs"), path = require("path"), { exec
 const PORT = +process.env.PORT || 4180;
 const PULL_EVERY = 5 * 60 * 1000;
 const TYPES = { ".html": "text/html; charset=utf-8", ".css": "text/css; charset=utf-8", ".js": "text/javascript; charset=utf-8", ".mp3": "audio/mpeg", ".m4a": "audio/mp4", ".wav": "audio/wav", ".svg": "image/svg+xml", ".png": "image/png", ".ico": "image/x-icon" };
-const PRIVATE = new Set(["server.js", "check.js"]);
+const PRIVATE = new Set(["server.js", "check.js", "make-audio.py"]);
 
 http.createServer((req, res) => {
   const fail = code => { res.writeHead(code, { "Content-Type": "text/plain" }); res.end(String(code)); };

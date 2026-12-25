@@ -22,8 +22,26 @@ for (const s of SETS) {
 for (const w of WORDS) if (!w.uz || !w.root || !w.ex || !w.exuz) fail(w.ar, "missing field");
 unique(WRITING.flatMap(w => w.tasks.map(t => t.id)), "writing id");
 for (const s of SPEAKING) if (s.steps.length !== 8) fail(s.title, "8 steps expected");
-const text = fs.readFileSync(__dirname + "/data.js", "utf8");
+const text = ["data.js", "mock-data.js", "mock.js"].map(f => fs.readFileSync(`${__dirname}/${f}`, "utf8")).join("\n");
 for (const m of text.matchAll(/[og]['`ʻʼ]/g)) fail("apostrophe", text.slice(m.index - 15, m.index + 10));
+
+// Mock exam: the agency's part sizes, valid answers, bank options used once
+const MOCKS = vm.runInNewContext(fs.readFileSync(__dirname + "/mock-data.js", "utf8") + ";MOCKS"), SIZES = { listen: "8,6,4,5,6,6", read: "6,8,6,9,6" };
+const audio = f => { if (!fs.existsSync(`${__dirname}/${f}`)) fail(f, "no recording"); };
+SETS.filter(s => s.type === "listen").forEach(s => audio(s.audio));
+for (const m of MOCKS) for (const [k, sizes] of Object.entries(SIZES)) {
+  if (m[k].map(p => p.items.length).join() !== sizes) fail(`${m.id} ${k}`, "part sizes");
+  m[k].forEach((p, i) => {
+    const where = `${m.id} ${k} ${i + 1}`;
+    for (const x of p.items) {
+      const o = x.o || p.bank;
+      if (!o?.[x.a] || !x.why || new Set(o).size !== o.length) fail(where, `item ${x.q || x.o}`);
+      if (p.tracks && !p.tracks[x.t]) fail(where, "no track");
+    }
+    if (p.bank) unique(p.items.map(x => x.a), where);
+    (p.tracks || []).forEach((_, t) => audio(`audio/${m.id}-${i + 1}-${t + 1}.mp3`));
+  });
+}
 
 const at = {}; questions.filter(q => q.o.length === 4).forEach(q => at[q.a] = (at[q.a] || 0) + 1);
 console.log(`sets ${SETS.length}, grammar ${GRAMMAR.length}, questions ${questions.length}, words ${WORDS.length}, writing ${WRITING.length}, speaking ${SPEAKING.length}; answers`, at);

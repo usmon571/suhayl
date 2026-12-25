@@ -52,7 +52,7 @@ const canUse = set => set.type !== "listen" || !!set.audio || !!voice();
 function hush() { window.speechSynthesis?.cancel(); sound?.pause(); sound = null; }
 function say(text, file, rate = .85) {
   hush();
-  if (file) { sound = new Audio(file); sound.play(); return true; }
+  if (file) { sound = new Audio(file); sound.playbackRate = rate / .85; sound.play().catch(() => {}); return true; }
   const v = voice(); if (!v) return false;
   const u = new SpeechSynthesisUtterance(text);
   u.voice = v; u.lang = v.lang; u.rate = rate;
@@ -107,9 +107,10 @@ function home() {
       <div><dt>Yozish</dt><dd>2 ta xat va 1 ta maqola, 60 daqiqa</dd></div>
       <div><dt>Gapirish</dt><dd>4 qism, 15 daqiqa</dd></div>
     </dl>
+    <p><a class="btn ghost" href="#/mock">Sinov imtihonini topshirish</a></p>
     <p>Har bo‘lim 75 ballik shkalada baholanadi, daraja to‘rttasining o‘rtachasidan chiqadi: 38 dan B1, 51 dan B2, 65 dan C1.</p>
   </section>
-  <footer class="wrap">Suhayl — mustaqil loyiha. U Bilim va malakalarni baholash agentligiga aloqador emas. Topshiriqlar mualliflik asosida tuzilgan, rasmiy test savollari emas. Imtihon tartibini agentlik saytidan tekshiring.</footer>`, "home");
+  <footer class="wrap">Suhayl — mustaqil loyiha. U Bilim va malakalarni baholash agentligiga aloqador emas. Topshiriqlar mualliflik asosida tuzilgan, rasmiy test savollari emas. Matnlar hali ustoz tekshiruvidan o‘tmagan, tinglash matnlari kompyuter ovozida. Imtihon tartibini agentlik saytidan tekshiring.</footer>`, "home");
   drawFamily(3);
 }
 function drawFamily(i) {
@@ -147,6 +148,7 @@ function todayPage() {
       <label>Imtihon sanasi<input type="date" name="date" value="${plan.date || ""}"></label>
       <label>Qachon shug‘ullanasiz?<select name="when"><option value="">Tanlang</option>${Object.entries(WHEN).map(([k, v]) => `<option value="${k}" ${plan.when === k ? "selected" : ""}>${v}</option>`).join("")}</select></label>
       <button class="btn ghost">Saqlash</button></form>
+    ${backupBox()}
   </div>`, "today");
 }
 const WHEN = { morning: "Ertalab, nonushtadan keyin", lunch: "Tushlikdan keyin", evening: "Kechki ovqatdan keyin", night: "Uxlashdan oldin" };
@@ -159,6 +161,7 @@ function practice() {
     return `${rows(main(all))}<details class="more"><summary>Umumiy mavzular <small>${other.length} ta, imtihonda ular ham chiqadi</small></summary>${rows(other)}</details>`; };
   show(`<div class="wrap narrow">
     <h1>Mashqlar</h1>
+    ${row('href="#/mock"', "Sinov imtihoni", "Rasmiy namuna tuzilishida: 35 tinglash, 35 o‘qish", "45 + 60 daqiqa")}
     <fieldset class="mode"><legend>Qanday ishlaysiz?</legend>
       <label><input type="radio" name="help" value="1" ${store.get("help", true) ? "checked" : ""}><span><b>Yordam bilan</b> Harakatlar va lug‘at bor, vaqt cheklanmagan</span></label>
       <label><input type="radio" name="help" value="" ${store.get("help", true) ? "" : "checked"}><span><b>Imtihondagidek</b> Harakatsiz matn, lug‘atsiz, vaqt bilan</span></label></fieldset>
@@ -339,6 +342,7 @@ function writing() {
   const drafts = store.get("drafts", {}), w = topicOf("writing", WRITING);
   show(`<div class="wrap narrow writing"><h1>Yozish</h1>
     <p class="lead">Imtihonda uchala matnga 60 daqiqa beriladi: ikki xatga 25, maqolaga 35 daqiqa. Bugun bittasini yozsangiz ham bo‘ladi. Matnlar shu qurilmada saqlanadi.</p>
+    <p class="wclock" id="wclock"></p>
     ${topicPicker("writing", WRITING)}
     <h2>Sizga kelgan xat</h2>${ar(w.mail, "p", "text mail")}
     ${w.tasks.map(t => `<section class="task"><div class="tools"><h2>${t.title}</h2><span>${t.level}, ${t.target}</span></div>
@@ -348,6 +352,7 @@ function writing() {
       <p class="count" id="${t.id}-n"></p>
       <button class="btn ghost" data-check="${t.id}">Matnni tekshirish</button><div id="${t.id}-c"></div></section>`).join("")}</div>`, "writing");
   w.tasks.forEach(t => { $("#" + t.id).value = drafts[t.id] || ""; showCount(t); });
+  writingClock();
 }
 function showCount(t) {
   const n = countWords($("#" + t.id).value), el = $(`#${t.id}-n`);
@@ -357,8 +362,11 @@ function showCount(t) {
 function checkText(id) {
   const t = writingTask(id), n = countWords($("#" + id).value), box = $(`#${id}-c`);
   if (!n) return box.innerHTML = `<p class="why">Avval bir necha gap yozing.</p>`;
-  box.innerHTML = `<fieldset class="mode"><legend>Matnni ovoz chiqarib o‘qing va belgilang</legend>${[...t.check, "Fe’l va ega, sifat va ot jinsda mos"].map(c => `<label><input type="checkbox"><span>${mix(c)}</span></label>`).join("")}</fieldset>
-    <p class="hint">Belgilanmagan bandni hozir tuzating. Bu o‘zini tekshirish, ball emas: matnni ustozga ham ko‘rsating.</p>`;
+  const text = $("#" + id).value, mail = topicOf("writing", WRITING).mail;
+  box.innerHTML = `${analysis(text, t, mail)}
+    <fieldset class="mode"><legend>Matnni ovoz chiqarib o‘qing va belgilang</legend>${[...t.check, "Fe’l va ega, sifat va ot jinsda mos"].map(c => `<label><input type="checkbox"><span>${mix(c)}</span></label>`).join("")}</fieldset>
+    <p class="hint">Belgilanmagan bandni hozir tuzating. Dastur faqat shaklni ko‘radi, grammatika va mazmunga ball qo‘ymaydi. Buning uchun matnni ustozga yoki sun’iy intellektga bering.</p>
+    <button class="btn ghost" data-m="copy" data-id="${id}">Savol va matndan nusxa olish</button>`;
   if (n >= 20) markDone("output");
 }
 
@@ -511,7 +519,7 @@ document.addEventListener("submit", e => {
   todayPage(); scrollTo(0, 0); app.focus({ preventScroll: true });
 });
 
-const ROUTES = { "": home, "#/": home, "#/today": todayPage, "#/practice": practice, "#/test": test, "#/result": result, "#/mistakes": mistakesPage, "#/words": words, "#/writing": writing, "#/speaking": speaking };
+const ROUTES = { "": home, "#/": home, "#/today": todayPage, "#/practice": practice, "#/test": test, "#/result": result, "#/mistakes": mistakesPage, "#/words": words, "#/writing": writing, "#/speaking": speaking, "#/mock": mockPage };
 function route() { clearInterval(ticker); hush(); stopTalk(); open = false; (ROUTES[location.hash] || home)(); scrollTo(0, 0); }
 addEventListener("hashchange", () => { if (location.hash === "#app") return app.focus(); route(); app.focus({ preventScroll: true }); });
 // The voice list can arrive late: refresh pages that depend on it

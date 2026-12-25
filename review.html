@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="uz" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Suhayl | Ustoz tekshiruvi</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23a8482c' d='M12 0l2.2 9.8L24 12l-9.8 2.2L12 24l-2.2-9.8L0 12l9.8-2.2z'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="styles.css">
+<style>
+.item { padding: 24px 0; border-bottom: 1px solid var(--line); display: grid; gap: 10px; } .item audio { width: 100%; }
+.item textarea { font: 400 1rem/1.5 var(--body); min-height: 48px; } .item .explain { margin: 0; } .item .explain p { margin-left: 40px; }
+.item.ok > h3::after { content: " — tasdiqlandi"; color: var(--good); } .sticky { position: sticky; top: 0; background: var(--page); padding: 12px 0; display: flex; gap: 12px; flex-wrap: wrap; align-items: center; border-bottom: 1px solid var(--line); z-index: 2; }
+</style>
+</head>
+<body>
+<main class="wrap narrow">
+  <h1>Ustoz tekshiruvi</h1>
+  <p class="lead">Har bir matnda to‘rt narsaga qarang: arabcha to‘g‘rimi, harakatlar joyidami, javob va izoh aniqmi, diniy ma’lumot va manbasi to‘g‘rimi. Belgilaringiz shu brauzerda saqlanadi. Tugatgach, izohlardan nusxa olib yuboring.</p>
+  <div class="sticky"><b id="done"></b><button class="btn" id="copy">Izohlardan nusxa olish</button></div>
+  <div id="list"></div>
+</main>
+<script src="data.js"></script>
+<script src="mock-data.js"></script>
+<script>
+const KEY = "suhayl.review", load = () => { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch { return {}; } };
+const state = load(), save = () => localStorage.setItem(KEY, JSON.stringify(state));
+const ar = (t, tag = "p", cls = "text") => `<${tag} class="ar ${cls}" lang="ar" dir="rtl">${t}</${tag}>`;
+const sound = f => `<audio controls preload="none" src="${f}"></audio>`;
+const quiz = q => `${q.q ? ar(q.q, "p", "q") : ""}<ol class="explain">${q.o.map((o, i) => `<li class="${i === q.a ? "right" : ""}"><div dir="rtl"><i>${"ABCDEFGHIJ"[i]}</i>${ar(o, "span", "")}</div>${Array.isArray(q.why) ? `<p>${q.why[i]}</p>` : ""}</li>`).join("")}</ol>${Array.isArray(q.why) ? "" : `<p>${q.why}</p>`}`;
+const items = [
+  ...SETS.map(s => ({ id: s.id, group: s.theme ? "Sahobalar va Islom" : "Umumiy matnlar", title: `${s.title} (${s.level})`, html: `${s.src ? `<p>Manba: ${s.src}</p>` : ""}${s.audio ? sound(s.audio) : ""}${ar(s.text)}<p>Lug‘at: ${Object.entries(s.gloss).map(([k, v]) => `${ar(k, "span", "")} — ${v[0]} (${ar(v[1], "span", "")})`).join("; ")}</p>${s.questions.map(quiz).join("")}` })),
+  ...GRAMMAR.flatMap(g => g.questions.map(q => ({ id: q.id, group: "Grammatika", title: q.rule, html: quiz(q) }))),
+  ...MOCKS.flatMap(m => ["listen", "read"].flatMap(k => m[k].map((p, i) => ({ id: `${m.id}-${k}-${i + 1}`, group: "Sinov imtihoni", title: `${k === "listen" ? "Tinglash" : "O‘qish"}, ${i + 1}-qism`,
+    html: `${ar(p.ask)}${(p.tracks || []).map((t, j) => sound(`audio/${m.id}-${i + 1}-${j + 1}.mp3`) + [].concat(t).map(x => ar(x)).join("")).join("")}${(p.text || []).map(x => ar(x)).join("")}${p.items.map(x => x.o ? quiz(x) : `${ar(x.q, "p", "q")}<p>Javob: ${ar(p.bank[x.a], "b", "")}. ${x.why}</p>`).join("")}` })))),
+  ...WORDS.map(w => ({ id: "w:" + w.ar, group: "So‘zlar", title: w.uz, html: `${ar(w.ar)}<p>Ildizi: ${ar(w.root, "span", "")}. ${w.note || ""}</p>${ar(w.ex)}<p>${w.exuz}</p>` })),
+  ...WRITING.map((w, i) => ({ id: "wr" + i, group: "Yozish", title: w.title, html: ar(w.mail) + w.tasks.map(t => `<p><b>${t.title}.</b> ${t.ask}</p>${t.phrases.map(p => `<p>${ar(p[0], "span", "")} — ${p[1]}</p>`).join("")}`).join("") })),
+  ...SPEAKING.map((s, i) => ({ id: "sp" + i, group: "Gapirish", title: s.title, html: s.steps.map(x => x.q.map(q => ar(q)).join("") + [...(x.pro || []), ...(x.con || [])].map(q => ar(q)).join("") + `<p>${x.tip}</p>`).join("") }))
+];
+const count = () => document.getElementById("done").textContent = `Tasdiqlandi: ${items.filter(x => state[x.id]?.ok).length} / ${items.length}`;
+document.getElementById("list").innerHTML = [...new Set(items.map(x => x.group))].map(g => { const mine = items.filter(x => x.group === g);
+  return `<details><summary>${g} <small>${mine.length} ta</small></summary>${mine.map(x => `<section class="item ${state[x.id]?.ok ? "ok" : ""}" data-id="${x.id}"><h3>${x.title}</h3>${x.html}
+    <label><input type="checkbox" ${state[x.id]?.ok ? "checked" : ""}> Xato yo‘q</label><textarea placeholder="Izoh: nimani tuzatish kerak?" aria-label="Izoh"></textarea></section>`).join("")}</details>`; }).join("");
+document.querySelectorAll(".item textarea").forEach(t => t.value = state[t.closest(".item").dataset.id]?.note || "");
+document.addEventListener("input", e => { const s = e.target.closest(".item"); if (!s) return;
+  state[s.dataset.id] = { ok: s.querySelector("input").checked, note: s.querySelector("textarea").value }; s.classList.toggle("ok", state[s.dataset.id].ok); save(); count(); });
+document.getElementById("copy").onclick = e => { const text = `Suhayl, ustoz izohlari. ${document.getElementById("done").textContent}\n\n` + items.filter(x => state[x.id]?.note?.trim()).map(x => `[${x.id}] ${x.title}: ${state[x.id].note.trim()}`).join("\n");
+  navigator.clipboard.writeText(text).then(() => e.target.textContent = "Nusxa olindi", () => prompt("Nusxa oling:", text)); };
+count();
+</script>
+</body>
+</html>

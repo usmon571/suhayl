@@ -486,6 +486,14 @@ document.addEventListener("click", e => {
       if (session.picks[q.id] === i) delete session.picks[q.id];
       focus = `[data-cut="${i}"]`;
     } else if (d.go) { session.at = +d.go; focus = `[data-go="${d.go}"]`; }
+    else if (d.act === "play" && set.audio) {
+      if (!session.help && sound && !sound.paused && !sound.ended && !sound.error) return;
+      const now = session; say("", set.audio); b.lastChild.textContent = "Yuklanmoqda...";
+      // A listen counts only once the sound has really started
+      sound.addEventListener("playing", () => { now.plays[set.id] = (now.plays[set.id] || 0) + 1; if (b.isConnected && !now.done) { test(); $('[data-act="play"]').focus({ preventScroll: true }); } }, { once: true });
+      sound.addEventListener("error", () => b.lastChild.textContent = "Yuklanmadi, qayta bosing");
+      return;
+    }
     else if (d.act === "play") { if (say(set.text, set.audio)) session.plays[set.id] = (session.plays[set.id] || 0) + 1; focus = '[data-act="play"]'; }
     else if (d.act === "harakat") { session.harakat = !session.harakat; focus = '[data-act="harakat"]'; }
     else if (d.act === "mark") { session.marked[q.id] = !session.marked[q.id]; focus = '[data-act="mark"]'; }

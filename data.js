@@ -18,7 +18,7 @@ const SETS = [
         "To‘g‘ri. تاجرًا معروفًا — «taniqli savdogar». تاجر va تجارة bitta ildizdan (ت ج ر).",
         "Tabiblik matnda tilga olinmagan.",
         "She’riyat ham tilga olinmagan."] },
-      { id: "s1b", q: "لماذا لُقب بالصديق؟", o: ["لأنه كان صديقًا للتجار", "لأنه كان أول خليفة", "لأنه أعتق بلالًا", "لأنه صدّق النبي ﷺ بلا تردد"], a: 3, why: [
+      { id: "s1b", q: "لماذا لُقب بالصديق؟", o: ["لأنه كان صديقًا للتجار", "لأنه كان أول خليفة", "لأنه أعتق بلالًا من العبودية", "لأنه صدّق النبي ﷺ بلا تردد"], a: 3, why: [
         "صَدِيق — «do‘st», صِدِّيق esa «juda rostgo‘y, chin dildan tasdiqlovchi». Harakatsiz yozuvda bir xil ko‘rinadi, ma’noni gapdan toping.",
         "Xalifa bo‘lgani to‘g‘ri, ammo laqab sababi bu emas.",
         "Bilolni ozod qilgani boshqa fazilati.",
@@ -76,7 +76,7 @@ const SETS = [
         "To‘g‘ri. سمعت بصدق محمد ﷺ وأمانته، فطلبت منه: فـ sababni natija bilan bog‘laydi.",
         "Boylik haqida gap yo‘q.",
         "Oilasi iltimos qilgani aytilmagan."] },
-      { id: "s3b", q: "ماذا فعلت خديجة حين عاد النبي ﷺ خائفًا؟", o: ["سافرت معه إلى الشام", "طلبت منه أن يصمت", "طمأنته وذكرت أخلاقه الحسنة", "دعت أهل مكة إلى بيتها"], a: 2, why: [
+      { id: "s3b", q: "ماذا فعلت خديجة حين عاد النبي ﷺ خائفًا؟", o: ["سافرت معه إلى الشام", "طلبت منه أن يصمت", "طمأنته وذكرت أخلاقه الحسنة", "دعت أهل مكة إلى بيتها للطعام"], a: 2, why: [
         "Shom safari ancha oldin bo‘lgan.",
         "Bunday iltimos matnda yo‘q.",
         "To‘g‘ri. فطمأنته ... لأنه يصل الرحم ويكرم الضيف: tinchlantirdi va go‘zal xulqlarini dalil qilib keltirdi.",
@@ -129,7 +129,7 @@ const SETS = [
       "يحفروا": ["qazishlari", "ح ف ر"], "المكشوفة": ["ochiq, himoyasiz", "ك ش ف"], "ينقل": ["tashiydi", "ن ق ل"], "فوجئ": ["hayron qoldi, kutmagan edi", "ف ج أ"]
     },
     questions: [
-      { id: "s5a", q: "ما الجديد في اقتراح سلمان رضي الله عنه؟", o: ["أن يخرج المسلمون من المدينة", "أن يطلبوا الصلح", "أنه طريقة لم يعرفها العرب من قبل", "أن يؤجلوا القتال إلى الشتاء"], a: 2, why: [
+      { id: "s5a", q: "ما الجديد في اقتراح سلمان رضي الله عنه؟", o: ["أن يخرج المسلمون من المدينة", "أن يطلبوا الصلح", "أنه طريقة لم يعرفها العرب من قبل", "أن يؤجلوا القتال حتى ينتهي فصل الشتاء"], a: 2, why: [
         "Aksincha, reja shaharda qolib himoyalanishga asoslangan.",
         "Sulh (الصلح) matnda tilga olinmagan.",
         "To‘g‘ri. فكرة لم يكن العرب يعرفونها. لم يكن + muzori’ — o‘tmishdagi davomli inkor: «bilmas edilar».",
@@ -139,7 +139,7 @@ const SETS = [
         "To‘g‘ri. شاور — «maslahat so‘radi». Oxirgi gapdagi المشورة («maslahat») ham shu ildizdan (ش و ر).",
         "Qarorni xabar qilish — أخبر. Bu yerda qaror hali yo‘q edi.",
         "Tashakkur — شكر."] },
-      { id: "s5c", q: "علام يدل نقل النبي ﷺ التراب مع أصحابه؟", o: ["على مشاركة القائد أصحابه في العمل", "على قلة عدد المسلمين", "على سهولة العمل", "على أن العمل انتهى بسرعة"], a: 0, why: [
+      { id: "s5c", q: "علام يدل نقل النبي ﷺ التراب مع أصحابه؟", o: ["على مشاركة القائد أصحابه في العمل", "على قلة عدد المسلمين", "على سهولة العمل", "على أن حفر الخندق انتهى في وقت قصير"], a: 0, why: [
         "To‘g‘ri. مع أصحابه — «sahobalari bilan birga». Bu xulosa chiqarish savoli: matnda العمل الجماعي («jamoaviy ish») deb umumlashtirilgan.",
         "Sonlari haqida ma’lumot berilmagan.",
         "Aksincha: رغم البرد والجوع — sovuq va ochlikka qaramay.",
@@ -158,7 +158,7 @@ const SETS = [
       "أهون": ["yengilroq", "ه و ن"], "بدقة": ["aniqlik, sinchkovlik bilan", "د ق ق"], "الآيات": ["oyatlar", "أ ي ي"], "صدورهم": ["ko‘kslari (xotiralari)", "ص د ر"]
     },
     questions: [
-      { id: "s6a", q: "لماذا تعلم زيد كتابة اليهود؟", o: ["ليسافر إلى بلادهم", "ليعلمها للصحابة", "ليعمل بالتجارة معهم", "ليكتب رسائل النبي ﷺ إليهم ويقرأ رسائلهم"], a: 3, why: [
+      { id: "s6a", q: "لماذا تعلم زيد كتابة اليهود؟", o: ["ليسافر إلى بلادهم", "ليعلمها للصحابة الذين يسافرون إلى الشام", "ليعمل بالتجارة معهم", "ليكتب رسائل النبي ﷺ إليهم ويقرأ رسائلهم"], a: 3, why: [
         "Safar haqida gap yo‘q.",
         "O‘rgatish maqsad qilib qo‘yilmagan.",
         "Savdo matnda tilga olinmagan.",
@@ -168,7 +168,7 @@ const SETS = [
         "Masofa haqida gap yo‘q.",
         "ومع ذلك قام بها — «shunga qaramay bajardi». Demak rad etmagan.",
         "Bu so‘zma-so‘z tushunish. Matnda tashbeh ishlatilgan."] },
-      { id: "s6c", q: "من أين جمع زيد الآيات؟", o: ["من رسائل الملوك", "من المكتوب ومن حفظ الرجال", "من ذاكرته وحده", "من كتب اليهود"], a: 1, why: [
+      { id: "s6c", q: "من أين جمع زيد الآيات؟", o: ["من رسائل الملوك", "من المكتوب ومن حفظ الرجال", "من ذاكرته وحده دون سؤال أحد", "من كتب اليهود"], a: 1, why: [
         "Podshohlar matnda yo‘q.",
         "To‘g‘ri. مما كُتب («yozilganlardan») va مما حفظه الرجال («kishilar yod olganidan»): ikki manba.",
         "O‘zining xotirasi bilan cheklanmagan, shuning uchun بدقة كبيرة deyilgan.",
@@ -192,7 +192,7 @@ const SETS = [
         "Vabo tugashini kutmagan, qaytgan.",
         "To‘g‘ri. Avval muhojirlar, keyin ansorlar, so‘ng Quraysh keksalari. فلما va ثم voqealar tartibini ko‘rsatadi.",
         "Xat haqida gap yo‘q."] },
-      { id: "s7b", q: "ما المقصود بقول عمر «نفر من قدر الله إلى قدر الله»؟", o: ["أن الهروب لا فائدة منه", "أن الأخذ بالأسباب هو أيضًا من قدر الله", "أن الشام أفضل من المدينة", "أن السفر ممنوع دائمًا"], a: 1, why: [
+      { id: "s7b", q: "ما المقصود بقول عمر «نفر من قدر الله إلى قدر الله»؟", o: ["أن الهروب لا فائدة منه", "أن الأخذ بالأسباب هو أيضًا من قدر الله", "أن الشام أفضل من المدينة", "أن السفر إلى بلاد بعيدة ممنوع في كل الأحوال"], a: 1, why: [
         "Agar shunday bo‘lsa, u qaytmagan bo‘lardi.",
         "To‘g‘ri. Oxirgi gap buni ochib beradi: التوكل لا يتعارض مع الأخذ بالأسباب — tavakkul sabablarni qilishga zid emas.",
         "Joylar qiyoslanmagan.",
@@ -232,7 +232,7 @@ const SETS = [
         "Aksincha: odamlar Ibn Abbosdan so‘rash uchun yig‘ilgan.",
         "Unutgani aytilmagan.",
         "To‘g‘ri. كان هذا الفتى أعقل مني — «bu yigit mendan aqlliroq ekan»: xatosini tan oldi."] },
-      { id: "s8d", q: "ما الفكرة الرئيسة في النص؟", o: ["السفر ضروري لكل عالم", "كبار السن أعلم دائمًا", "الصبر في طلب العلم يؤتي ثماره", "النوم وقت الظهيرة مفيد"], a: 2, why: [
+      { id: "s8d", q: "ما الفكرة الرئيسة في النص؟", o: ["السفر ضروري لكل عالم", "كبار السن أعلم دائمًا", "الصبر في طلب العلم يؤتي ثماره", "النوم وقت الظهيرة مفيد للطالب المجتهد"], a: 2, why: [
         "Safar matnda yo‘q.",
         "دائمًا («doim») keskin so‘z. Hikoya buning aksini ko‘rsatadi.",
         "To‘g‘ri. يؤتي ثماره — «mevasini beradi». Boshida kutish va chang, oxirida — atrofida savol so‘rayotgan odamlar.",
@@ -293,12 +293,12 @@ const SETS = [
         "Safarlar haqida gap yo‘q.",
         "To‘g‘ri. حياة مريحة بين أهله الأغنياء. Keyingi ترك ذلك كله («hammasini tark etdi») shunga qaytadi.",
         "Matn aynan shundan boshlanadi."] },
-      { id: "t3b", q: "لماذا أرسله النبي ﷺ إلى المدينة؟", o: ["ليعلم أهلها القرآن", "ليبني بيتًا", "ليتاجر فيها", "ليزور أهله"], a: 0, why: [
+      { id: "t3b", q: "لماذا أرسله النبي ﷺ إلى المدينة؟", o: ["ليعلم أهلها القرآن", "ليبني بيتًا", "ليتاجر مع أهلها وأهل مكة", "ليزور أهله"], a: 0, why: [
         "To‘g‘ri. ليعلّم أهلها القرآن — «ahliga Qur’on o‘rgatish uchun».",
         "Uy qurish aytilmagan.",
         "Savdo ham aytilmagan.",
         "Oilasi Makkada edi."] },
-      { id: "t3c", q: "بم تميز أسلوبه في الدعوة؟", o: ["بالشدة", "بالسرعة", "بكثرة المال", "بالهدوء وطلب الاستماع أولًا"], a: 3, why: [
+      { id: "t3c", q: "بم تميز أسلوبه في الدعوة؟", o: ["بالشدة", "بالسرعة", "بكثرة المال والهدايا للناس", "بالهدوء وطلب الاستماع أولًا"], a: 3, why: [
         "Qattiqlik emas, xotirjamlik: بهدوء.",
         "Tezlik haqida gap yo‘q.",
         "Molini tark etgan edi.",
@@ -315,12 +315,12 @@ const SETS = [
         "To‘g‘ri. لم يكن يكتفي ... بل كان يتحقق — «kifoyalanmas, balki tekshirar edi». Muhim fikr بل dan keyin.",
         "Aksincha: eshitganining o‘zi yetarli emas edi.",
         "Ko‘p shaharlarga safar qilgan."] },
-      { id: "t4b", q: "كم استغرق تأليف «الصحيح»؟", o: ["ست سنوات", "ستين سنة", "ست عشرة سنة تقريبًا", "سنة واحدة"], a: 2, why: [
+      { id: "t4b", q: "كم استغرق تأليف «الصحيح»؟", o: ["ست سنوات", "أكثر من ستين سنة بقليل", "ست عشرة سنة تقريبًا", "سنة واحدة"], a: 2, why: [
         "ست (6) ning yonida عشرة ham bor edi.",
         "ستين (60) emas. Sonlarni oxirigacha tinglang.",
         "To‘g‘ri. نحو ست عشرة سنة. نحو = تقريبًا: «taxminan».",
         "Bir yil aytilmagan."] },
-      { id: "t4c", q: "ما الدرس الذي يستخلصه المتحدث لعصرنا؟", o: ["التثبت من الخبر قبل نشره", "ترك وسائل التواصل", "السفر إلى بغداد", "حفظ الأخبار كلها"], a: 0, why: [
+      { id: "t4c", q: "ما الدرس الذي يستخلصه المتحدث لعصرنا؟", o: ["التثبت من الخبر قبل نشره", "ترك وسائل التواصل الحديثة كلها", "السفر إلى بغداد", "حفظ الأخبار كلها"], a: 0, why: [
         "To‘g‘ri. أن نسأل قبل النشر: من قال هذا؟ التثبت — «aniqlashtirish» — shu fikrning bir so‘zdagi ifodasi.",
         "Tark etishga chaqirmaydi, tekshirishga chaqiradi.",
         "Bag‘dod — Imomning safar manzillaridan biri, xolos.",
@@ -341,7 +341,7 @@ const SETS = [
         "To‘g‘ri. فعرض على أخيه نصف ماله. عرض على — «...ga taklif qildi».",
         "Qo‘y haqidagi gap Nabiy ﷺ ning so‘zlarida, to‘ydan keyin.",
         "Uy matnda aytilmagan."] },
-      { id: "s9b", q: "كيف كان رد عبد الرحمن؟", o: ["قبل المال كله", "غضب من العرض", "طلب مالًا أكثر", "شكره وسأل عن السوق"], a: 3, why: [
+      { id: "s9b", q: "كيف كان رد عبد الرحمن؟", o: ["قبل المال كله", "غضب من العرض ولم يجب", "طلب مالًا أكثر", "شكره وسأل عن السوق"], a: 3, why: [
         "Olmadi, o‘zi ishlashni tanladi.",
         "Aksincha, minnatdor bo‘lib duo qildi: دعا له بالبركة.",
         "Bunday iltimos yo‘q.",
@@ -365,7 +365,7 @@ const SETS = [
       "السراج": ["chiroq", "س ر ج"], "يتظاهران": ["o‘zini ... qilib ko‘rsatadilar (ikkisi)", "ظ ه ر"], "وباتا": ["va tunni o‘tkazdilar (ikkisi)", "ب ي ت"], "تمدح": ["maqtaydi", "م د ح"]
     },
     questions: [
-      { id: "s10a", q: "لماذا أطفأت المرأة السراج؟", o: ["لأنه كان مكسورًا", "لينام الضيف", "حتى لا يعرف الضيف أنهما لا يأكلان", "لتوفر الزيت"], a: 2, why: [
+      { id: "s10a", q: "لماذا أطفأت المرأة السراج؟", o: ["لأن السراج كان مكسورًا ويحتاج إلى إصلاح", "لينام الضيف", "حتى لا يعرف الضيف أنهما لا يأكلان", "لتوفر الزيت"], a: 2, why: [
         "Buzilmagan: كأنها تصلحه — «go‘yo tuzatayotgandek».",
         "Mehmon ovqatlanayotgan edi.",
         "To‘g‘ri. Qorong‘ida er-xotin o‘zini ovqat yeyayotgandek ko‘rsatgan: يتظاهران بالأكل.",
@@ -409,7 +409,7 @@ const SETS = [
         "To‘g‘ri. وشرب النبي ﷺ آخرهم.",
         "Abu Bakr bu uyda bo‘lgani aytilmagan.",
         "Ular birinchi ichganlar."] },
-      { id: "s11d", q: "أي عبارة تصف أهل الصفة؟", o: ["تجار من مكة", "حراس المدينة", "فقراء بلا أهل ولا مال", "ضيوف ليوم واحد"], a: 2, why: [
+      { id: "s11d", q: "أي عبارة تصف أهل الصفة؟", o: ["تجار من مكة يزورون المدينة", "حراس المدينة", "فقراء بلا أهل ولا مال", "ضيوف ليوم واحد"], a: 2, why: [
         "Savdogar emas, kambag‘al edilar.",
         "Qo‘riqchilik aytilmagan.",
         "To‘g‘ri. فقراء لا أهل لهم ولا مال. لا أهل = بلا أهل.",
@@ -439,7 +439,7 @@ const SETS = [
         "To‘g‘ri. أشار على — «maslahat berdi». مشورة, استشار ham shu ildizdan.",
         "G‘azab — غضب.",
         "Predlogga qarang: أشار إلى — «ko‘rsatdi», أشار على — «maslahat berdi»."] },
-      { id: "s12d", q: "ما الفكرة التي يختم بها النص؟", o: ["الصمت علامة الرضا", "الصلح أفضل من الحرب", "كثرة الكلام تقنع الناس", "القدوة العملية أقوى من الكلام أحيانًا"], a: 3, why: [
+      { id: "s12d", q: "ما الفكرة التي يختم بها النص؟", o: ["الصمت علامة الرضا", "الصلح أفضل من الحرب", "كثرة الكلام تقنع الناس أكثر من الأفعال", "القدوة العملية أقوى من الكلام أحيانًا"], a: 3, why: [
         "Bunday xulosa qilinmagan.",
         "To‘g‘ri fikr bo‘lishi mumkin, ammo matn boshqa narsa bilan tugaydi.",
         "Xulosa buning teskarisi.",
@@ -461,7 +461,7 @@ const SETS = [
         "Odamlar yo‘q edi.",
         "Qo‘rquv haqida gap yo‘q.",
         "To‘g‘ri. عطشان كما كنت — «men kabi chanqagan»."] },
-      { id: "t5c", q: "ما الدرس من القصة؟", o: ["في الإحسان إلى الحيوان أجر", "يجب حفر الآبار", "السفر وحيدًا خطر", "الكلاب تحرس البيوت"], a: 0, why: [
+      { id: "t5c", q: "ما الدرس من القصة؟", o: ["في الإحسان إلى الحيوان أجر", "يجب حفر الآبار", "السفر وحيدًا في الصحراء خطر", "الكلاب تحرس البيوت"], a: 0, why: [
         "To‘g‘ri. في الإحسان إلى كل حيٍّ أجرًا — har bir jonzotga yaxshilikda savob bor.",
         "Quduq qazish haqida gap yo‘q.",
         "Bunday xulosa qilinmagan.",
@@ -527,7 +527,7 @@ const SETS = [
       "نبطئ": ["sekinlashamiz", "ب ط أ"], "ندون": ["yozib boramiz", "د و ن"], "تفاصيل": ["tafsilotlar", "ف ص ل"]
     },
     questions: [
-      { id: "r2a", q: "ما الفكرة الرئيسة في النص؟", o: ["القراءة من الشاشة أفضل دائمًا", "يجب أن نترك الكتب الإلكترونية", "لا فرق أبدًا بين الشاشة والورق", "أثر الشاشة يختلف باختلاف النص وطريقة القراءة"], a: 3, why: [
+      { id: "r2a", q: "ما الفكرة الرئيسة في النص؟", o: ["القراءة من الشاشة أفضل دائمًا", "يجب أن نترك الكتب الإلكترونية ونعود إلى الورق", "لا فرق أبدًا بين الشاشة والورق", "أثر الشاشة يختلف باختلاف النص وطريقة القراءة"], a: 3, why: [
         "دائمًا («doim») kabi keskin so‘zlardan ehtiyot bo‘ling. Matn bunday demaydi.",
         "Matnda teskarisi: ولا يعني ذلك أن نترك — «bu ularni tashlash kerak degani emas».",
         "Bu matn boshidagi ko‘pchilikning fikri. غير أن («biroq») dan keyin muallif uni rad etadi.",
@@ -563,7 +563,7 @@ const SETS = [
         "تبسيط — «soddalashtirish», تفصيل esa uning teskarisi: «batafsil bayon».",
         "To‘g‘ri. تبسيط «soddalashtirish», مخل esa أخلّ («buzdi») fe’lidan: haqiqatni buzadigan darajada soddalashtirish.",
         "Matnda fikrning eskiligi haqida gap yo‘q."] },
-      { id: "r3c", q: "ما الذي يصعب على الآلة نقله بحسب النص؟", o: ["المعاني غير المصرح بها", "الجمل الطويلة", "المعلومات الدقيقة", "أسماء الأماكن"], a: 0, why: [
+      { id: "r3c", q: "ما الذي يصعب على الآلة نقله بحسب النص؟", o: ["المعاني غير المصرح بها", "الجمل الطويلة", "المعلومات الدقيقة والأرقام", "أسماء الأماكن"], a: 0, why: [
         "To‘g‘ri. Kinoya, ishora va ataylab aytilmagan narsa — bularning umumiy nomi «ochiq aytilmagan ma’nolar».",
         "Gap uzunligi matnda tilga olinmagan.",
         "Aksincha: mashina ma’noni نقلًا دقيقًا («aniq») yetkazishi mumkin deyilgan.",
@@ -617,7 +617,7 @@ const SETS = [
         "Do‘stlari bilan u futbolda tanishgan, birga yurishlari aytilmagan.",
         "To‘g‘ri. قريب من مدرستي، فأذهب ... ماشيًا: bu yerdagi فـ «shuning uchun» ma’nosida, sababdan natijaga o‘tadi.",
         "Shifokor matnda umuman tilga olinmagan."] },
-      { id: "r4b", q: "أين تعرف الكاتب إلى أصدقائه الجدد؟", o: ["في المدرسة", "في ملعب كرة القدم", "في حديقة البيت", "في الحافلة"], a: 1, why: [
+      { id: "r4b", q: "أين تعرف الكاتب إلى أصدقائه الجدد؟", o: ["في المدرسة", "في ملعب كرة القدم", "في حديقة البيت الجديد", "في الحافلة"], a: 1, why: [
         "Maktab faqat uyga yaqinligi sababli tilga olingan.",
         "To‘g‘ri. Qo‘shnisi futbolga chaqirgan, هناك («o‘sha yerda») so‘zi aynan shu joyga ishora qiladi.",
         "Bog‘da onasi gul ekkan, tanishuv u yerda bo‘lmagan.",
@@ -651,7 +651,7 @@ const SETS = [
         "Chegirma talabalar uchun, yangi boshlovchilar uchun emas.",
         "Bepul bo‘lgani bir oy emas, bitta dars: درسًا واحدًا.",
         "Poyabzalni har kim o‘zi kiyib keladi, klub berishi aytilmagan."] },
-      { id: "r5c", q: "من يجب أن يأتي مع أحد والديه؟", o: ["كل الطلاب", "المبتدئون", "من لم يبلغ السادسة عشرة", "من يأتي يوم الجمعة"], a: 2, why: [
+      { id: "r5c", q: "من يجب أن يأتي مع أحد والديه؟", o: ["كل الطلاب", "المبتدئون", "من لم يبلغ السادسة عشرة", "من يأتي إلى النادي يوم الجمعة"], a: 2, why: [
         "Talabalardan faqat guvohnoma so‘raladi.",
         "Yangi boshlovchilarga bunday shart qo‘yilmagan.",
         "To‘g‘ri. أقل من ست عشرة سنة — «16 yoshdan kichik», لم يبلغ السادسة عشرة — «16 ga yetmagan». Bir ma’no, ikki ifoda.",
@@ -670,12 +670,12 @@ const SETS = [
       "غرس": ["ko‘chat ekish", "غ ر س"], "العناية": ["parvarish", "ع ن ي"], "الخبراء": ["mutaxassislar", "خ ب ر"], "المناخ": ["iqlim", "ن و خ"]
     },
     questions: [
-      { id: "r6a", q: "لماذا تبقى المدن حارة في الليل؟", o: ["لكثرة السيارات ليلًا", "لأن المباني تطلق الحرارة التي امتصتها نهارًا", "لأن الأشجار تمنع حركة الهواء", "لأن القرى المحيطة بها حارة"], a: 1, why: [
+      { id: "r6a", q: "لماذا تبقى المدن حارة في الليل؟", o: ["لكثرة السيارات ليلًا", "لأن المباني تطلق الحرارة التي امتصتها نهارًا", "لأن الأشجار تمنع حركة الهواء", "لأن القرى المحيطة بها أشد حرارة من المدينة"], a: 1, why: [
         "Mashinalar haqida matnda gap yo‘q. O‘z bilimingizdan emas, matndan javob izlang.",
         "To‘g‘ri. يرجع ذلك إلى أن («buning sababi shuki») dan keyin izoh keladi: kunduzi yutadi, kechasi chiqaradi.",
         "Aksincha: daraxt havoni salqinlatadi.",
         "Qishloqlar shahardan salqinroq ekani aytilgan."] },
-      { id: "r6b", q: "ما المشكلة في زراعة الأشجار بحسب النص؟", o: ["أنها لا تبرد الهواء", "أنها تشغل مساحة كبيرة", "أن ثمنها مرتفع", "أن كثيرًا منها يموت لقلة الرعاية"], a: 3, why: [
+      { id: "r6b", q: "ما المشكلة في زراعة الأشجار بحسب النص؟", o: ["أنها لا تبرد الهواء", "أنها تشغل مساحة كبيرة من الشوارع", "أن ثمنها مرتفع", "أن كثيرًا منها يموت لقلة الرعاية"], a: 3, why: [
         "Matnda teskarisi: بل تبرد الهواء أيضًا.",
         "Joy masalasi tilga olinmagan.",
         "Narx haqida ham gap yo‘q.",
@@ -699,17 +699,17 @@ const SETS = [
       "يمتلئ": ["to‘ladi", "م ل أ"], "ويشرف": ["va nazorat qiladi", "ش ر ف"], "متطوعون": ["ko‘ngillilar", "ط و ع"], "ثقة": ["ishonch", "و ث ق"]
     },
     questions: [
-      { id: "r7a", q: "ماذا توقع الجيران في البداية؟", o: ["أن يمتلئ الصندوق كل مساء", "أن تبيع سلمى الكتب", "أن يأخذ الناس الكتب ولا يتركوا غيرها", "أن ينتشر المشروع في المدينة"], a: 2, why: [
+      { id: "r7a", q: "ماذا توقع الجيران في البداية؟", o: ["أن يمتلئ الصندوق كل مساء", "أن تبيع سلمى الكتب", "أن يأخذ الناس الكتب ولا يتركوا غيرها", "أن ينتشر المشروع في المدينة بسرعة كبيرة"], a: 2, why: [
         "Bu haqiqatda bo‘lgan voqea, qo‘shnilar kutgani emas.",
         "Sotish haqida gap yo‘q: qoida «ol va o‘rniga qo‘y».",
         "To‘g‘ri. أن تختفي الكتب — «kitoblar g‘oyib bo‘lishini» kutishgan, ya’ni olib ketib, o‘rniga qo‘ymaydilar deb o‘ylashgan.",
         "Loyiha keyinchalik tarqalgan, buni hech kim oldindan kutmagan."] },
-      { id: "r7b", q: "ما معنى «لم يعد أصحابها يحتاجون إليها»؟", o: ["كانوا يحتاجون إليها ثم استغنوا عنها", "لم يحتاجوا إليها قط", "ما زالوا يحتاجون إليها", "سيحتاجون إليها قريبًا"], a: 0, why: [
+      { id: "r7b", q: "ما معنى «لم يعد أصحابها يحتاجون إليها»؟", o: ["كانوا يحتاجون إليها ثم استغنوا عنها", "لم يحتاجوا إليها قط", "ما زالوا يحتاجون إليها", "سيحتاجون إليها قريبًا ولذلك يحتفظون بها"], a: 0, why: [
         "To‘g‘ri. لم يعد + muzori’ = «endi ... emas»: avval kerak edi, hozir kerak emas.",
         "قط («hech qachon») ortiqcha: ilgari kerak bo‘lgan.",
         "ما زال — «hali ham», ya’ni aynan teskari ma’no.",
         "Kelajak haqida gap yo‘q."] },
-      { id: "r7c", q: "كيف تطور المشروع؟", o: ["توقف بعد أيام", "صار مكتبة كبيرة", "انتقل إلى الإنترنت", "انتشر في المدينة بمساعدة متطوعين"], a: 3, why: [
+      { id: "r7c", q: "كيف تطور المشروع؟", o: ["توقف بعد أيام", "صار مكتبة كبيرة فيها موظفون وقاعات", "انتقل إلى الإنترنت", "انتشر في المدينة بمساعدة متطوعين"], a: 3, why: [
         "Qo‘shnilar shunday bo‘ladi deb o‘ylashgan, ammo teskarisi sodir bo‘lgan (العكس).",
         "Bitta katta kutubxona emas, o‘nlab kichik qutilar paydo bo‘lgan.",
         "Internet matnda tilga olinmagan.",
@@ -743,7 +743,7 @@ const SETS = [
         "Muallif cheklash tarafdori emas: وليس المقصود ... تقييد الحرية.",
         "Keyinga surish matnda ortiqcha tanlovning salbiy oqibati sifatida keltirilgan.",
         "Oxirgi gapda aynan shu rad etiladi: لا باستعراض كل ما هو متاح."] },
-      { id: "r8d", q: "ما وظيفة «بيد أن» في النص؟", o: ["تقديم مثال", "بيان السبب", "الانتقال إلى رأي مخالف", "تلخيص ما سبق"], a: 2, why: [
+      { id: "r8d", q: "ما وظيفة «بيد أن» في النص؟", o: ["تقديم مثال يوضح الفكرة", "بيان السبب", "الانتقال إلى رأي مخالف", "تلخيص ما سبق"], a: 2, why: [
         "Misol keyingi gapda keladi. Misol uchun على سبيل المثال ishlatiladi.",
         "Sabab لأن yoki إذ bilan bildiriladi.",
         "To‘g‘ri. بيد أن = غير أن = لكن: «biroq». C1 matnlarida asosiy fikr ko‘pincha shundan keyin keladi.",
@@ -784,7 +784,7 @@ const SETS = [
     text: "مَرْحَبًا يَا سَارَة، أَنَا لَيْلَى. كُنَّا قَدِ اتَّفَقْنَا عَلَى أَنْ نَلْتَقِيَ يَوْمَ الثُّلَاثَاءِ أَمَامَ السِّينِمَا، لَكِنَّ عِنْدِي مَوْعِدًا عِنْدَ طَبِيبِ الأَسْنَانِ فِي ذَلِكَ اليَوْمِ. هَلْ يُنَاسِبُكِ يَوْمُ الأَرْبِعَاءِ فِي الوَقْتِ نَفْسِهِ؟ إِذَا وَافَقْتِ، فَسَأَشْتَرِي التَّذَاكِرَ اللَّيْلَةَ. اِتَّصِلِي بِي قَبْلَ التَّاسِعَةِ مِنْ فَضْلِكِ.",
     gloss: { "اتفقنا": ["kelishdik", "و ف ق"], "موعدا": ["belgilangan qabul", "و ع د"], "يناسبك": ["senga to‘g‘ri keladi", "ن س ب"], "وافقت": ["rozi bo‘lsang", "و ف ق"], "اتصلي": ["qo‘ng‘iroq qil", "و ص ل"] },
     questions: [
-      { id: "l3a", q: "لماذا تريد ليلى تغيير الموعد؟", o: ["لأن السينما مغلقة", "لأن عندها موعدًا عند الطبيب", "لأن التذاكر نفدت", "لأنها مسافرة"], a: 1, why: [
+      { id: "l3a", q: "لماذا تريد ليلى تغيير الموعد؟", o: ["لأن السينما مغلقة يوم الثلاثاء", "لأن عندها موعدًا عند الطبيب", "لأن التذاكر نفدت", "لأنها مسافرة"], a: 1, why: [
         "Kinoteatr yopiqligi aytilmagan.",
         "To‘g‘ri. لكن dan keyin sabab keladi: عندي موعدًا عند طبيب الأسنان — tish shifokoriga yozilgan.",
         "Chiptalarni u hali olmagan, bugun kechqurun oladi.",
@@ -806,7 +806,7 @@ const SETS = [
     text: "نَشْرَةُ الطَّقْسِ: يَكُونُ الجَوُّ غَدًا مُشْمِسًا فِي الصَّبَاحِ، ثُمَّ تَظْهَرُ الغُيُومُ بَعْدَ الظُّهْرِ، وَيَسْقُطُ المَطَرُ فِي المَسَاءِ عَلَى المَنَاطِقِ الجَبَلِيَّةِ. دَرَجَةُ الحَرَارَةِ نَهَارًا خَمْسَ عَشْرَةَ دَرَجَةً، وَتَنْخَفِضُ لَيْلًا إِلَى خَمْسِ دَرَجَاتٍ. نَنْصَحُ المُسَافِرِينَ إِلَى الجِبَالِ بِالِانْطِلَاقِ صَبَاحًا.",
     gloss: { "الغيوم": ["bulutlar", "غ ي م"], "الجبلية": ["tog‘li", "ج ب ل"], "وتنخفض": ["va pasayadi", "خ ف ض"], "ننصح": ["maslahat beramiz", "ن ص ح"], "بالانطلاق": ["yo‘lga chiqishni", "ط ل ق"] },
     questions: [
-      { id: "l4a", q: "أين يسقط المطر غدًا؟", o: ["في كل المدن", "على الساحل", "لن يسقط المطر", "في المناطق الجبلية"], a: 3, why: [
+      { id: "l4a", q: "أين يسقط المطر غدًا؟", o: ["في كل المدن", "على الساحل وفي الجنوب", "لن يسقط المطر", "في المناطق الجبلية"], a: 3, why: [
         "Butun mamlakat aytilmagan, faqat bitta hudud.",
         "الساحل — «sohil». Matnda bu so‘z yo‘q.",
         "Ertalab quyoshli, ammo kechqurun yomg‘ir yog‘adi.",
@@ -816,7 +816,7 @@ const SETS = [
         "15 daraja — kunduzgi harorat (نهارًا).",
         "خمس (5) va خمسين (50) ni ajratib eshiting.",
         "10 matnda aytilmagan."] },
-      { id: "l4c", q: "لماذا يُنصح بالسفر إلى الجبال صباحًا؟", o: ["لأن الحافلات قليلة مساءً", "لأن الصباح أبرد", "لأن الجو يكون مشمسًا قبل المطر", "لأن الطرق مزدحمة ليلًا"], a: 2, why: [
+      { id: "l4c", q: "لماذا يُنصح بالسفر إلى الجبال صباحًا؟", o: ["لأن الحافلات قليلة مساءً", "لأن الصباح أبرد", "لأن الجو يكون مشمسًا قبل المطر", "لأن الطرق تكون مزدحمة في الليل"], a: 2, why: [
         "Avtobuslar haqida gap yo‘q.",
         "Sovuqroq vaqt — kecha, va bu sabab ham emas.",
         "To‘g‘ri. Sabab ochiq aytilmagan, uni xulosa qilish kerak: ertalab quyosh, kechqurun tog‘da yomg‘ir.",
@@ -828,7 +828,7 @@ const SETS = [
     text: "كَثِيرًا مَا يَسْأَلُنِي النَّاسُ كَيْفَ تَعَلَّمْتُ أَرْبَعَ لُغَاتٍ. الحَقِيقَةُ أَنَّنِي لَسْتُ مَوْهُوبًا، فَقَدْ رَسَبْتُ فِي أَوَّلِ امْتِحَانٍ لِي فِي اللُّغَةِ الإِنْجِلِيزِيَّةِ. مَا غَيَّرَ الأَمْرَ هُوَ أَنَّنِي تَوَقَّفْتُ عَنِ الخَوْفِ مِنَ الخَطَأِ، وَبَدَأْتُ أَتَكَلَّمُ كُلَّ يَوْمٍ وَلَوْ خَمْسَ دَقَائِقَ. أَنْصَحُ كُلَّ مُتَعَلِّمٍ بِأَنْ يُسَجِّلَ صَوْتَهُ ثُمَّ يَسْتَمِعَ إِلَيْهِ بَعْدَ شَهْرٍ، فَسَيُدْهِشُهُ الفَرْقُ.",
     gloss: { "موهوبا": ["iqtidorli", "و ه ب"], "رسبت": ["yiqildim (imtihondan)", "ر س ب"], "توقفت": ["to‘xtatdim", "و ق ف"], "يسجل": ["yozib oladi", "س ج ل"], "فسيدهشه": ["uni hayratga soladi", "د ه ش"] },
     questions: [
-      { id: "l5a", q: "ما الذي ساعد المتحدث على التعلم؟", o: ["موهبته الكبيرة", "السفر إلى الخارج", "كثرة الامتحانات", "أنه لم يعد يخاف من الخطأ"], a: 3, why: [
+      { id: "l5a", q: "ما الذي ساعد المتحدث على التعلم؟", o: ["موهبته الكبيرة", "السفر إلى الخارج", "كثرة الامتحانات في الجامعة", "أنه لم يعد يخاف من الخطأ"], a: 3, why: [
         "لست موهوبًا — «iqtidorli emasman». Inkorni o‘tkazib yubormang.",
         "Chet elga borish aytilmagan.",
         "Imtihon faqat yiqilgani misolida keltirilgan.",
@@ -838,7 +838,7 @@ const SETS = [
         "To‘g‘ri. رسبت في أول امتحان — «birinchi imtihondan yiqildim».",
         "Imtihonga kirgan, lekin o‘ta olmagan.",
         "Natijani aniq aytadi."] },
-      { id: "l5c", q: "بم ينصح المتعلمين؟", o: ["بتسجيل أصواتهم والاستماع إليها لاحقًا", "بالدراسة خمس ساعات كل يوم", "بتعلم أربع لغات معًا", "بحفظ القواعد أولًا"], a: 0, why: [
+      { id: "l5c", q: "بم ينصح المتعلمين؟", o: ["بتسجيل أصواتهم والاستماع إليها لاحقًا", "بالدراسة خمس ساعات كل يوم دون راحة", "بتعلم أربع لغات معًا", "بحفظ القواعد أولًا"], a: 0, why: [
         "To‘g‘ri. يسجل صوته ثم يستمع إليه بعد شهر — ovozini yozib, bir oydan keyin eshitadi. Buni «Gapirish» bo‘limida sinab ko‘ring.",
         "خمس دقائق — besh daqiqa, soat emas.",
         "To‘rt til — uning tajribasi, maslahati emas.",
@@ -855,7 +855,7 @@ const SETS = [
         "Uy ishlari tilga olinmagan.",
         "To‘g‘ri. ليست في ... بل في ... — «...da emas, balki ...da». Javob بل dan keyin keladi.",
         "Pul haqida gap yo‘q."] },
-      { id: "l6b", q: "ما موقف المتحدث من الهاتف؟", o: ["يدعو إلى تركه نهائيًا", "يرى أن تركه تمامًا غير واقعي", "لا يراه سببًا للتشتت", "يراه ضروريًا للنجاح"], a: 1, why: [
+      { id: "l6b", q: "ما موقف المتحدث من الهاتف؟", o: ["يدعو إلى تركه نهائيًا", "يرى أن تركه تمامًا غير واقعي", "لا يراه سببًا للتشتت", "يراه ضروريًا للنجاح في العمل"], a: 1, why: [
         "لا أدعو إلى التخلي عن الهاتف — «telefondan voz kechishga chaqirmayman».",
         "To‘g‘ri. فهذا غير واقعي — «bu real emas». U o‘rtacha yechim taklif qiladi.",
         "Xabardan xabarga o‘tishni chalg‘ish misoli qilib keltiradi.",

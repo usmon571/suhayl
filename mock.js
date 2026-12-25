@@ -40,7 +40,7 @@ const playBtn = (part, t) => { const n = playsLeft(part, t);
 function mockPart() {
   const parts = mockParts(mk), p = parts[mk.part], from = firstOf(parts, mk.part), total = firstOf(parts, parts.length), last = mk.part === parts.length - 1;
   let track = -1;
-  show(`<div class="wrap narrow mock">
+  show(`<div class="wrap narrow mock"><h1 class="vh">Sinov imtihoni: ${SECTIONS[mk.section].title}, ${mk.part + 1}-qism</h1>
     <div class="bar"><span>${SECTIONS[mk.section].title}, ${mk.part + 1}-qism</span><time id="mtime">${clock(mockLeft())}</time><span id="mcount"></span></div>
     <nav class="dots" aria-label="Qismlar">${parts.map((_, i) => `<button data-m="part" data-i="${i}" ${i === mk.part ? 'aria-current="step"' : ""} aria-label="${i + 1}-qism">${i + 1}</button>`).join("")}</nav>
     ${ar(p.ask, "p", "q")}<p class="hint">${p.uz}</p>
@@ -69,7 +69,7 @@ function mockResult(r) {
   show(`<div class="wrap narrow review mock"><h1>${SECTIONS[r.section].title}: 35 tadan ${r.n} ta to‘g‘ri</h1>
     <p class="lead">Taxminiy daraja: <strong>${bandOf(r.n)}</strong>. Bu agentlikning 2023-yildagi jadvali bo‘yicha: 10 dan B1, 18 dan B2, 28 dan C1. Haqiqiy ball savollar qiyinligiga ham bog‘liq.</p>
     ${parts.map((p, i) => { const from = firstOf(parts, i), ok = p.items.filter((x, j) => r.a[from + j] === x.a).length;
-      return `<details ${ok < p.items.length ? "open" : ""}><summary>${i + 1}-qism <small>${ok} / ${p.items.length}</small></summary>
+      return `<details ${ok < p.items.length ? "open" : ""}><summary>${i + 1}-qism <small>${ok} / ${p.items.length}</small></summary><h2 class="vh">${i + 1}-qism</h2>
         ${p.tracks ? p.tracks.map((t, k) => `<div class="script"><button class="link" data-m="again" data-file="${trackFile(r.id, i, k)}">Tinglash</button>${[].concat(t).map(l => ar(l, "p", "text")).join("")}</div>`).join("") : ""}
         ${(p.text || []).map(t => ar(t, "p", "text")).join("")}
         ${p.items.map(x => { n++; const o = x.o || p.bank, mine = r.a[n], good = mine === x.a;

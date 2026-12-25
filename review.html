@@ -40,7 +40,7 @@ const items = [
 ];
 const count = () => document.getElementById("done").textContent = `Tasdiqlandi: ${items.filter(x => state[x.id]?.ok).length} / ${items.length}`;
 document.getElementById("list").innerHTML = [...new Set(items.map(x => x.group))].map(g => { const mine = items.filter(x => x.group === g);
-  return `<details><summary>${g} <small>${mine.length} ta</small></summary>${mine.map(x => `<section class="item ${state[x.id]?.ok ? "ok" : ""}" data-id="${x.id}"><h3>${x.title}</h3>${x.html}
+  return `<details><summary>${g} <small>${mine.length} ta</small></summary><h2 class="vh">${g}</h2>${mine.map(x => `<section class="item ${state[x.id]?.ok ? "ok" : ""}" data-id="${x.id}"><h3>${x.title}</h3>${x.html}
     <label><input type="checkbox" ${state[x.id]?.ok ? "checked" : ""}> Xato yo‘q</label><textarea placeholder="Izoh: nimani tuzatish kerak?" aria-label="Izoh"></textarea></section>`).join("")}</details>`; }).join("");
 document.querySelectorAll(".item textarea").forEach(t => t.value = state[t.closest(".item").dataset.id]?.note || "");
 document.addEventListener("input", e => { const s = e.target.closest(".item"); if (!s) return;

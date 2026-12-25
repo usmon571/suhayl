@@ -6,7 +6,7 @@
 const SETS = [
   // Sahobalar va Islom. `src` names where the event is reported; have a teacher review before publishing.
   {
-    id: "s1", type: "read", level: "B1", theme: "islom", title: "Abu Bakr Siddiq", src: "Hijrat voqeasi: Sahihi Buxoriy. Qolgani: siyrat kitoblari",
+    id: "s1", type: "read", level: "B1", theme: "islom", title: "Abu Bakr Siddiq", src: "Hijrat va g‘or: Sahihi Buxoriy, 3905. Bilolni sotib olgani: Buxoriy, 3755. Xalifa bo‘lgani: Buxoriy, 3668. Siddiq laqabi: Hokim, «Mustadrak». Qolgani: siyrat kitoblari",
     text: "كَانَ أَبُو بَكْرٍ رَضِيَ اللهُ عَنْهُ تَاجِرًا مَعْرُوفًا فِي مَكَّةَ، وَكَانَ صَدِيقَ النَّبِيِّ ﷺ قَبْلَ الإِسْلَامِ وَبَعْدَهُ. أَسْلَمَ فِي أَوَّلِ الدَّعْوَةِ، وَأَنْفَقَ كَثِيرًا مِنْ مَالِهِ فِي سَبِيلِ اللهِ، وَاشْتَرَى بِلَالًا ثُمَّ أَعْتَقَهُ. وَعِنْدَ الهِجْرَةِ رَافَقَ النَّبِيَّ ﷺ مِنْ مَكَّةَ إِلَى المَدِينَةِ، وَأَقَامَا فِي غَارِ ثَوْرٍ ثَلَاثَ لَيَالٍ. وَلُقِّبَ بِالصِّدِّيقِ لِأَنَّهُ صَدَّقَ النَّبِيَّ ﷺ مِنْ غَيْرِ تَرَدُّدٍ. وَبَعْدَ وَفَاةِ النَّبِيِّ ﷺ اخْتَارَهُ المُسْلِمُونَ أَوَّلَ خَلِيفَةٍ.",
     gloss: {
       "تاجرا": ["savdogar", "ت ج ر"], "وأنفق": ["va sarfladi", "ن ف ق"], "أعتقه": ["uni ozod qildi", "ع ت ق"], "رافق": ["hamroh bo‘ldi", "ر ف ق"],
@@ -35,7 +35,7 @@ const SETS = [
     ]
   },
   {
-    id: "s2", type: "read", level: "B1", theme: "islom", title: "Bilol ibn Raboh", src: "Siyrat kitoblari. Azon va ovozi haqida: Abu Dovud, 499; Termiziy, 189",
+    id: "s2", type: "read", level: "B1", theme: "islom", title: "Bilol ibn Raboh", src: "«Ahad, ahad» degani: Ibn Moja, 150. Azon va ovozi haqida: Abu Dovud, 499; Termiziy, 189. Umayya haqida: siyrat kitoblari",
     text: "كَانَ بِلَالُ بْنُ رَبَاحٍ رَضِيَ اللهُ عَنْهُ عَبْدًا فِي مَكَّةَ عِنْدَ أُمَيَّةَ بْنِ خَلَفٍ. أَسْلَمَ مُبَكِّرًا، فَعَذَّبَهُ سَيِّدُهُ عَلَى الرِّمَالِ الحَارَّةِ لِيَتْرُكَ دِينَهُ، لَكِنَّهُ كَانَ يُكَرِّرُ كَلِمَةً وَاحِدَةً: أَحَدٌ، أَحَدٌ. ثُمَّ أَعْتَقَهُ أَبُو بَكْرٍ رَضِيَ اللهُ عَنْهُ. وَفِي المَدِينَةِ اخْتَارَهُ النَّبِيُّ ﷺ لِيُؤَذِّنَ لِلصَّلَاةِ لِأَنَّ صَوْتَهُ كَانَ جَمِيلًا عَالِيًا، فَصَارَ أَوَّلَ مُؤَذِّنٍ فِي الإِسْلَامِ.",
     gloss: {
       "عبدا": ["qul", "ع ب د"], "مبكرا": ["erta", "ب ك ر"], "فعذبه": ["shunda uni qiynadi", "ع ذ ب"], "سيده": ["uning xo‘jayini", "س و د"],
@@ -64,7 +64,7 @@ const SETS = [
     ]
   },
   {
-    id: "s3", type: "read", level: "B1", theme: "islom", title: "Xadicha onamiz", src: "Vahiy boshlanishi: Sahihi Buxoriy. Savdo safari: siyrat kitoblari",
+    id: "s3", type: "read", level: "B1", theme: "islom", title: "Xadicha onamiz", src: "Vahiy boshlanishi: Sahihi Buxoriy, 3. Savdo safari va birinchi iymon keltirgani: siyrat kitoblari",
     text: "كَانَتْ خَدِيجَةُ بِنْتُ خُوَيْلِدٍ رَضِيَ اللهُ عَنْهَا تَاجِرَةً مِنْ أَشْرَفِ نِسَاءِ مَكَّةَ. سَمِعَتْ بِصِدْقِ مُحَمَّدٍ ﷺ وَأَمَانَتِهِ، فَطَلَبَتْ مِنْهُ أَنْ يُسَافِرَ بِتِجَارَتِهَا إِلَى الشَّامِ، ثُمَّ تَزَوَّجَا. وَعِنْدَمَا نَزَلَ الوَحْيُ أَوَّلَ مَرَّةٍ عَادَ النَّبِيُّ ﷺ إِلَى بَيْتِهِ خَائِفًا، فَطَمْأَنَتْهُ خَدِيجَةُ وَقَالَتْ إِنَّ اللهَ لَنْ يُخْزِيَهُ أَبَدًا، لِأَنَّهُ يَصِلُ الرَّحِمَ وَيُكْرِمُ الضَّيْفَ وَيُسَاعِدُ الضَّعِيفَ. وَكَانَتْ أَوَّلَ مَنْ آمَنَ بِهِ، وَوَقَفَتْ مَعَهُ فِي أَصْعَبِ السَّنَوَاتِ.",
     gloss: {
       "تاجرة": ["savdogar ayol", "ت ج ر"], "وأمانته": ["va omonatdorligi", "أ م ن"], "تزوجا": ["turmush qurdilar (ikkisi)", "ز و ج"], "الوحي": ["vahiy", "و ح ي"],
@@ -93,7 +93,7 @@ const SETS = [
     ]
   },
   {
-    id: "s4", type: "read", level: "B1", theme: "islom", title: "Ramazon oyi", src: "Baqara surasi, 185-oyat. Fitr zakoti haqida: Buxoriy va Muslim",
+    id: "s4", type: "read", level: "B1", theme: "islom", title: "Ramazon oyi", src: "Baqara surasi, 185-oyat. Fitr zakoti: Sahihi Buxoriy, 1503; Abu Dovud, 1609",
     text: "شَهْرُ رَمَضَانَ هُوَ الشَّهْرُ التَّاسِعُ فِي السَّنَةِ الهِجْرِيَّةِ. فِيهِ يَصُومُ المُسْلِمُونَ كُلَّ يَوْمٍ مِنَ الفَجْرِ إِلَى غُرُوبِ الشَّمْسِ. وَيَجُوزُ لِلْمَرِيضِ وَالمُسَافِرِ أَنْ يُفْطِرَا، ثُمَّ يَصُومَانِ تِلْكَ الأَيَّامَ بَعْدَ رَمَضَانَ. وَيَقْرَأُ النَّاسُ القُرْآنَ كَثِيرًا فِي هَذَا الشَّهْرِ، لِأَنَّهُ الشَّهْرُ الَّذِي أُنْزِلَ فِيهِ. وَفِي نِهَايَتِهِ يُخْرِجُونَ زَكَاةَ الفِطْرِ قَبْلَ صَلَاةِ العِيدِ لِمُسَاعَدَةِ الفُقَرَاءِ، ثُمَّ يَحْتَفِلُونَ بِعِيدِ الفِطْرِ.",
     gloss: {
       "يصوم": ["ro‘za tutadi", "ص و م"], "غروب": ["botish", "غ ر ب"], "ويجوز": ["va joiz, mumkin", "ج و ز"], "يفطرا": ["ro‘za tutmasliklari (ikkisi)", "ف ط ر"],
@@ -122,7 +122,7 @@ const SETS = [
     ]
   },
   {
-    id: "s5", type: "read", level: "B2", theme: "islom", title: "Salmon Forsiy va xandaq", src: "Xandaqni sahobalar bilan birga qazgani: Sahihi Buxoriy. Maslahat va Salmonning taklifi siyrat kitoblarida mashhur, lekin sahih sanad bilan kelmagan",
+    id: "s5", type: "read", level: "B2", theme: "islom", title: "Salmon Forsiy va xandaq", src: "Xandaq qazish, sovuq va ochlik: Sahihi Buxoriy, 4099 va 4104. Maslahat va Salmonning taklifi siyrat kitoblarida mashhur, lekin sahih sanad bilan kelmagan",
     text: "فِي السَّنَةِ الخَامِسَةِ لِلْهِجْرَةِ عَلِمَ المُسْلِمُونَ أَنَّ جَيْشًا كَبِيرًا يَتَّجِهُ إِلَى المَدِينَةِ. شَاوَرَ النَّبِيُّ ﷺ أَصْحَابَهُ، وَتَذْكُرُ كُتُبُ السِّيرَةِ أَنَّ سَلْمَانَ الفَارِسِيَّ رَضِيَ اللهُ عَنْهُ اقْتَرَحَ فِكْرَةً لَمْ يَكُنِ العَرَبُ يَعْرِفُونَهَا: أَنْ يَحْفِرُوا خَنْدَقًا عِنْدَ الجِهَةِ المَكْشُوفَةِ مِنَ المَدِينَةِ. أَعْجَبَتِ الفِكْرَةُ النَّبِيَّ ﷺ، فَبَدَأَ العَمَلُ رَغْمَ البَرْدِ وَالجُوعِ، وَكَانَ النَّبِيُّ ﷺ يَنْقُلُ التُّرَابَ مَعَ أَصْحَابِهِ. وَحِينَ وَصَلَ الجَيْشُ فُوجِئَ بِالخَنْدَقِ، وَلَمْ يَسْتَطِعْ دُخُولَ المَدِينَةِ. وَهَكَذَا جَمَعَتْ هَذِهِ الحَادِثَةُ بَيْنَ المَشُورَةِ وَالعَمَلِ الجَمَاعِيِّ.",
     gloss: {
       "جيشا": ["qo‘shin", "ج ي ش"], "يتجه": ["yo‘l olgan", "و ج ه"], "شاور": ["maslahatlashdi", "ش و ر"], "اقترح": ["taklif qildi", "ق ر ح"],
@@ -151,7 +151,7 @@ const SETS = [
     ]
   },
   {
-    id: "s6", type: "read", level: "B2", theme: "islom", title: "Zayd ibn Sobit", src: "Qur’on jamlanishi: Sahihi Buxoriy. Yozuv o‘rganishi: Termiziy, 2715; Abu Dovud, 3645",
+    id: "s6", type: "read", level: "B2", theme: "islom", title: "Zayd ibn Sobit", src: "Qur’on jamlanishi: Sahihi Buxoriy, 4986. Yozuv o‘rganishi: Termiziy, 2715; Abu Dovud, 3645",
     text: "كَانَ زَيْدُ بْنُ ثَابِتٍ رَضِيَ اللهُ عَنْهُ غُلَامًا حِينَ قَدِمَ النَّبِيُّ ﷺ المَدِينَةَ. طَلَبَ مِنْهُ النَّبِيُّ ﷺ أَنْ يَتَعَلَّمَ كِتَابَةَ اليَهُودِ لِيَكْتُبَ رَسَائِلَهُ إِلَيْهِمْ وَيَقْرَأَ لَهُ رَسَائِلَهُمْ، فَأَتْقَنَهَا فِي نَحْوِ نِصْفِ شَهْرٍ. وَكَانَ زَيْدٌ مِنْ كُتَّابِ الوَحْيِ. وَبَعْدَ وَفَاةِ النَّبِيِّ ﷺ كَلَّفَهُ أَبُو بَكْرٍ رَضِيَ اللهُ عَنْهُ بِجَمْعِ القُرْآنِ، فَرَأَى أَنَّ نَقْلَ جَبَلٍ مِنَ الجِبَالِ أَهْوَنُ مِنْ هَذِهِ المَسْؤُولِيَّةِ. وَمَعَ ذَلِكَ قَامَ بِهَا بِدِقَّةٍ كَبِيرَةٍ، فَكَانَ يَجْمَعُ الآيَاتِ مِمَّا كُتِبَ وَمِمَّا حَفِظَهُ الرِّجَالُ فِي صُدُورِهِمْ.",
     gloss: {
       "غلاما": ["o‘smir bola", "غ ل م"], "قدم": ["keldi", "ق د م"], "فأتقنها": ["shunda uni mukammal egalladi", "ت ق ن"], "كلفه": ["unga topshirdi", "ك ل ف"],
@@ -869,7 +869,7 @@ const GRAMMAR = [
 const WORDS = [
   // Islom va sahobalar
   { ar: "صَحَابِيٌّ", uz: "sahoba", root: "ص ح ب", ex: "بِلَالٌ صَحَابِيٌّ جَلِيلٌ.", exuz: "Bilol — ulug‘ sahoba.", kind: "same", note: "Ko‘pligi: صَحَابَة. O‘zbekchada shu ko‘plik shakli birlik bo‘lib qolgan" },
-  { ar: "نِيَّةٌ", uz: "niyat", root: "ن و ي", ex: "إِنَّمَا الأَعْمَالُ بِالنِّيَّاتِ.", exuz: "Amallar niyatlarga ko‘radir. (Buxoriy, Muslim)", kind: "same", note: "O‘zbekcha «niyat» bilan bir xil" },
+  { ar: "نِيَّةٌ", uz: "niyat", root: "ن و ي", ex: "إِنَّمَا الأَعْمَالُ بِالنِّيَّاتِ.", exuz: "Amallar niyatlarga ko‘radir. (Buxoriy, 1; Muslim, 1907)", kind: "same", note: "O‘zbekcha «niyat» bilan bir xil" },
   { ar: "رِسَالَةٌ", uz: "xat, xabar; payg‘ambarlik vazifasi", root: "ر س ل", ex: "كَتَبَ زَيْدٌ رَسَائِلَ النَّبِيِّ ﷺ.", exuz: "Zayd Nabiy ﷺ ning xatlarini yozgan.", kind: "false", note: "O‘zbekcha «risola» — kitobcha. Arabchada esa avvalo «xat»" },
   { ar: "أَمَانَةٌ", uz: "omonat, omonatdorlik", root: "أ م ن", ex: "عُرِفَ التَّاجِرُ بِالأَمَانَةِ.", exuz: "Savdogar omonatdorligi bilan tanilgan.", kind: "same", note: "«Iymon», «amin», «omon» bilan ildizi bir" },
   { ar: "صِدْقٌ", uz: "rostgo‘ylik", root: "ص د ق", ex: "الصِّدْقُ أَسَاسُ الثِّقَةِ.", exuz: "Rostgo‘ylik — ishonch asosi.", kind: "same", note: "«Sodiq», «sadoqat», «Siddiq» shu ildizdan" },
@@ -885,7 +885,7 @@ const WORDS = [
   { ar: "رَحْمَةٌ", uz: "rahmat, rahm-shafqat", root: "ر ح م", ex: "الرَّحْمَةُ بِالصِّغَارِ وَاجِبَةٌ.", exuz: "Kichiklarga rahmdil bo‘lish shart.", kind: "false", note: "O‘zbekcha «rahmat» (tashakkur) emas! Tashakkur — شُكْرًا" },
   { ar: "عَدْلٌ", uz: "adolat", root: "ع د ل", ex: "اِشْتَهَرَ عُمَرُ بِالعَدْلِ.", exuz: "Umar adolati bilan mashhur bo‘lgan.", kind: "same", note: "«Adolat», «odil», «e’tidol» bilan ildizi bir" },
   { ar: "أَذَانٌ", uz: "azon", root: "أ ذ ن", ex: "سَمِعْنَا الأَذَانَ مِنَ المَسْجِدِ.", exuz: "Masjiddan azonni eshitdik.", kind: "same", note: "أُذُن — «quloq» ham shu ildizdan" },
-  { ar: "صَدَقَةٌ", uz: "sadaqa", root: "ص د ق", ex: "تَبَسُّمُكَ فِي وَجْهِ أَخِيكَ لَكَ صَدَقَةٌ.", exuz: "Birodaringga tabassuming sen uchun sadaqadir. (Termiziy)", kind: "same", note: "«Sidq» bilan bir ildizdan" },
+  { ar: "صَدَقَةٌ", uz: "sadaqa", root: "ص د ق", ex: "تَبَسُّمُكَ فِي وَجْهِ أَخِيكَ لَكَ صَدَقَةٌ.", exuz: "Birodaringga tabassuming sen uchun sadaqadir. (Termiziy, 1956)", kind: "same", note: "«Sidq» bilan bir ildizdan" },
   { ar: "صَامَ", uz: "ro‘za tutdi", root: "ص و م", ex: "صَامَ الوَلَدُ أَوَّلَ يَوْمٍ مِنْ رَمَضَانَ.", exuz: "Bola Ramazonning birinchi kuni ro‘za tutdi.", note: "Oti صَوْم yoki صِيَام. «Ro‘za» esa forschadan kirgan" },
   { ar: "صَلَّى", uz: "namoz o‘qidi", root: "ص ل و", ex: "صَلَّيْنَا العَصْرَ فِي المَسْجِدِ.", exuz: "Asrni masjidda o‘qidik.", note: "Oti صَلَاة. «Namoz» forscha so‘z" },
   { ar: "وَعْدٌ", uz: "va’da", root: "و ع د", ex: "وَفَى بِوَعْدِهِ.", exuz: "U va’dasining ustidan chiqdi.", kind: "same", note: "مَوْعِد — «belgilangan vaqt» ham shu ildizdan" },

@@ -16,9 +16,14 @@ http.createServer((req, res) => {
   if (!type || rel.startsWith("..") || path.isAbsolute(rel) || rel.split(path.sep).some(p => p.startsWith(".")) || PRIVATE.has(rel.toLowerCase())) return fail(404);
   fs.stat(file, (err, st) => {
     if (err || !st.isFile()) return fail(404);
-    res.writeHead(200, { "Content-Type": type, "Content-Length": st.size, "Cache-Control": "no-cache", "X-Content-Type-Options": "nosniff" });
-    if (req.method === "HEAD") return res.end();
-    fs.createReadStream(file).on("error", () => res.destroy()).pipe(res);
+    const head = { "Content-Type": type, "Cache-Control": "no-cache", "X-Content-Type-Options": "nosniff", "Accept-Ranges": "bytes" };
+    // iPhones play audio only from a server that can send a part of the file
+    const m = /^bytes=(\d*)-(\d*)$/.exec(req.headers.range || ""), part = m && (m[1] || m[2]);
+    const start = part ? (m[1] ? +m[1] : Math.max(0, st.size - +m[2])) : 0, end = part && m[1] && m[2] ? Math.min(+m[2], st.size - 1) : st.size - 1;
+    if (part && start > end) { res.writeHead(416, { "Content-Range": `bytes */${st.size}` }); return res.end(); }
+    res.writeHead(part ? 206 : 200, { ...head, "Content-Length": end - start + 1, ...(part && { "Content-Range": `bytes ${start}-${end}/${st.size}` }) });
+    if (req.method === "HEAD" || !st.size) return res.end();
+    fs.createReadStream(file, { start, end }).on("error", () => res.destroy()).pipe(res);
   });
 }).on("error", e => { console.error(e.code === "EADDRINUSE" ? `Port ${PORT} is busy: the site is probably already running.` : e.message); process.exit(1); })
   .listen(PORT, "127.0.0.1", () => console.log(`Suhayl: http://localhost:${PORT}`));

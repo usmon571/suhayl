@@ -185,3 +185,4 @@ textarea { font-size: 1.35rem; line-height: 2; resize: vertical; } .count { colo
 @media (max-width: 720px) { .rtools { gap: 6px; } .rtools button { padding: 6px 9px; font-size: .92rem; } .rtools .listen-btn { min-width: 86px; } .sizes { gap: 4px; } }
 @media (max-width: 420px) { nav a { font-size: .85rem; } nav b { padding: 1px 6px; } }
 @media (max-width: 360px) { .rtools { gap: 4px; } .rtools button { padding: 6px; font-size: .85rem; } .rtools .listen-btn { min-width: 74px; } }
+.orig { margin-top: 18px; } .orig h2 { font-size: 1.05rem; margin: 12px 0 0; } .orig .text { font-size: calc(var(--ar) * .9); }

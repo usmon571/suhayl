@@ -34,7 +34,7 @@ function article(id) {
     ${a.paras.map((x, i) => `<section class="par" id="p-${i}">${parText(a, i)}
       <div class="ptools"><button class="link" data-r="tr" data-i="${i}" aria-expanded="${p.uz}" aria-controls="tr-${i}">Tarjimasi</button><button class="link" data-r="from" data-i="${i}">Tinglash</button></div>
       <p class="tr" id="tr-${i}" ${p.uz ? "" : "hidden"}>${mix(x[1])}</p></section>`).join("")}
-    <p class="hint">Manba: ${a.src}.</p><p class="hint">Matn hali ustoz tekshiruvidan o‘tmagan, ovoz kompyuterniki.</p>
+    <p class="hint">Manba: ${a.src}.</p>${a.orig ? `<details class="orig"><summary>Hadisning asl matni</summary>${a.orig.map(([book, text]) => `<h2>${book}</h2>${ar(text, "p", "text")}`).join("")}</details>` : ""}<p class="hint">Matn hali ustoz tekshiruvidan o‘tmagan, ovoz kompyuterniki.</p>
     <div class="foot"><button class="btn ghost" data-r="done"></button><button class="btn" data-set="${id}">Tushundimmi? ${a.questions.length} ta savol</button></div>
     <a class="row next" href="#/articles/${next.id}"><span><small>Keyingi maqola</small><strong>${next.title}</strong></span><span class="meta">${next.level}</span></a>
     <div class="sheet" hidden><div class="gloss" role="status"></div><button class="x" data-r="close" aria-label="Lug‘atni yopish">✕</button></div>

@@ -1,0 +1,498 @@
+const app = document.getElementById("app");
+const LETTERS = ["A", "B", "C", "D"];
+const PACE = 100; // seconds per question: about 60 min for 35 reading tasks
+const STEPS = [1, 3, 7, 16, 35]; // days until a known word comes back
+const NEW_PER_DAY = 8;
+const SKY = [[8, 62], [21, 30], [34, 50], [46, 20], [58, 44], [70, 24], [81, 56], [93, 34]];
+const STAR = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0l2.2 9.8L24 12l-9.8 2.2L12 24l-2.2-9.8L0 12l9.8-2.2z"/></svg>`;
+
+const store = {
+  get(k, d) { try { return JSON.parse(localStorage.getItem("suhayl." + k)) ?? d; } catch { return d; } },
+  set(k, v) { try { localStorage.setItem("suhayl." + k, JSON.stringify(v)); } catch {} }
+};
+const $ = s => document.querySelector(s);
+const today = () => Math.floor((Date.now() - new Date().getTimezoneOffset() * 60000) / 864e5);
+const strip = t => t.replace(/[\u064B-\u0652\u0670]/g, "");
+const bare = t => strip(t).replace(/[،.؟:«»!]/g, "");
+const clock = s => Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0");
+const ar = (t, tag = "span", cls = "") => `<${tag} class="ar ${cls}" lang="ar" dir="rtl">${t}</${tag}>`;
+
+// Sets Arabic words inside an Uzbek sentence in their own larger, isolated span
+const mix = t => t.replace(/[\u0600-\u06FF](?:[\u0600-\u06FF\s]*[\u0600-\u06FF])?/g, m => ar(m));
+
+// Every question with the set it belongs to
+const ALL = [...SETS, GRAMMAR].flatMap(set => set.questions.map(q => ({ q, set })));
+const mistakes = () => store.get("mistakes", []).filter(id => ALL.some(x => x.q.id === id));
+const pick = ids => ids.map(id => ALL.find(x => x.q.id === id));
+const markDone = key => { const log = store.get("log", {}), d = today(); log[d] = [...new Set([...(log[d] || []), key])]; store.set("log", log); };
+
+let session = null, ticker = null, talk = null;
+
+function show(html, page) {
+  app.innerHTML = html;
+  document.body.dataset.page = page;
+  document.querySelectorAll("nav a").forEach(a => a.toggleAttribute("aria-current", a.getAttribute("href") === location.hash));
+  const n = mistakes().length, badge = $("#count");
+  badge.hidden = !n; badge.textContent = n;
+}
+
+/* ---------- Arabic voice ---------- */
+let sound = null;
+const voice = () => window.speechSynthesis?.getVoices().find(v => v.lang.toLowerCase().startsWith("ar"));
+// Listening needs a recording or an Arabic voice on the device
+const canUse = set => set.type !== "listen" || !!set.audio || !!voice();
+function hush() { window.speechSynthesis?.cancel(); sound?.pause(); sound = null; }
+function say(text, file, rate = .85) {
+  hush();
+  if (file) { sound = new Audio(file); sound.play(); return true; }
+  const v = voice(); if (!v) return false;
+  const u = new SpeechSynthesisUtterance(text);
+  u.voice = v; u.lang = v.lang; u.rate = rate;
+  speechSynthesis.speak(u); return true;
+}
+window.speechSynthesis?.getVoices(); // starts loading the voice list
+
+/* ---------- Home ---------- */
+function scene() {
+  let s = 7, stars = "";
+  const r = () => (s = (s * 16807) % 2147483647) / 2147483647;
+  for (let i = 0; i < 110; i++)
+    stars += `<circle cx="${(r() * 1440).toFixed(0)}" cy="${(r() * 430).toFixed(0)}" r="${(r() * 1.3 + .4).toFixed(1)}" opacity="${(r() * .6 + .2).toFixed(2)}"/>`;
+  return `<svg class="scene" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+    <defs>
+      <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#101a36"/><stop offset=".38" stop-color="#33477a"/><stop offset=".6" stop-color="#a77b8e"/><stop offset=".74" stop-color="#f0b98d"/></linearGradient>
+      <linearGradient id="d1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#dc9670"/><stop offset="1" stop-color="#a55f50"/></linearGradient>
+      <linearGradient id="d2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#a65a49"/><stop offset="1" stop-color="#5f3546"/></linearGradient>
+      <linearGradient id="d3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3b2842"/><stop offset="1" stop-color="#17182f"/></linearGradient>
+      <radialGradient id="glow"><stop offset="0" stop-color="#fff4dc" stop-opacity=".75"/><stop offset="1" stop-color="#fff4dc" stop-opacity="0"/></radialGradient>
+    </defs>
+    <rect width="1440" height="900" fill="url(#sky)"/>
+    <g fill="#fff">${stars}</g>
+    <g class="suhail" transform="translate(1080 300)"><circle r="120" fill="url(#glow)"/><path fill="#fffaf0" d="M0-54L6-6 54 0 6 6 0 54-6 6-54 0-6-6z"/></g>
+    <path fill="url(#d1)" d="M0 660C190 640 330 560 500 566c190 8 300 104 500 92 180-12 270-74 440-60v302H0z"/>
+    <path fill="#7d4650" opacity=".55" d="M500 566c-40 70 40 120 150 170s120 90 90 164h700V598c-170-14-260 48-440 60-200 12-310-84-500-92z"/>
+    <path fill="url(#d2)" d="M0 770c240 20 380-60 620-40s360 90 560 40c110-28 180-60 260-58v188H0z"/>
+    <path fill="url(#d3)" d="M0 830c200-50 420-20 640 10s520 20 800-40v100H0z"/>
+  </svg>`;
+}
+function home() {
+  show(`
+  <section class="hero">${scene()}
+    <div class="hero-text">
+      <h1>Arab tilini siz bilgan so‘zlardan boshlang</h1>
+      <p>Milliy sertifikatga (B1–C1) tayyorgarlik: o‘qish, tinglash, yozish va gapirish. Har bir xato o‘zbekcha tushuntiriladi.</p>
+      <a class="btn light" href="#/today">Bugungi mashqni boshlash</a>
+    </div>
+  </section>
+  <section class="wrap demo">
+    <div>
+      <h2>Bitta ildiz, beshta so‘z</h2>
+      <p>Arabcha so‘zlar uch harfli ildizdan o‘sadi. Ularning ko‘pini o‘zbekchadan bilasiz, ba’zilari esa adashtiradi. So‘zni bosib ko‘ring.</p>
+    </div>
+    <div id="family"></div>
+  </section>
+  <section class="wrap exam">
+    <h2>Imtihonda sizni nima kutadi</h2>
+    <dl>
+      <div><dt>Tinglash</dt><dd>35 topshiriq, 45 daqiqa</dd></div>
+      <div><dt>O‘qish</dt><dd>35 topshiriq, 60 daqiqa</dd></div>
+      <div><dt>Yozish</dt><dd>2 ta xat va 1 ta maqola, 60 daqiqa</dd></div>
+      <div><dt>Gapirish</dt><dd>4 qism, 15 daqiqa</dd></div>
+    </dl>
+    <p>Har bo‘lim 75 ballik shkalada baholanadi, daraja to‘rttasining o‘rtachasidan chiqadi: 38 dan B1, 51 dan B2, 65 dan C1.</p>
+  </section>
+  <footer class="wrap">Suhayl — mustaqil loyiha. U Bilim va malakalarni baholash agentligiga aloqador emas. Topshiriqlar mualliflik asosida tuzilgan, rasmiy test savollari emas. Imtihon tartibini agentlik saytidan tekshiring.</footer>`, "home");
+  drawFamily(3);
+}
+function drawFamily(i) {
+  const [w, uz, note, kind] = FAMILY[i];
+  $("#family").innerHTML = `<p class="root">${ar("ك ت ب")}<small>yozish bilan bog‘liq ildiz</small></p>
+    <div class="fam" dir="rtl">${FAMILY.map((f, n) => `<button data-fam="${n}" aria-pressed="${n === i}" lang="ar">${f[0]}</button>`).join("")}</div>
+    <div class="why ${kind === "false" ? "warn" : ""}" role="status"><strong>${kind === "false" ? "Diqqat, ma’nosi boshqa: " : ""}${uz}</strong><p>${mix(note)}</p></div>`;
+}
+
+/* ---------- Today: a plan with all kinds of work ---------- */
+function tasksFor(d) {
+  const pool = SETS.filter(canUse), set = pool[d % pool.length], speak = d % 2 === 1, due = queue().length;
+  return [
+    { key: "words", title: "So‘zlarni takrorlash", note: due ? `Bugun ${due} ta so‘z navbatda` : "Bugunga so‘z qolmadi", href: "#/words", min: 5 },
+    { key: "input", title: set.type === "read" ? "Matn o‘qish" : "Tinglash", note: `${set.title}, ${set.level}`, set: set.id, min: 7 },
+    { key: "grammar", title: "Grammatika", note: "5 ta savol, izohi darhol chiqadi", set: "daily-g", min: 5 },
+    speak ? { key: "output", title: "Gapirish", note: "Ovozingizni yozib, o‘zingiz tinglang", href: "#/speaking", min: 12 }
+      : { key: "output", title: "Yozish", note: "Bitta xat: 50 so‘z atrofida", href: "#/writing", min: 10 }
+  ];
+}
+function todayPage() {
+  const d = today(), log = store.get("log", {}), done = log[d] || [], plan = store.get("plan", {}), tasks = tasksFor(d);
+  const left = plan.date ? Math.round((Date.parse(plan.date) - d * 864e5) / 864e5) : null;
+  const monday = d - (d + 3) % 7; // day 0 (1970-01-01) was a Thursday
+  const days = ["Du", "Se", "Cho", "Pa", "Ju", "Sha", "Ya"];
+  show(`<div class="wrap narrow">
+    <h1>Bugun</h1>
+    <p class="lead">${left > 0 ? `Imtihongacha ${left} kun. ` : left === 0 ? "Imtihon bugun. Omad! " : ""}${plan.when ? `Rejangiz: ${WHEN[plan.when].toLowerCase()} shug‘ullanish.` : "To‘rt xil mashq, jami yarim soatcha. Vaqtingiz kam bo‘lsa, bittasidan boshlang."}</p>
+    ${tasks.map(t => `<${t.href ? `a href="${t.href}"` : `button data-set="${t.set}" data-key="${t.key}"`} class="row ${done.includes(t.key) ? "done" : ""}">
+      <span class="tick">${STAR}</span><span><strong>${t.title}</strong><small>${t.note}</small></span><span class="meta">${done.includes(t.key) ? "Bajarildi" : `${t.min} daqiqa`}</span></${t.href ? "a" : "button"}>`).join("")}
+    <div class="week" role="img" aria-label="Shu hafta ${days.filter((_, i) => (log[monday + i] || []).length).length} kun shug‘ullandingiz">${days.map((n, i) =>
+      `<span class="${(log[monday + i] || []).length ? "on" : ""} ${monday + i === d ? "now" : ""}">${STAR}<small>${n}</small></span>`).join("")}</div>
+    <form class="plan" id="plan"><h2>Rejangiz</h2>
+      <p>Aniq vaqt belgilang: «qachondir» degan reja odatda bajarilmaydi.</p>
+      <label>Imtihon sanasi<input type="date" name="date" value="${plan.date || ""}"></label>
+      <label>Qachon shug‘ullanasiz?<select name="when"><option value="">Tanlang</option>${Object.entries(WHEN).map(([k, v]) => `<option value="${k}" ${plan.when === k ? "selected" : ""}>${v}</option>`).join("")}</select></label>
+      <button class="btn ghost">Saqlash</button></form>
+  </div>`, "today");
+}
+const WHEN = { morning: "Ertalab, nonushtadan keyin", lunch: "Tushlikdan keyin", evening: "Kechki ovqatdan keyin", night: "Uxlashdan oldin" };
+
+/* ---------- Practice list ---------- */
+function practice() {
+  const row = (attr, title, note, meta) => `<${attr.startsWith("href") ? "a" : "button"} class="row" ${attr}><span><strong>${title}</strong><small>${note}</small></span><span class="meta">${meta}</span></${attr.startsWith("href") ? "a" : "button"}>`;
+  const sets = t => SETS.filter(s => s.type === t).map(s => row(`data-set="${s.id}"`, s.title, canUse(s) ? `${s.questions.length} ta savol` : "Bu qurilmada arabcha ovoz yo‘q", s.level)).join("");
+  show(`<div class="wrap narrow">
+    <h1>Mashqlar</h1>
+    <fieldset class="mode"><legend>Qanday ishlaysiz?</legend>
+      <label><input type="radio" name="help" value="1" ${store.get("help", true) ? "checked" : ""}><span><b>Yordam bilan</b> Harakatlar va lug‘at bor, vaqt cheklanmagan</span></label>
+      <label><input type="radio" name="help" value="" ${store.get("help", true) ? "" : "checked"}><span><b>Imtihondagidek</b> Harakatsiz matn, lug‘atsiz, vaqt bilan</span></label></fieldset>
+    <h2>O‘qish</h2>${sets("read")}
+    <h2>Tinglash</h2>${sets("listen")}
+    <h2>Grammatika</h2>${row('data-set="g"', "10 ta asosiy qoida", "Javobdan keyin izoh darhol chiqadi", "B1–B2")}
+    <h2>Yozish va gapirish</h2>${row('href="#/writing"', "Uchta matn", "2 ta xat va blog uchun maqola", "60 daqiqa")}${row('href="#/speaking"', "To‘rt qismli suhbat", "Vaqt imtihondagidek, ovoz yoziladi", "15 daqiqa")}
+    <section class="calc"><h2>Daraja kalkulyatori</h2><p>To‘rt bo‘lim ballini kiriting (0–75). Zaif bo‘limni kuchlisi qoplashi mumkin.</p>
+      <div>${["Tinglash", "O‘qish", "Yozish", "Gapirish"].map(n => `<label>${n}<input type="number" min="0" max="75" inputmode="numeric" data-calc></label>`).join("")}</div>
+      <p id="level" role="status"></p></section>
+  </div>`, "practice");
+}
+function calc() {
+  const v = [...document.querySelectorAll("[data-calc]")].map(i => i.value === "" ? NaN : +i.value);
+  const out = $("#level");
+  if (v.some(Number.isNaN)) return out.textContent = "";
+  if (v.some(x => x < 0 || x > 75)) return out.textContent = "Ball 0 dan 75 gacha bo‘ladi.";
+  const m = v.reduce((a, b) => a + b) / 4;
+  out.innerHTML = `O‘rtacha ${m.toFixed(1).replace(".", ",")}: <strong>${m >= 65 ? "C1" : m >= 51 ? "B2" : m >= 38 ? "B1" : "B1 dan past"}</strong>`;
+}
+
+/* ---------- Test ---------- */
+function start(items, opt = {}) {
+  if (!items.length) return;
+  hush();
+  session = { items, at: 0, picks: {}, marked: {}, cut: {}, plays: {}, help: store.get("help", true), harakat: true, key: opt.key,
+    instant: items.every(x => x.set.type === "grammar"), end: Date.now() + items.length * PACE * 1000, done: false };
+  if (location.hash === "#/test") route(); else location.hash = "#/test";
+}
+function startSet(id, key) {
+  if (id === "daily-g") {
+    const g = GRAMMAR.questions, from = today() % 2 * 5;
+    return start(g.slice(from, from + 5).map(q => ({ q, set: GRAMMAR })), { key });
+  }
+  const set = [...SETS, GRAMMAR].find(s => s.id === id);
+  start(set.questions.map(q => ({ q, set })), { key: key || (set.type === "grammar" ? "grammar" : "input") });
+}
+const secondsLeft = () => Math.max(0, Math.ceil((session.end - Date.now()) / 1000));
+
+function passage(set, full, harakat) {
+  if (!full) return ar(strip(set.text), "p", "text");
+  return ar(set.text.split(" ").map(w => {
+    const label = harakat ? w : strip(w);
+    return set.gloss[bare(w)] ? `<button class="w" data-gloss="${bare(w)}">${label}</button>` : label;
+  }).join(" "), "p", "text");
+}
+const harakatBtn = on => `<button class="link" data-act="harakat" aria-pressed="${on}">${on ? "Harakatlarni yashirish" : "Harakatlarni ko‘rsatish"}</button>`;
+
+function source({ set }) {
+  if (set.type === "read") return `<section class="source"><div class="tools"><span>${set.title}, ${set.level}</span>${session.help ? harakatBtn(session.harakat) : ""}</div>
+    ${passage(set, session.help, session.harakat)}<div id="gloss" role="status">${session.help ? "<small>Tagi chizilgan so‘zni bossangiz, ma’nosi chiqadi.</small>" : ""}</div></section>`;
+  if (set.type === "listen") {
+    const n = session.plays[set.id] || 0, max = session.help ? Infinity : 2, ok = set.audio || voice();
+    return `<section class="source listen"><div class="tools"><span>${set.title}, ${set.level}</span></div>
+      <button class="play" data-act="play" ${n >= max || !ok ? "disabled" : ""}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg>${n ? "Yana tinglash" : "Tinglash"}</button>
+      <p>${!ok ? "Bu qurilmada arabcha ovoz topilmadi. Matnni telefonda tinglab ko‘ring yoki tizim sozlamalaridan arabcha ovoz qo‘shing." : session.help ? "Istagancha tinglashingiz mumkin. Matn javobdan keyin ochiladi." : `Imtihondagidek 2 marta: ${Math.max(0, 2 - n)} ta qoldi.`}</p></section>`;
+  }
+  return "";
+}
+
+function test() {
+  if (!session || session.done) { location.replace("#/practice"); return; }
+  const { items, at, picks, marked, cut, instant, help } = session, item = items[at], q = item.q;
+  const cuts = cut[q.id] || [], chosen = picks[q.id], shown = instant && chosen !== undefined, src = source(item), timed = !help && !instant;
+  show(`<div class="wrap ${src ? "split" : "narrow"} test">
+    <div class="bar"><span>${at + 1} / ${items.length}</span>${timed ? `<time id="time">${clock(secondsLeft())}</time>` : ""}
+      ${instant ? `<span>${q.rule && shown ? mix(q.rule) : ""}</span>` : `<button class="link" data-act="mark" aria-pressed="${!!marked[q.id]}">${marked[q.id] ? "Belgilandi" : "Keyin qaytish"}</button>`}</div>
+    ${src}
+    <section class="ask"><h1 class="q" lang="ar" dir="rtl">${q.q}</h1>
+    <div class="options" dir="rtl">${q.o.map((o, i) => `<div class="optline ${cuts.includes(i) ? "cut" : ""}">
+      <button class="opt ${shown ? (i === q.a ? "right" : i === chosen ? "wrong" : "") : chosen === i ? "picked" : ""}" data-pick="${i}" aria-pressed="${chosen === i}" ${shown ? "disabled" : ""}><i>${LETTERS[i]}</i><span lang="ar">${o}</span></button>
+      ${instant ? "" : `<button class="x" data-cut="${i}" aria-pressed="${cuts.includes(i)}" aria-label="${LETTERS[i]} variantni chiqarib tashlash" title="Chiqarib tashlash">✕</button>`}</div>`).join("")}</div>
+    ${shown ? `<div class="why" role="status">${chosen !== q.a ? `<p>${mix(q.why[chosen])}</p>` : ""}<p>${mix(q.why[q.a])}</p></div>` : ""}
+    ${instant ? "" : `<div class="dots">${items.map((x, i) => `<button data-go="${i}" class="${picks[x.q.id] !== undefined ? "has" : ""} ${marked[x.q.id] ? "flag" : ""}" ${i === at ? 'aria-current="step"' : ""} aria-label="${i + 1}-savol${marked[x.q.id] ? ", belgilangan" : ""}">${i + 1}</button>`).join("")}</div>`}
+    <div class="foot">${instant ? "<span></span>" : `<button class="btn ghost" data-act="prev" ${at ? "" : "disabled"}>Oldingi</button>`}
+      ${at < items.length - 1 ? `<button class="btn" data-act="next" ${instant && !shown ? "disabled" : ""}>Keyingi</button>` : `<button class="btn" data-act="finish" ${instant && !shown ? "disabled" : ""}>Yakunlash</button>`}</div>
+    <p id="warn" role="status"></p></section>
+  </div>`, "test");
+  clearInterval(ticker);
+  if (timed) ticker = setInterval(() => {
+    const el = $("#time"); if (!el) return clearInterval(ticker);
+    el.textContent = clock(secondsLeft());
+    if (!secondsLeft()) finish();
+  }, 500);
+}
+function finish() {
+  clearInterval(ticker); hush();
+  session.done = true;
+  const bad = new Set(mistakes());
+  session.items.forEach(({ q }) => session.picks[q.id] === q.a ? bad.delete(q.id) : bad.add(q.id));
+  store.set("mistakes", [...bad]);
+  if (session.key) markDone(session.key);
+  location.hash = "#/result";
+}
+
+/* ---------- Result ---------- */
+function result() {
+  if (!session || !session.done) { location.replace("#/practice"); return; }
+  const { items, picks } = session, ok = x => picks[x.q.id] === x.q.a, n = items.filter(ok).length;
+  const pts = items.map((_, i) => items.length === 1 ? [50, 40] : [8 + 84 * i / (items.length - 1), SKY[i % SKY.length][1]]);
+  const lit = pts.filter((_, i) => ok(items[i])), sets = [...new Set(items.map(x => x.set))];
+  show(`<section class="night"><div class="wrap narrow">
+      <h1>${n === items.length ? "Hamma yulduz yondi" : `${items.length} tadan ${n} tasi yondi`}</h1>
+      <p>${n === items.length ? "Barcha javoblar to‘g‘ri." : "Xira yulduzlar — hali o‘rganadigan savollaringiz. Yulduzni bossangiz, izohi ochiladi."}</p>
+      <div class="sky"><svg viewBox="0 0 100 80" preserveAspectRatio="none" aria-hidden="true"><polyline points="${lit.map(p => p.join()).join(" ")}"/></svg>
+      ${items.map((x, i) => `<button class="star ${ok(x) ? "on" : ""}" style="left:${pts[i][0]}%;top:${pts[i][1] / .8}%" data-jump="${x.q.id}" aria-label="${i + 1}-savol: ${ok(x) ? "to‘g‘ri" : "takrorlash kerak"}">${STAR}<b>${i + 1}</b></button>`).join("")}</div>
+    </div></section>
+    <div class="wrap narrow review">
+    ${sets.filter(s => s.text).map(s => `<section class="source" data-src="${s.id}"><div class="tools"><h2>${s.title}</h2>${harakatBtn(true)}</div>
+      ${passage(s, true, true)}<div class="gloss" role="status"><small>Tagi chizilgan so‘zni bossangiz, ma’nosi chiqadi.</small></div>
+      ${s.audio || voice() ? `<button class="btn ghost" data-shadow="${s.id}">Tinglab, ortidan takrorlash</button>` : ""}</section>`).join("")}
+    <h2>Izohlar</h2>${items.map((x, i) => reviewItem(x.q, picks[x.q.id], i + 1)).join("")}
+    <div class="foot"><a class="btn ghost" href="#/today">Bugungi reja</a>${mistakes().length ? `<button class="btn" data-act="retry">Xatolarni qayta ishlash</button>` : `<a class="btn" href="#/practice">Boshqa mashq</a>`}</div></div>`, "result");
+}
+function reviewItem(q, chosen, n) {
+  const good = chosen === q.a;
+  return `<article id="r-${q.id}" tabindex="-1"><h3>${n ? `${n}-savol` : ""}${q.rule ? `${n ? ": " : ""}${mix(q.rule)}` : ""} ${n ? `<em class="${good ? "g" : "b"}">${good ? "to‘g‘ri" : chosen === undefined ? "javob berilmagan" : "xato"}</em>` : ""}</h3>
+    ${ar(q.q, "p", "q")}<ol class="explain">${q.o.map((o, i) => `<li class="${i === q.a ? "right" : i === chosen ? "wrong" : ""}">
+      <div dir="rtl"><i>${LETTERS[i]}</i><span class="ar" lang="ar">${o}</span></div><p>${i === chosen && !good ? "<strong>Sizning javobingiz. </strong>" : ""}${mix(q.why[i])}</p></li>`).join("")}</ol></article>`;
+}
+function glossBox(box, set, key, tokenText) {
+  const [uz, root] = set.gloss[key], own = store.get("own", []), has = own.some(w => bare(w.ar) === key);
+  box.innerHTML = `<p>${ar(tokenText.replace(/[،.؟:«»!]/g, ""), "b")} — ${uz}. Ildizi: ${ar(root)}</p><button class="link" data-add="${key}" data-in="${set.id}" ${has ? "disabled" : ""}>${has ? "So‘zlaringizda bor" : "So‘zlarimga qo‘shish"}</button>`;
+}
+
+/* ---------- Mistakes ---------- */
+function mistakesPage() {
+  const list = pick(mistakes());
+  show(`<div class="wrap narrow review"><h1>Xatolarim</h1>${list.length
+    ? `<p class="lead">Savol to‘g‘ri javob berganingizcha shu yerda turadi. Ertaga qayta ishlasangiz, bugungidan foydaliroq.</p><button class="btn" data-act="retry">Qayta ishlash</button>
+       ${list.map(({ q, set }) => `<details><summary><span>${mix(q.rule || set.title)}</span><small>${{ read: "O‘qish", listen: "Tinglash", grammar: "Grammatika" }[set.type]}</small></summary>${reviewItem(q)}</details>`).join("")}`
+    : `<p class="lead">Hozircha xato yo‘q. Adashgan har bir savolingiz izohi bilan shu yerga tushadi.</p><a class="btn" href="#/practice">Mashq tanlash</a>`}</div>`, "mistakes");
+}
+
+/* ---------- Words: spaced repetition ---------- */
+let open = false, late = []; // late: words to repeat again within this sitting
+const deck = () => [...WORDS, ...store.get("own", [])];
+function queue() {
+  const s = store.get("srs", {}), d = today(), all = deck();
+  const due = all.filter(w => s[w.ar] && s[w.ar].due <= d && !late.includes(w.ar));
+  const seenToday = all.filter(w => s[w.ar]?.first === d).length;
+  const fresh = all.filter(w => !s[w.ar]).slice(0, Math.max(0, NEW_PER_DAY - seenToday));
+  return [...due, ...fresh, ...late.map(a => all.find(w => w.ar === a)).filter(Boolean)];
+}
+const nextStep = w => STEPS[Math.min((store.get("srs", {})[w.ar]?.box ?? 0), STEPS.length - 1)];
+function words() {
+  const s = store.get("srs", {}), q = queue(), w = q[0], learned = Object.values(s).filter(x => x.box >= 3).length;
+  if (!w) {
+    const next = Math.min(...Object.values(s).map(x => x.due)) - today();
+    show(`<div class="wrap narrow words"><h1>So‘zlar</h1><p class="lead">Mustahkam o‘rganilgan: ${learned} ta. Jami: ${deck().length} ta.</p>
+      <div class="card"><p class="mean">Bugungi so‘zlar tugadi</p><p class="ex">${next > 0 ? `Keyingi takrorlash ${next} kundan keyin. Oraliqda unutib, qayta eslash xotirani mustahkamlaydi.` : ""}</p></div>
+      <div class="foot"><a class="btn" href="#/today">Bugungi reja</a></div></div>`, "words");
+    return;
+  }
+  const recall = (s[w.ar]?.box ?? 0) >= 2; // known words are asked from Uzbek to Arabic
+  const front = recall ? `<p class="mean">${w.uz}</p>${open ? ar(w.ar, "p", "word") : `<p class="ex">Arabchasini ovoz chiqarib ayting</p>`}` : `${ar(w.ar, "p", "word")}${open ? `<p class="mean">${w.uz}</p>` : ""}`;
+  show(`<div class="wrap narrow words"><h1>So‘zlar</h1><p class="lead">Navbatda ${q.length} ta. Avval o‘zingiz eslang, keyin javobni oching.</p>
+    <div class="card">${front}
+      ${open ? `${w.note ? `<p class="note ${w.kind || ""}">${mix(w.note)}</p>` : ""}${w.ex ? ar(w.ex, "p", "sent") + `<p class="ex">${w.exuz}</p>` : ""}<p class="ex">Ildizi: ${ar(w.root)}</p>` : ""}
+      ${voice() ? `<button class="link" data-say="${w.ar}">Talaffuzini tinglash</button>` : ""}</div>
+    <div class="foot">${open ? `<button class="btn ghost" data-word="again">Bilmadim<small>hozir yana</small></button><button class="btn ghost" data-word="hard">Qiyin<small>ertaga</small></button><button class="btn" data-word="good">Bildim<small>${nextStep(w)} kundan keyin</small></button>`
+      : `<button class="btn" data-word="open">Javobni ko‘rsatish</button>`}</div></div>`, "words");
+}
+function rate(how) {
+  const w = queue()[0], s = store.get("srs", {}), d = today(), old = s[w.ar] || { box: 0, first: d };
+  open = false; late = late.filter(a => a !== w.ar);
+  if (how === "good") s[w.ar] = { ...old, box: Math.min(old.box + 1, STEPS.length), due: d + nextStep(w) };
+  if (how === "hard") s[w.ar] = { ...old, due: d + 1 };
+  if (how === "again") { s[w.ar] = { ...old, box: 0, due: d }; late.push(w.ar); }
+  store.set("srs", s);
+  if (!queue().length) markDone("words");
+}
+
+/* ---------- Writing ---------- */
+const countWords = t => (t.trim().match(/[^\s،.؟!:«»()\-–—]+/g) || []).length;
+function writing() {
+  const drafts = store.get("drafts", {});
+  show(`<div class="wrap narrow writing"><h1>Yozish</h1>
+    <p class="lead">Imtihonda uchala matnga 60 daqiqa beriladi: ikki xatga 25, maqolaga 35 daqiqa. Bugun bittasini yozsangiz ham bo‘ladi. Matnlar shu qurilmada saqlanadi.</p>
+    <h2>Sizga kelgan xat</h2>${ar(WRITING.mail, "p", "text mail")}
+    ${WRITING.tasks.map(t => `<section class="task"><div class="tools"><h2>${t.title}</h2><span>${t.level}, ${t.target}</span></div>
+      <p>${t.ask.replace(/«([^»]*[\u0600-\u06FF][^»]*)»/, (_, x) => ar(`«${x}»`))}</p>
+      <details><summary>Foydali iboralar</summary><ul class="phr">${t.phrases.map(p => `<li>${ar(p[0])}<span>${p[1]}</span></li>`).join("")}</ul><p>Tayyor iboralar foydali. Yodlangan tayyor matn esa imtihonda 0 ball oladi.</p></details>
+      <label class="vh" for="${t.id}">${t.title}</label><textarea id="${t.id}" lang="ar" dir="rtl" rows="${t.id === "w1" ? 5 : 10}" spellcheck="false" placeholder="اكتب هنا"></textarea>
+      <p class="count" id="${t.id}-n"></p>
+      <button class="btn ghost" data-check="${t.id}">Matnni tekshirish</button><div id="${t.id}-c"></div></section>`).join("")}</div>`, "writing");
+  WRITING.tasks.forEach(t => { $("#" + t.id).value = drafts[t.id] || ""; showCount(t); });
+}
+function showCount(t) {
+  const n = countWords($("#" + t.id).value), el = $(`#${t.id}-n`);
+  el.textContent = `${n} so‘z${n && n < t.min ? `, yana kamida ${t.min - n} ta kerak` : n > t.max ? `, ${n - t.max} ta ortiqcha` : n ? ", hajmi mos" : ""}`;
+  el.classList.toggle("ok", n >= t.min && n <= t.max);
+}
+function checkText(id) {
+  const t = WRITING.tasks.find(x => x.id === id), n = countWords($("#" + id).value), box = $(`#${id}-c`);
+  if (!n) return box.innerHTML = `<p class="why">Avval bir necha gap yozing.</p>`;
+  box.innerHTML = `<fieldset class="mode"><legend>Matnni ovoz chiqarib o‘qing va belgilang</legend>${[...t.check, "Fe’l va ega, sifat va ot jinsda mos"].map(c => `<label><input type="checkbox"><span>${mix(c)}</span></label>`).join("")}</fieldset>
+    <p class="hint">Belgilanmagan bandni hozir tuzating. Bu o‘zini tekshirish, ball emas: matnni ustozga ham ko‘rsating.</p>`;
+  if (n >= 20) markDone("output");
+}
+
+/* ---------- Speaking ---------- */
+const PICS = `<div class="pics"><svg viewBox="0 0 300 190" role="img" aria-label="Birinchi rasm: shahar ko‘chasi"><rect width="300" height="190" fill="#c9d8ea"/><g fill="#54658c"><path d="M14 40h50v110H14zM76 14h44v136H76zM132 58h56v92h-56zM200 26h40v124h-40zM250 66h44v84h-44z"/></g><g fill="#f6dfa8"><path d="M22 50h10v10H22zm20 0h10v10H42zM22 74h10v10H22zm20 24h10v10H42zM84 26h10v10H84zm18 24h10v10h-10zM84 74h10v10H84zm18 24h10v10h-10zM142 70h10v10h-10zm24 22h10v10h-10zM208 40h8v10h-8zm16 26h8v10h-8zm-16 26h8v10h-8zM260 80h10v10h-10z"/></g><path fill="#3e4356" d="M0 150h300v40H0z"/><path stroke="#fff" stroke-width="3" stroke-dasharray="18 14" d="M0 170h300"/><g fill="#b4472e"><path d="M40 146h14l8-12h26l10 12h12v14H40z"/></g><g fill="#e8b04a"><path d="M170 146h70v-20h-70z"/></g><g fill="#1b2035"><circle cx="54" cy="161" r="6"/><circle cx="96" cy="161" r="6"/><circle cx="184" cy="148" r="6"/><circle cx="226" cy="148" r="6"/></g></svg>
+  <svg viewBox="0 0 300 190" role="img" aria-label="Ikkinchi rasm: qishloq uyi, daraxtlar va qo‘ylar"><rect width="300" height="190" fill="#cfe6ee"/><circle cx="246" cy="38" r="18" fill="#f4c861"/><path fill="#8fb08a" d="M0 96c50-44 96-40 140-6s110 10 160-14v114H0z"/><path fill="#6b9560" d="M0 130c90-26 190 14 300-10v70H0z"/><path fill="#efe3cf" d="M60 96h74v46H60z"/><path fill="#a9573e" d="M50 98l47-32 47 32z"/><path fill="#6d4a3a" d="M90 114h16v28H90z"/><g fill="#3f6b45"><circle cx="182" cy="86" r="22"/><circle cx="26" cy="104" r="17"/></g><path fill="#6d4a3a" d="M179 104h6v32h-6zM23 118h6v24h-6z"/><g fill="#fff"><ellipse cx="206" cy="154" rx="15" ry="9"/><ellipse cx="250" cy="164" rx="15" ry="9"/></g><g fill="#333"><circle cx="222" cy="150" r="5"/><circle cx="266" cy="160" r="5"/><path d="M198 160h2v10h-2zm12 0h2v10h-2zM242 170h2v10h-2zm12 0h2v10h-2z"/></g></svg></div>`;
+function stopTalk() {
+  if (!talk) return;
+  clearInterval(talk.timer);
+  if (talk.rec?.state === "recording") talk.rec.stop();
+  talk.stream?.getTracks().forEach(t => t.stop());
+}
+function speaking() {
+  stopTalk(); talk = null;
+  show(`<div class="wrap narrow"><h1>Gapirish</h1>
+    <p class="lead">8 qadam, 4 qism. Vaqt imtihondagidek: 1-qismda tayyorgarlik yo‘q, 2 va 3-qismda 1 daqiqadan bor. Ovozingiz faqat shu sahifada turadi, hech qayerga yuborilmaydi.</p>
+    <ul class="facts"><li>To‘xtab qolsangiz, misol yoki shaxsiy tajriba qo‘shing.</li><li>2-qismda rasmni tasvirlamang, savollarga javob bering.</li><li>3-qismda har ikki tomondan 2 tadan band ayting.</li></ul>
+    <div class="foot"><button class="btn" data-talk="mic">Mikrofon bilan boshlash</button><button class="btn ghost" data-talk="nomic">Yozib olmasdan mashq qilish</button></div></div>`, "speaking");
+}
+async function startTalk(mic) {
+  talk = { at: 0, clips: [], stream: null, note: "" };
+  if (mic) try { talk.stream = await navigator.mediaDevices.getUserMedia({ audio: true }); }
+    catch { talk.note = "Mikrofonga ruxsat berilmadi, ovoz yozilmaydi. Mashqni davom ettirishingiz mumkin."; }
+  if (document.body.dataset.page !== "speaking") return stopTalk();
+  stage(SPEAKING[0].prep ? "prep" : "answer");
+}
+function stage(phase) {
+  const s = SPEAKING[talk.at], secs = phase === "prep" ? s.prep : s.answer;
+  talk.phase = phase; talk.end = Date.now() + secs * 1000;
+  show(`<div class="wrap narrow talk"><div class="bar"><span>${s.part}-qism, ${s.level}</span><time id="ttime">${clock(secs)}</time><span>${talk.at + 1} / ${SPEAKING.length}</span></div>
+    <p class="phase ${phase}">${phase === "prep" ? "Tayyorlaning" : talk.stream ? "Gapiring, ovoz yozilmoqda" : "Gapiring"}</p>
+    ${s.pics ? PICS : ""}${s.q.map(t => ar(t, "p", "q")).join("")}
+    ${s.pro ? `<div class="sides" dir="rtl"><div><h3 lang="ar">مع</h3><ul lang="ar">${s.pro.map(x => `<li>${x}</li>`).join("")}</ul></div><div><h3 lang="ar">ضد</h3><ul lang="ar">${s.con.map(x => `<li>${x}</li>`).join("")}</ul></div></div>` : ""}
+    <p class="hint">${mix(s.tip)}</p>${talk.note ? `<p class="hint">${talk.note}</p>` : ""}
+    <div class="foot"><button class="btn ghost" data-talk="stop">To‘xtatish</button><button class="btn" data-talk="next">${phase === "prep" ? "Tayyorman" : "Keyingisi"}</button></div></div>`, "speaking");
+  if (phase === "answer" && talk.stream) {
+    const chunks = [], at = talk.at, me = talk;
+    talk.rec = new MediaRecorder(talk.stream);
+    talk.rec.ondataavailable = e => chunks.push(e.data);
+    talk.rec.onstop = () => { me.clips[at] = URL.createObjectURL(new Blob(chunks, { type: chunks[0]?.type })); if (me.over && document.body.dataset.page === "speaking") talkResult(me); };
+    talk.rec.start();
+  }
+  clearInterval(talk.timer);
+  talk.timer = setInterval(() => {
+    const left = Math.max(0, Math.ceil((talk.end - Date.now()) / 1000)), el = $("#ttime");
+    if (!el) return stopTalk();
+    el.textContent = clock(left);
+    if (!left) nextTalk();
+  }, 250);
+}
+function nextTalk() {
+  clearInterval(talk.timer);
+  if (talk.phase === "prep") return stage("answer");
+  const last = talk.at === SPEAKING.length - 1;
+  if (last) { talk.over = true; markDone("output"); }
+  if (talk.rec?.state === "recording") talk.rec.stop();
+  if (last) { stopTalk(); return talkResult(talk); }
+  talk.at++; stage(SPEAKING[talk.at].prep ? "prep" : "answer");
+}
+function talkResult(t) {
+  show(`<div class="wrap narrow"><h1>Endi o‘zingizni tinglang</h1>
+    <p class="lead">${t.clips.length ? "Har javobni tinglab, bitta narsani belgilang: qayerda to‘xtadim va nega? O‘sha savolga darhol yana bir bor javob bering." : "Qaysi savolda to‘xtab qoldingiz? O‘sha savolga hozir yana bir bor javob bering."}</p>
+    ${SPEAKING.map((s, i) => `<div class="clip"><small>${s.part}-qism</small>${ar(s.q[0])}${t.clips[i] ? `<audio controls src="${t.clips[i]}"></audio>` : ""}</div>`).join("")}
+    <div class="foot"><a class="btn ghost" href="#/today">Bugungi reja</a><button class="btn" data-talk="restart">Yana bir marta</button></div></div>`, "speaking");
+}
+
+/* ---------- Events ---------- */
+document.addEventListener("click", e => {
+  const b = e.target.closest("button"); if (!b) return;
+  const d = b.dataset, page = document.body.dataset.page;
+  if (d.fam) { drawFamily(+d.fam); $(`[data-fam="${d.fam}"]`).focus(); }
+  else if (d.set) startSet(d.set, d.key);
+  else if (d.act === "retry") start(pick(mistakes()));
+  else if (d.jump) { const r = document.getElementById("r-" + d.jump); r.scrollIntoView(); r.focus({ preventScroll: true }); }
+  else if (d.gloss) {
+    const src = b.closest(".source"), set = src.dataset.src ? SETS.find(s => s.id === src.dataset.src) : session.items[session.at].set;
+    src.querySelectorAll(".w").forEach(w => w.classList.toggle("on", w === b));
+    glossBox(src.querySelector("#gloss, .gloss"), set, d.gloss, b.textContent);
+  }
+  else if (d.add) {
+    const set = SETS.find(s => s.id === d.in), token = set.text.split(" ").find(w => bare(w) === d.add).replace(/[،.؟:«»!]/g, ""), [uz, root] = set.gloss[d.add];
+    store.set("own", [...store.get("own", []), { ar: token, uz, root, note: `«${set.title}» matnidan` }]);
+    b.textContent = "Qo‘shildi"; b.disabled = true;
+  }
+  else if (d.shadow) { const s = SETS.find(x => x.id === d.shadow); say(s.text, s.audio, .75); }
+  else if (d.say) say(d.say);
+  else if (d.word) { if (d.word === "open") open = true; else rate(d.word); words(); ($(".foot .btn:last-child")).focus({ preventScroll: true }); }
+  else if (d.check) checkText(d.check);
+  else if (d.talk) {
+    if (d.talk === "mic" || d.talk === "nomic") startTalk(d.talk === "mic");
+    else if (d.talk === "next") nextTalk();
+    else speaking();
+  }
+  else if (d.act === "harakat" && page === "result") {
+    const src = b.closest(".source"), on = b.getAttribute("aria-pressed") !== "true", set = SETS.find(s => s.id === src.dataset.src);
+    src.querySelector(".text").outerHTML = passage(set, true, on); b.outerHTML = harakatBtn(on); src.querySelector('[data-act="harakat"]').focus();
+  }
+  else if (session && !session.done && page === "test") {
+    const { q, set } = session.items[session.at];
+    let focus = null;
+    if (d.pick) {
+      session.picks[q.id] = +d.pick;
+      session.cut[q.id] = (session.cut[q.id] || []).filter(i => i !== +d.pick);
+      focus = session.instant ? ".foot .btn:last-child" : `[data-pick="${d.pick}"]`;
+    } else if (d.cut) {
+      const c = session.cut[q.id] || [], i = +d.cut;
+      session.cut[q.id] = c.includes(i) ? c.filter(x => x !== i) : [...c, i];
+      if (session.picks[q.id] === i) delete session.picks[q.id];
+      focus = `[data-cut="${i}"]`;
+    } else if (d.go) { session.at = +d.go; focus = `[data-go="${d.go}"]`; }
+    else if (d.act === "play") { if (say(set.text, set.audio)) session.plays[set.id] = (session.plays[set.id] || 0) + 1; focus = '[data-act="play"]'; }
+    else if (d.act === "harakat") { session.harakat = !session.harakat; focus = '[data-act="harakat"]'; }
+    else if (d.act === "mark") { session.marked[q.id] = !session.marked[q.id]; focus = '[data-act="mark"]'; }
+    else if (d.act === "next") session.at++;
+    else if (d.act === "prev") session.at--;
+    else if (d.act === "finish") {
+      const blank = session.items.filter(x => session.picks[x.q.id] === undefined).length;
+      if (blank && !session.warned) {
+        session.warned = true;
+        $("#warn").textContent = `${blank} ta savol javobsiz. Taxmin qilish bo‘sh qoldirishdan yaxshi. Shunday ham yakunlash uchun yana bir marta bosing.`;
+        return;
+      }
+      return finish();
+    } else return;
+    const sameText = session.items[session.at].set === set;
+    test();
+    if (focus) $(focus)?.focus({ preventScroll: true });
+    else { if (!sameText || innerWidth > 860) scrollTo(0, 0); else $(".ask").scrollIntoView(); app.focus({ preventScroll: true }); }
+  }
+});
+document.addEventListener("input", e => {
+  const t = e.target;
+  if (t.matches("[data-calc]")) calc();
+  if (t.name === "help") store.set("help", !!t.value);
+  if (t.tagName === "TEXTAREA") { store.set("drafts", { ...store.get("drafts", {}), [t.id]: t.value }); showCount(WRITING.tasks.find(x => x.id === t.id)); }
+});
+document.addEventListener("submit", e => {
+  e.preventDefault();
+  const f = new FormData(e.target);
+  store.set("plan", { date: f.get("date"), when: f.get("when") });
+  todayPage(); scrollTo(0, 0); app.focus({ preventScroll: true });
+});
+
+const ROUTES = { "": home, "#/": home, "#/today": todayPage, "#/practice": practice, "#/test": test, "#/result": result, "#/mistakes": mistakesPage, "#/words": words, "#/writing": writing, "#/speaking": speaking };
+function route() { clearInterval(ticker); hush(); stopTalk(); open = false; (ROUTES[location.hash] || home)(); scrollTo(0, 0); }
+addEventListener("hashchange", () => { if (location.hash === "#app") return app.focus(); route(); app.focus({ preventScroll: true }); });
+// The voice list can arrive late: refresh pages that depend on it
+window.speechSynthesis?.addEventListener?.("voiceschanged", () => { if (["today", "practice", "test", "words"].includes(document.body.dataset.page) && [document.body, app].includes(document.activeElement)) route(); });
+route();

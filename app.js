@@ -68,17 +68,17 @@ function scene() {
     stars += `<circle cx="${(r() * 1440).toFixed(0)}" cy="${(r() * 430).toFixed(0)}" r="${(r() * 1.3 + .4).toFixed(1)}" opacity="${(r() * .6 + .2).toFixed(2)}"/>`;
   return `<svg class="scene" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
     <defs>
-      <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#101a36"/><stop offset=".38" stop-color="#33477a"/><stop offset=".6" stop-color="#a77b8e"/><stop offset=".74" stop-color="#f0b98d"/></linearGradient>
-      <linearGradient id="d1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#dc9670"/><stop offset="1" stop-color="#a55f50"/></linearGradient>
-      <linearGradient id="d2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#a65a49"/><stop offset="1" stop-color="#5f3546"/></linearGradient>
-      <linearGradient id="d3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3b2842"/><stop offset="1" stop-color="#17182f"/></linearGradient>
+      <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--s1)"/><stop offset=".38" style="stop-color:var(--s2)"/><stop offset=".6" style="stop-color:var(--s3)"/><stop offset=".74" style="stop-color:var(--s4)"/></linearGradient>
+      <linearGradient id="d1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color:var(--h1)"/><stop offset="1" style="stop-color:var(--h2)"/></linearGradient>
+      <linearGradient id="d2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color:var(--h4)"/><stop offset="1" style="stop-color:var(--h5)"/></linearGradient>
+      <linearGradient id="d3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--h6)"/><stop offset="1" style="stop-color:var(--h7)"/></linearGradient>
       <radialGradient id="glow"><stop offset="0" stop-color="#fff4dc" stop-opacity=".75"/><stop offset="1" stop-color="#fff4dc" stop-opacity="0"/></radialGradient>
     </defs>
     <rect width="1440" height="900" fill="url(#sky)"/>
     <g fill="#fff">${stars}</g>
     <g class="suhail" transform="translate(1080 300)"><circle r="120" fill="url(#glow)"/><path fill="#fffaf0" d="M0-54L6-6 54 0 6 6 0 54-6 6-54 0-6-6z"/></g>
     <path fill="url(#d1)" d="M0 660C190 640 330 560 500 566c190 8 300 104 500 92 180-12 270-74 440-60v302H0z"/>
-    <path fill="#7d4650" opacity=".55" d="M500 566c-40 70 40 120 150 170s120 90 90 164h700V598c-170-14-260 48-440 60-200 12-310-84-500-92z"/>
+    <path style="fill:var(--h3)" opacity=".55" d="M500 566c-40 70 40 120 150 170s120 90 90 164h700V598c-170-14-260 48-440 60-200 12-310-84-500-92z"/>
     <path fill="url(#d2)" d="M0 770c240 20 380-60 620-40s360 90 560 40c110-28 180-60 260-58v188H0z"/>
     <path fill="url(#d3)" d="M0 830c200-50 420-20 640 10s520 20 800-40v100H0z"/>
   </svg>`;

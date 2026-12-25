@@ -137,6 +137,7 @@ const CLEAN = {
   log: v => obj(v) ? Object.fromEntries(Object.entries(v).filter(([k, x]) => /^\d+$/.test(k) && Array.isArray(x)).map(([k, x]) => [k, x.filter(safe)])) : undefined,
   plan: v => obj(v) ? { date: /^\d{4}-\d\d-\d\d$/.test(v.date) ? v.date : "", when: Object.hasOwn(WHEN, v.when) ? v.when : "" } : undefined,
   drafts: v => obj(v) ? Object.fromEntries(Object.entries(v).filter(([k, x]) => safe(k) && typeof x === "string" && x.length < 20000)) : undefined,
+  theme: v => typeof v === "string" && Object.hasOwn(THEMES, v) ? v : undefined,
   help: v => typeof v === "boolean" ? v : undefined,
   mockres: v => Array.isArray(v) ? v.filter(r => obj(r) && safe(r.id) && SECTIONS[r.section] && num(r.n)).map(({ id, section, n, day }) => ({ id, section, n, day: num(day) ? day : 0 })) : undefined
 };
@@ -154,7 +155,7 @@ async function importProgress(file) {
   if (!obj(data) || data.app !== "suhayl") return $("#backup").textContent = "Bu Suhayl fayli emas. Hech narsa o‘zgarmadi.";
   if (!confirm("Bu qurilmadagi natijalar fayldagilar bilan almashtiriladi. Davom etasizmi?")) return;
   for (const [k, clean] of Object.entries(CLEAN)) { const v = clean(data[k]); if (v !== undefined) store.set(k, v); }
-  todayPage(); $("#backup").textContent = "Natijalar tiklandi.";
+  applyTheme(themeNow()); todayPage(); $("#backup").textContent = "Natijalar tiklandi.";
 }
 
 /* ---------- Events ---------- */

@@ -12,6 +12,7 @@ except ImportError: from piper import PiperVoice, SynthesisConfig
 here = pathlib.Path(__file__).parent
 JS = """const fs=require('fs'),vm=require('vm');const r=(f,n)=>vm.runInNewContext(fs.readFileSync(f,'utf8')+';'+n,{});
 const out={};for(const s of r('data.js','SETS'))if(s.type==='listen')out[s.id]=[s.text];
+for(const a of r('articles.js','ARTICLES'))a.paras.forEach((p,i)=>out[`${a.id}-${i+1}`]=[p[0]]);
 for(const m of r('mock-data.js','MOCKS'))m.listen.forEach((p,i)=>p.tracks.forEach((t,j)=>out[`${m.id}-${i+1}-${j+1}`]=[].concat(t)));
 process.stdout.write(JSON.stringify(out))"""
 tracks = json.loads(subprocess.run(["node", "-e", JS], cwd=here, capture_output=True, check=True).stdout.decode("utf8"))

@@ -1,6 +1,7 @@
 // Checks the content in data.js: node check.js
 const fs = require("fs"), vm = require("vm");
-const { SETS, GRAMMAR, WORDS, WRITING, SPEAKING } = vm.runInNewContext(fs.readFileSync(__dirname + "/data.js", "utf8") + ";({SETS,GRAMMAR,WORDS,WRITING,SPEAKING})");
+const { SETS: PRACTICE, GRAMMAR, WORDS, WRITING, SPEAKING } = vm.runInNewContext(fs.readFileSync(__dirname + "/data.js", "utf8") + ";({SETS,GRAMMAR,WORDS,WRITING,SPEAKING})");
+const ARTICLES = vm.runInNewContext(fs.readFileSync(__dirname + "/articles.js", "utf8") + ";ARTICLES"), SETS = [...PRACTICE, ...ARTICLES];
 const bare = t => t.replace(/[\u064B-\u0652\u0670]/g, "").replace(/[،.؟:«»!]/g, "");
 const bad = [], fail = (where, what) => bad.push(`${where}: ${what}`);
 const unique = (list, name) => list.forEach((x, i) => list.indexOf(x) !== i && fail(name, `takror ${x}`));
@@ -19,10 +20,19 @@ for (const s of SETS) {
   for (const k of Object.keys(s.gloss)) if (!tokens.includes(k)) fail(s.id, `gloss ${k} is not in the text`);
   if (s.theme && !s.src) fail(s.id, "no source");
 }
+for (const a of ARTICLES) {
+  if (!a.ar || !a.about) fail(a.id, "missing title");
+  a.paras.forEach(([ar, uz], i) => {
+    if (!ar || !uz) fail(a.id, `paragraph ${i + 1} without text or translation`);
+    // A word of three or more letters without any harakat is most likely a slip
+    for (const w of ar.split(" ")) if (/[\u0621-\u064A]{3}/.test(w) && !/[\u064B-\u0652]/.test(w)) fail(a.id, `no harakat: ${w}`);
+    if (!fs.existsSync(`${__dirname}/audio/${a.id}-${i + 1}.mp3`)) fail(a.id, `no recording for paragraph ${i + 1}`);
+  });
+}
 for (const w of WORDS) if (!w.uz || !w.root || !w.ex || !w.exuz) fail(w.ar, "missing field");
 unique(WRITING.flatMap(w => w.tasks.map(t => t.id)), "writing id");
 for (const s of SPEAKING) if (s.steps.length !== 8) fail(s.title, "8 steps expected");
-const text = ["data.js", "mock-data.js", "mock.js"].map(f => fs.readFileSync(`${__dirname}/${f}`, "utf8")).join("\n");
+const text = ["data.js", "articles.js", "mock-data.js", "mock.js", "reader.js"].map(f => fs.readFileSync(`${__dirname}/${f}`, "utf8")).join("\n");
 for (const m of text.matchAll(/[og]['`ʻʼ]/g)) fail("apostrophe", text.slice(m.index - 15, m.index + 10));
 
 // Mock exam: the agency's part sizes, valid answers, bank options used once
@@ -44,5 +54,5 @@ for (const m of MOCKS) for (const [k, sizes] of Object.entries(SIZES)) {
 }
 
 const at = {}; questions.filter(q => q.o.length === 4).forEach(q => at[q.a] = (at[q.a] || 0) + 1);
-console.log(`sets ${SETS.length}, grammar ${GRAMMAR.length}, questions ${questions.length}, words ${WORDS.length}, writing ${WRITING.length}, speaking ${SPEAKING.length}; answers`, at);
+console.log(`sets ${PRACTICE.length}, articles ${ARTICLES.length}, grammar ${GRAMMAR.length}, questions ${questions.length}, words ${WORDS.length}, writing ${WRITING.length}, speaking ${SPEAKING.length}; answers`, at);
 console.log(bad.length ? bad.join("\n") : "OK"); process.exit(bad.length ? 1 : 0);

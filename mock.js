@@ -138,6 +138,9 @@ const CLEAN = {
   plan: v => obj(v) ? { date: /^\d{4}-\d\d-\d\d$/.test(v.date) ? v.date : "", when: Object.hasOwn(WHEN, v.when) ? v.when : "" } : undefined,
   drafts: v => obj(v) ? Object.fromEntries(Object.entries(v).filter(([k, x]) => safe(k) && typeof x === "string" && x.length < 20000)) : undefined,
   theme: v => typeof v === "string" && Object.hasOwn(THEMES, v) ? v : undefined,
+  read: v => Array.isArray(v) ? v.filter(safe) : undefined,
+  readat: v => obj(v) ? Object.fromEntries(Object.entries(v).filter(([k, x]) => articleOf(k)?.paras[x])) : undefined,
+  reader: v => obj(v) ? { size: SIZES[v.size] ? +v.size : 2, harakat: v.harakat !== false, uz: v.uz === true } : undefined,
   help: v => typeof v === "boolean" ? v : undefined,
   mockres: v => Array.isArray(v) ? v.filter(r => obj(r) && safe(r.id) && SECTIONS[r.section] && num(r.n)).map(({ id, section, n, day }) => ({ id, section, n, day: num(day) ? day : 0 })) : undefined
 };

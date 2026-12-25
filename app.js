@@ -21,7 +21,8 @@ const ar = (t, tag = "span", cls = "") => `<${tag} class="ar ${cls}" lang="ar" d
 const mix = t => t.replace(/[\u0600-\u06FF\uFDFA](?:[\u0600-\u06FF\uFDFA\s]*[\u0600-\u06FF\uFDFA])?/g, m => ar(m));
 
 // Every question with the set it belongs to
-const ALL = [...SETS, ...GRAMMAR].flatMap(set => set.questions.map(q => ({ q, set })));
+const TEXTS = [...SETS, ...ARTICLES];
+const ALL = [...TEXTS, ...GRAMMAR].flatMap(set => set.questions.map(q => ({ q, set })));
 const mistakes = () => store.get("mistakes", []).filter(id => ALL.some(x => x.q.id === id));
 const pick = ids => ids.map(id => ALL.find(x => x.q.id === id));
 const markDone = key => { const log = store.get("log", {}), d = today(); log[d] = [...new Set([...(log[d] || []), key])]; store.set("log", log); };
@@ -39,7 +40,7 @@ let session = null, ticker = null, talk = null;
 function show(html, page) {
   app.innerHTML = html;
   document.body.dataset.page = page;
-  document.querySelectorAll("nav a").forEach(a => a.toggleAttribute("aria-current", a.getAttribute("href") === location.hash));
+  document.querySelectorAll("nav a").forEach(a => a.toggleAttribute("aria-current", (location.hash + "/").startsWith(a.getAttribute("href") + "/")));
   const n = mistakes().length, badge = $("#count");
   badge.hidden = !n; badge.textContent = n;
 }
@@ -165,7 +166,7 @@ function practice() {
     <fieldset class="mode"><legend>Qanday ishlaysiz?</legend>
       <label><input type="radio" name="help" value="1" ${store.get("help", true) ? "checked" : ""}><span><b>Yordam bilan</b> Harakatlar va lug‘at bor, vaqt cheklanmagan</span></label>
       <label><input type="radio" name="help" value="" ${store.get("help", true) ? "" : "checked"}><span><b>Imtihondagidek</b> Harakatsiz matn, lug‘atsiz, vaqt bilan</span></label></fieldset>
-    <h2>O‘qish</h2>${sets("read")}
+    <h2>O‘qish</h2>${row('href="#/articles"', "Maqolalar", "Uzunroq matnlar: tarjima, lug‘at va ovoz bilan", `${ARTICLES.length} ta`)}${sets("read")}
     <h2>Tinglash</h2>${sets("listen")}
     <h2>Grammatika</h2>${GRAMMAR.map(g => row(`data-set="${g.id}"`, g.title, `${g.questions.length} ta savol, izohi darhol chiqadi`, "B1–B2")).join("")}
     <h2>Yozish va gapirish</h2>${row('href="#/writing"', "Uchta matn", `2 ta xat va maqola, ${WRITING.length} xil mavzu`, "60 daqiqa")}${row('href="#/speaking"', "To‘rt qismli suhbat", `Vaqt imtihondagidek, ${SPEAKING.length} xil mavzu`, "15 daqiqa")}
@@ -196,18 +197,17 @@ function startSet(id, key) {
     const g = ALL.filter(x => x.set.type === "grammar"), from = today() % Math.ceil(g.length / 5) * 5;
     return start(g.slice(from, from + 5), { key });
   }
-  const set = [...SETS, ...GRAMMAR].find(s => s.id === id);
+  const set = [...TEXTS, ...GRAMMAR].find(s => s.id === id);
   start(set.questions.map(q => ({ q, set })), { key: key || (set.type === "grammar" ? "grammar" : "input") });
 }
 const secondsLeft = () => Math.max(0, Math.ceil((session.end - Date.now()) / 1000));
 
-function passage(set, full, harakat) {
-  if (!full) return ar(strip(set.text), "p", "text");
-  return ar(set.text.split(" ").map(w => {
+const tokens = (text, set, harakat) => text.split(" ").map(w => {
+    if (w === "\n") return "<br>"; // between the paragraphs of an article
     const label = harakat ? w : strip(w);
     return set.gloss[bare(w)] ? `<button class="w" data-gloss="${bare(w)}">${label}</button>` : label;
-  }).join(" "), "p", "text");
-}
+  }).join(" ");
+const passage = (set, full, harakat) => ar(full ? tokens(set.text, set, harakat) : strip(set.text).replace(/\n/g, "<br>"), "p", "text");
 const harakatBtn = on => `<button class="link" data-act="harakat" aria-pressed="${on}">${on ? "Harakatlarni yashirish" : "Harakatlarni ko‘rsatish"}</button>`;
 
 function source({ set }) {
@@ -450,16 +450,16 @@ document.addEventListener("click", e => {
   else if (d.act === "retry") start(pick(mistakes()));
   else if (d.jump) { const r = document.getElementById("r-" + d.jump); r.scrollIntoView(); r.focus({ preventScroll: true }); }
   else if (d.gloss) {
-    const src = b.closest(".source"), set = src.dataset.src ? SETS.find(s => s.id === src.dataset.src) : session.items[session.at].set;
+    const src = b.closest(".source"), set = src.dataset.src ? TEXTS.find(s => s.id === src.dataset.src) : session.items[session.at].set;
     src.querySelectorAll(".w").forEach(w => w.classList.toggle("on", w === b));
     glossBox(src.querySelector("#gloss, .gloss"), set, d.gloss, b.textContent);
   }
   else if (d.add) {
-    const set = SETS.find(s => s.id === d.in), token = set.text.split(" ").find(w => bare(w) === d.add).replace(/[،.؟:«»!]/g, ""), [uz, root] = set.gloss[d.add];
+    const set = TEXTS.find(s => s.id === d.in), token = set.text.split(" ").find(w => bare(w) === d.add).replace(/[،.؟:«»!]/g, ""), [uz, root] = set.gloss[d.add];
     store.set("own", [...store.get("own", []), { ar: token, uz, root, note: `«${set.title}» matnidan` }]);
     b.textContent = "Qo‘shildi"; b.disabled = true;
   }
-  else if (d.shadow) { const s = SETS.find(x => x.id === d.shadow); say(s.text, s.audio, .75); }
+  else if (d.shadow) { const s = TEXTS.find(x => x.id === d.shadow); say(s.text, s.audio, .75); }
   else if (d.say) say(d.say);
   else if (d.word) { if (d.word === "open") open = true; else rate(d.word); words(); ($(".foot .btn:last-child")).focus({ preventScroll: true }); }
   else if (d.topic) { topic[d.kind] = +d.topic; (d.kind === "writing" ? writing : speaking)(); $(`[data-topic="${d.topic}"]`).focus({ preventScroll: true }); }
@@ -470,7 +470,7 @@ document.addEventListener("click", e => {
     else speaking();
   }
   else if (d.act === "harakat" && page === "result") {
-    const src = b.closest(".source"), on = b.getAttribute("aria-pressed") !== "true", set = SETS.find(s => s.id === src.dataset.src);
+    const src = b.closest(".source"), on = b.getAttribute("aria-pressed") !== "true", set = TEXTS.find(s => s.id === src.dataset.src);
     src.querySelector(".text").outerHTML = passage(set, true, on); b.outerHTML = harakatBtn(on); src.querySelector('[data-act="harakat"]').focus();
   }
   else if (session && !session.done && page === "test") {
@@ -527,8 +527,8 @@ document.addEventListener("submit", e => {
   todayPage(); scrollTo(0, 0); app.focus({ preventScroll: true });
 });
 
-const ROUTES = { "": home, "#/": home, "#/today": todayPage, "#/practice": practice, "#/test": test, "#/result": result, "#/mistakes": mistakesPage, "#/words": words, "#/writing": writing, "#/speaking": speaking, "#/mock": mockPage };
-function route() { clearInterval(ticker); hush(); stopTalk(); open = false; (ROUTES[location.hash] || home)(); scrollTo(0, 0); }
+const ROUTES = { "": home, "#/": home, "#/today": todayPage, "#/practice": practice, "#/test": test, "#/result": result, "#/mistakes": mistakesPage, "#/words": words, "#/writing": writing, "#/speaking": speaking, "#/mock": mockPage, "#/articles": articles };
+function route() { clearInterval(ticker); hush(); stopTalk(); open = false; const id = location.hash.match(/^#\/articles\/(\w+)$/)?.[1]; id ? article(id) : (ROUTES[location.hash] || home)(); scrollTo(0, 0); }
 addEventListener("hashchange", () => { if (location.hash === "#app") return app.focus(); route(); app.focus({ preventScroll: true }); });
 // The voice list can arrive late: refresh pages that depend on it
 window.speechSynthesis?.addEventListener?.("voiceschanged", () => { if (["today", "practice", "test", "words"].includes(document.body.dataset.page) && [document.body, app].includes(document.activeElement)) route(); });

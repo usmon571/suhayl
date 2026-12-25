@@ -22,6 +22,7 @@
   <div id="list"></div>
 </main>
 <script src="data.js"></script>
+<script src="articles.js"></script>
 <script src="mock-data.js"></script>
 <script>
 const KEY = "suhayl.review", load = () => { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch { return {}; } };
@@ -29,8 +30,10 @@ const state = load(), save = () => localStorage.setItem(KEY, JSON.stringify(stat
 const ar = (t, tag = "p", cls = "text") => `<${tag} class="ar ${cls}" lang="ar" dir="rtl">${t}</${tag}>`;
 const sound = f => `<audio controls preload="none" src="${f}"></audio>`;
 const quiz = q => `${q.q ? ar(q.q, "p", "q") : ""}<ol class="explain">${q.o.map((o, i) => `<li class="${i === q.a ? "right" : ""}"><div dir="rtl"><i>${"ABCDEFGHIJ"[i]}</i>${ar(o, "span", "")}</div>${Array.isArray(q.why) ? `<p>${q.why[i]}</p>` : ""}</li>`).join("")}</ol>${Array.isArray(q.why) ? "" : `<p>${q.why}</p>`}`;
+const glosses = s => `<p>Lug‘at: ${Object.entries(s.gloss).map(([k, v]) => `${ar(k, "span", "")} — ${v[0]} (${ar(v[1], "span", "")})`).join("; ")}</p>`;
 const items = [
-  ...SETS.map(s => ({ id: s.id, group: s.theme ? "Sahobalar va Islom" : "Umumiy matnlar", title: `${s.title} (${s.level})`, html: `${s.src ? `<p>Manba: ${s.src}</p>` : ""}${s.audio ? sound(s.audio) : ""}${ar(s.text)}<p>Lug‘at: ${Object.entries(s.gloss).map(([k, v]) => `${ar(k, "span", "")} — ${v[0]} (${ar(v[1], "span", "")})`).join("; ")}</p>${s.questions.map(quiz).join("")}` })),
+  ...ARTICLES.map(a => ({ id: a.id, group: "Maqolalar", title: `${a.title} (${a.level})`, html: `<p>Manba: ${a.src}</p>${ar(a.ar)}${a.paras.map((p, i) => `${sound(`audio/${a.id}-${i + 1}.mp3`)}${ar(p[0])}<p>${p[1]}</p>`).join("")}${glosses(a)}${a.questions.map(quiz).join("")}` })),
+  ...SETS.map(s => ({ id: s.id, group: s.theme ? "Sahobalar va Islom" : "Umumiy matnlar", title: `${s.title} (${s.level})`, html: `${s.src ? `<p>Manba: ${s.src}</p>` : ""}${s.audio ? sound(s.audio) : ""}${ar(s.text)}${glosses(s)}${s.questions.map(quiz).join("")}` })),
   ...GRAMMAR.flatMap(g => g.questions.map(q => ({ id: q.id, group: "Grammatika", title: q.rule, html: quiz(q) }))),
   ...MOCKS.flatMap(m => ["listen", "read"].flatMap(k => m[k].map((p, i) => ({ id: `${m.id}-${k}-${i + 1}`, group: "Sinov imtihoni", title: `${k === "listen" ? "Tinglash" : "O‘qish"}, ${i + 1}-qism`,
     html: `${ar(p.ask)}${(p.tracks || []).map((t, j) => sound(`audio/${m.id}-${i + 1}-${j + 1}.mp3`) + [].concat(t).map(x => ar(x)).join("")).join("")}${(p.text || []).map(x => ar(x)).join("")}${p.items.map(x => x.o ? quiz(x) : `${ar(x.q, "p", "q")}<p>Javob: ${ar(p.bank[x.a], "b", "")}. ${x.why}</p>`).join("")}` })))),

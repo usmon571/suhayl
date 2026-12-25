@@ -18,13 +18,21 @@ const clock = s => Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0");
 const ar = (t, tag = "span", cls = "") => `<${tag} class="ar ${cls}" lang="ar" dir="rtl">${t}</${tag}>`;
 
 // Sets Arabic words inside an Uzbek sentence in their own larger, isolated span
-const mix = t => t.replace(/[\u0600-\u06FF](?:[\u0600-\u06FF\s]*[\u0600-\u06FF])?/g, m => ar(m));
+const mix = t => t.replace(/[\u0600-\u06FF\uFDFA](?:[\u0600-\u06FF\uFDFA\s]*[\u0600-\u06FF\uFDFA])?/g, m => ar(m));
 
 // Every question with the set it belongs to
-const ALL = [...SETS, GRAMMAR].flatMap(set => set.questions.map(q => ({ q, set })));
+const ALL = [...SETS, ...GRAMMAR].flatMap(set => set.questions.map(q => ({ q, set })));
 const mistakes = () => store.get("mistakes", []).filter(id => ALL.some(x => x.q.id === id));
 const pick = ids => ids.map(id => ALL.find(x => x.q.id === id));
 const markDone = key => { const log = store.get("log", {}), d = today(); log[d] = [...new Set([...(log[d] || []), key])]; store.set("log", log); };
+
+// Writing and speaking topics: the main ones take turns by day until the learner picks another
+const main = list => list.filter(x => x.theme);
+const topic = {};
+const topicOf = (kind, list) => list[topic[kind] ?? Math.floor(today() / 2) % main(list).length];
+const topicPicker = (kind, list) => `<div class="topics" role="group" aria-label="Mavzu">${list.map((t, i) =>
+  `<button data-topic="${i}" data-kind="${kind}" aria-pressed="${t === topicOf(kind, list)}">${t.title}</button>`).join("")}</div>`;
+const steps = () => topicOf("speaking", SPEAKING).steps;
 
 let session = null, ticker = null, talk = null;
 
@@ -80,7 +88,7 @@ function home() {
   <section class="hero">${scene()}
     <div class="hero-text">
       <h1>Arab tilini siz bilgan so‘zlardan boshlang</h1>
-      <p>Milliy sertifikatga (B1–C1) tayyorgarlik: o‘qish, tinglash, yozish va gapirish. Har bir xato o‘zbekcha tushuntiriladi.</p>
+      <p>Sahobalar hayoti va Islom haqidagi matnlar bilan milliy sertifikatga (B1–C1) tayyorlaning. Har bir xato o‘zbekcha tushuntiriladi.</p>
       <a class="btn light" href="#/today">Bugungi mashqni boshlash</a>
     </div>
   </section>
@@ -113,13 +121,13 @@ function drawFamily(i) {
 
 /* ---------- Today: a plan with all kinds of work ---------- */
 function tasksFor(d) {
-  const pool = SETS.filter(canUse), set = pool[d % pool.length], speak = d % 2 === 1, due = queue().length;
+  const pool = main(SETS).filter(canUse), set = pool[d % pool.length], speak = d % 2 === 1, due = queue().length;
   return [
     { key: "words", title: "So‘zlarni takrorlash", note: due ? `Bugun ${due} ta so‘z navbatda` : "Bugunga so‘z qolmadi", href: "#/words", min: 5 },
     { key: "input", title: set.type === "read" ? "Matn o‘qish" : "Tinglash", note: `${set.title}, ${set.level}`, set: set.id, min: 7 },
     { key: "grammar", title: "Grammatika", note: "5 ta savol, izohi darhol chiqadi", set: "daily-g", min: 5 },
-    speak ? { key: "output", title: "Gapirish", note: "Ovozingizni yozib, o‘zingiz tinglang", href: "#/speaking", min: 12 }
-      : { key: "output", title: "Yozish", note: "Bitta xat: 50 so‘z atrofida", href: "#/writing", min: 10 }
+    speak ? { key: "output", title: "Gapirish", note: `${topicOf("speaking", SPEAKING).title}, ovozingizni yozib tinglang`, href: "#/speaking", min: 12 }
+      : { key: "output", title: "Yozish", note: `${topicOf("writing", WRITING).title}, 50 so‘zli xat`, href: "#/writing", min: 10 }
   ];
 }
 function todayPage() {
@@ -146,7 +154,9 @@ const WHEN = { morning: "Ertalab, nonushtadan keyin", lunch: "Tushlikdan keyin",
 /* ---------- Practice list ---------- */
 function practice() {
   const row = (attr, title, note, meta) => `<${attr.startsWith("href") ? "a" : "button"} class="row" ${attr}><span><strong>${title}</strong><small>${note}</small></span><span class="meta">${meta}</span></${attr.startsWith("href") ? "a" : "button"}>`;
-  const sets = t => SETS.filter(s => s.type === t).map(s => row(`data-set="${s.id}"`, s.title, canUse(s) ? `${s.questions.length} ta savol` : "Bu qurilmada arabcha ovoz yo‘q", s.level)).join("");
+  const rows = list => list.map(s => row(`data-set="${s.id}"`, s.title, canUse(s) ? `${s.questions.length} ta savol` : "Bu qurilmada arabcha ovoz yo‘q", s.level)).join("");
+  const sets = t => { const all = SETS.filter(s => s.type === t), other = all.filter(s => !s.theme);
+    return `${rows(main(all))}<details class="more"><summary>Umumiy mavzular <small>${other.length} ta, imtihonda ular ham chiqadi</small></summary>${rows(other)}</details>`; };
   show(`<div class="wrap narrow">
     <h1>Mashqlar</h1>
     <fieldset class="mode"><legend>Qanday ishlaysiz?</legend>
@@ -154,8 +164,8 @@ function practice() {
       <label><input type="radio" name="help" value="" ${store.get("help", true) ? "" : "checked"}><span><b>Imtihondagidek</b> Harakatsiz matn, lug‘atsiz, vaqt bilan</span></label></fieldset>
     <h2>O‘qish</h2>${sets("read")}
     <h2>Tinglash</h2>${sets("listen")}
-    <h2>Grammatika</h2>${row('data-set="g"', "10 ta asosiy qoida", "Javobdan keyin izoh darhol chiqadi", "B1–B2")}
-    <h2>Yozish va gapirish</h2>${row('href="#/writing"', "Uchta matn", "2 ta xat va blog uchun maqola", "60 daqiqa")}${row('href="#/speaking"', "To‘rt qismli suhbat", "Vaqt imtihondagidek, ovoz yoziladi", "15 daqiqa")}
+    <h2>Grammatika</h2>${GRAMMAR.map(g => row(`data-set="${g.id}"`, g.title, `${g.questions.length} ta savol, izohi darhol chiqadi`, "B1–B2")).join("")}
+    <h2>Yozish va gapirish</h2>${row('href="#/writing"', "Uchta matn", `2 ta xat va maqola, ${WRITING.length} xil mavzu`, "60 daqiqa")}${row('href="#/speaking"', "To‘rt qismli suhbat", `Vaqt imtihondagidek, ${SPEAKING.length} xil mavzu`, "15 daqiqa")}
     <section class="calc"><h2>Daraja kalkulyatori</h2><p>To‘rt bo‘lim ballini kiriting (0–75). Zaif bo‘limni kuchlisi qoplashi mumkin.</p>
       <div>${["Tinglash", "O‘qish", "Yozish", "Gapirish"].map(n => `<label>${n}<input type="number" min="0" max="75" inputmode="numeric" data-calc></label>`).join("")}</div>
       <p id="level" role="status"></p></section>
@@ -180,10 +190,10 @@ function start(items, opt = {}) {
 }
 function startSet(id, key) {
   if (id === "daily-g") {
-    const g = GRAMMAR.questions, from = today() % 2 * 5;
-    return start(g.slice(from, from + 5).map(q => ({ q, set: GRAMMAR })), { key });
+    const g = ALL.filter(x => x.set.type === "grammar"), from = today() % Math.ceil(g.length / 5) * 5;
+    return start(g.slice(from, from + 5), { key });
   }
-  const set = [...SETS, GRAMMAR].find(s => s.id === id);
+  const set = [...SETS, ...GRAMMAR].find(s => s.id === id);
   start(set.questions.map(q => ({ q, set })), { key: key || (set.type === "grammar" ? "grammar" : "input") });
 }
 const secondsLeft = () => Math.max(0, Math.ceil((session.end - Date.now()) / 1000));
@@ -259,7 +269,7 @@ function result() {
     <div class="wrap narrow review">
     ${sets.filter(s => s.text).map(s => `<section class="source" data-src="${s.id}"><div class="tools"><h2>${s.title}</h2>${harakatBtn(true)}</div>
       ${passage(s, true, true)}<div class="gloss" role="status"><small>Tagi chizilgan so‘zni bossangiz, ma’nosi chiqadi.</small></div>
-      ${s.audio || voice() ? `<button class="btn ghost" data-shadow="${s.id}">Tinglab, ortidan takrorlash</button>` : ""}</section>`).join("")}
+      ${s.audio || voice() ? `<button class="btn ghost" data-shadow="${s.id}">Tinglab, ortidan takrorlash</button>` : ""}${s.src ? `<p class="hint">Manba: ${s.src}.</p>` : ""}</section>`).join("")}
     <h2>Izohlar</h2>${items.map((x, i) => reviewItem(x.q, picks[x.q.id], i + 1)).join("")}
     <div class="foot"><a class="btn ghost" href="#/today">Bugungi reja</a>${mistakes().length ? `<button class="btn" data-act="retry">Xatolarni qayta ishlash</button>` : `<a class="btn" href="#/practice">Boshqa mashq</a>`}</div></div>`, "result");
 }
@@ -324,18 +334,20 @@ function rate(how) {
 
 /* ---------- Writing ---------- */
 const countWords = t => (t.trim().match(/[^\s،.؟!:«»()\-–—]+/g) || []).length;
+const writingTask = id => WRITING.flatMap(w => w.tasks).find(t => t.id === id);
 function writing() {
-  const drafts = store.get("drafts", {});
+  const drafts = store.get("drafts", {}), w = topicOf("writing", WRITING);
   show(`<div class="wrap narrow writing"><h1>Yozish</h1>
     <p class="lead">Imtihonda uchala matnga 60 daqiqa beriladi: ikki xatga 25, maqolaga 35 daqiqa. Bugun bittasini yozsangiz ham bo‘ladi. Matnlar shu qurilmada saqlanadi.</p>
-    <h2>Sizga kelgan xat</h2>${ar(WRITING.mail, "p", "text mail")}
-    ${WRITING.tasks.map(t => `<section class="task"><div class="tools"><h2>${t.title}</h2><span>${t.level}, ${t.target}</span></div>
+    ${topicPicker("writing", WRITING)}
+    <h2>Sizga kelgan xat</h2>${ar(w.mail, "p", "text mail")}
+    ${w.tasks.map(t => `<section class="task"><div class="tools"><h2>${t.title}</h2><span>${t.level}, ${t.target}</span></div>
       <p>${t.ask.replace(/«([^»]*[\u0600-\u06FF][^»]*)»/, (_, x) => ar(`«${x}»`))}</p>
       <details><summary>Foydali iboralar</summary><ul class="phr">${t.phrases.map(p => `<li>${ar(p[0])}<span>${p[1]}</span></li>`).join("")}</ul><p>Tayyor iboralar foydali. Yodlangan tayyor matn esa imtihonda 0 ball oladi.</p></details>
-      <label class="vh" for="${t.id}">${t.title}</label><textarea id="${t.id}" lang="ar" dir="rtl" rows="${t.id === "w1" ? 5 : 10}" spellcheck="false" placeholder="اكتب هنا"></textarea>
+      <label class="vh" for="${t.id}">${t.title}</label><textarea id="${t.id}" lang="ar" dir="rtl" rows="${t.max <= 60 ? 5 : 10}" spellcheck="false" placeholder="اكتب هنا"></textarea>
       <p class="count" id="${t.id}-n"></p>
       <button class="btn ghost" data-check="${t.id}">Matnni tekshirish</button><div id="${t.id}-c"></div></section>`).join("")}</div>`, "writing");
-  WRITING.tasks.forEach(t => { $("#" + t.id).value = drafts[t.id] || ""; showCount(t); });
+  w.tasks.forEach(t => { $("#" + t.id).value = drafts[t.id] || ""; showCount(t); });
 }
 function showCount(t) {
   const n = countWords($("#" + t.id).value), el = $(`#${t.id}-n`);
@@ -343,7 +355,7 @@ function showCount(t) {
   el.classList.toggle("ok", n >= t.min && n <= t.max);
 }
 function checkText(id) {
-  const t = WRITING.tasks.find(x => x.id === id), n = countWords($("#" + id).value), box = $(`#${id}-c`);
+  const t = writingTask(id), n = countWords($("#" + id).value), box = $(`#${id}-c`);
   if (!n) return box.innerHTML = `<p class="why">Avval bir necha gap yozing.</p>`;
   box.innerHTML = `<fieldset class="mode"><legend>Matnni ovoz chiqarib o‘qing va belgilang</legend>${[...t.check, "Fe’l va ega, sifat va ot jinsda mos"].map(c => `<label><input type="checkbox"><span>${mix(c)}</span></label>`).join("")}</fieldset>
     <p class="hint">Belgilanmagan bandni hozir tuzating. Bu o‘zini tekshirish, ball emas: matnni ustozga ham ko‘rsating.</p>`;
@@ -351,8 +363,15 @@ function checkText(id) {
 }
 
 /* ---------- Speaking ---------- */
-const PICS = `<div class="pics"><svg viewBox="0 0 300 190" role="img" aria-label="Birinchi rasm: shahar ko‘chasi"><rect width="300" height="190" fill="#c9d8ea"/><g fill="#54658c"><path d="M14 40h50v110H14zM76 14h44v136H76zM132 58h56v92h-56zM200 26h40v124h-40zM250 66h44v84h-44z"/></g><g fill="#f6dfa8"><path d="M22 50h10v10H22zm20 0h10v10H42zM22 74h10v10H22zm20 24h10v10H42zM84 26h10v10H84zm18 24h10v10h-10zM84 74h10v10H84zm18 24h10v10h-10zM142 70h10v10h-10zm24 22h10v10h-10zM208 40h8v10h-8zm16 26h8v10h-8zm-16 26h8v10h-8zM260 80h10v10h-10z"/></g><path fill="#3e4356" d="M0 150h300v40H0z"/><path stroke="#fff" stroke-width="3" stroke-dasharray="18 14" d="M0 170h300"/><g fill="#b4472e"><path d="M40 146h14l8-12h26l10 12h12v14H40z"/></g><g fill="#e8b04a"><path d="M170 146h70v-20h-70z"/></g><g fill="#1b2035"><circle cx="54" cy="161" r="6"/><circle cx="96" cy="161" r="6"/><circle cx="184" cy="148" r="6"/><circle cx="226" cy="148" r="6"/></g></svg>
-  <svg viewBox="0 0 300 190" role="img" aria-label="Ikkinchi rasm: qishloq uyi, daraxtlar va qo‘ylar"><rect width="300" height="190" fill="#cfe6ee"/><circle cx="246" cy="38" r="18" fill="#f4c861"/><path fill="#8fb08a" d="M0 96c50-44 96-40 140-6s110 10 160-14v114H0z"/><path fill="#6b9560" d="M0 130c90-26 190 14 300-10v70H0z"/><path fill="#efe3cf" d="M60 96h74v46H60z"/><path fill="#a9573e" d="M50 98l47-32 47 32z"/><path fill="#6d4a3a" d="M90 114h16v28H90z"/><g fill="#3f6b45"><circle cx="182" cy="86" r="22"/><circle cx="26" cy="104" r="17"/></g><path fill="#6d4a3a" d="M179 104h6v32h-6zM23 118h6v24h-6z"/><g fill="#fff"><ellipse cx="206" cy="154" rx="15" ry="9"/><ellipse cx="250" cy="164" rx="15" ry="9"/></g><g fill="#333"><circle cx="222" cy="150" r="5"/><circle cx="266" cy="160" r="5"/><path d="M198 160h2v10h-2zm12 0h2v10h-2zM242 170h2v10h-2zm12 0h2v10h-2z"/></g></svg></div>`;
+// Picture pairs for part 1.2. Never picture the Prophet or the Companions here.
+const PICS = {
+  city: `<svg viewBox="0 0 300 190" role="img" aria-label="Birinchi rasm: shahar ko‘chasi"><rect width="300" height="190" fill="#c9d8ea"/><g fill="#54658c"><path d="M14 40h50v110H14zM76 14h44v136H76zM132 58h56v92h-56zM200 26h40v124h-40zM250 66h44v84h-44z"/></g><g fill="#f6dfa8"><path d="M22 50h10v10H22zm20 0h10v10H42zM22 74h10v10H22zm20 24h10v10H42zM84 26h10v10H84zm18 24h10v10h-10zM84 74h10v10H84zm18 24h10v10h-10zM142 70h10v10h-10zm24 22h10v10h-10zM208 40h8v10h-8zm16 26h8v10h-8zm-16 26h8v10h-8zM260 80h10v10h-10z"/></g><path fill="#3e4356" d="M0 150h300v40H0z"/><path stroke="#fff" stroke-width="3" stroke-dasharray="18 14" d="M0 170h300"/><g fill="#b4472e"><path d="M40 146h14l8-12h26l10 12h12v14H40z"/></g><g fill="#e8b04a"><path d="M170 146h70v-20h-70z"/></g><g fill="#1b2035"><circle cx="54" cy="161" r="6"/><circle cx="96" cy="161" r="6"/><circle cx="184" cy="148" r="6"/><circle cx="226" cy="148" r="6"/></g></svg>
+  <svg viewBox="0 0 300 190" role="img" aria-label="Ikkinchi rasm: qishloq uyi, daraxtlar va qo‘ylar"><rect width="300" height="190" fill="#cfe6ee"/><circle cx="246" cy="38" r="18" fill="#f4c861"/><path fill="#8fb08a" d="M0 96c50-44 96-40 140-6s110 10 160-14v114H0z"/><path fill="#6b9560" d="M0 130c90-26 190 14 300-10v70H0z"/><path fill="#efe3cf" d="M60 96h74v46H60z"/><path fill="#a9573e" d="M50 98l47-32 47 32z"/><path fill="#6d4a3a" d="M90 114h16v28H90z"/><g fill="#3f6b45"><circle cx="182" cy="86" r="22"/><circle cx="26" cy="104" r="17"/></g><path fill="#6d4a3a" d="M179 104h6v32h-6zM23 118h6v24h-6z"/><g fill="#fff"><ellipse cx="206" cy="154" rx="15" ry="9"/><ellipse cx="250" cy="164" rx="15" ry="9"/></g><g fill="#333"><circle cx="222" cy="150" r="5"/><circle cx="266" cy="160" r="5"/><path d="M198 160h2v10h-2zm12 0h2v10h-2zM242 170h2v10h-2zm12 0h2v10h-2z"/></g></svg>`,
+  learn: `<svg viewBox="0 0 300 190" role="img" aria-label="Birinchi rasm: gumbazli masjid va minora"><rect width="300" height="190" fill="#cfe0ee"/><path fill="#d9c9a5" d="M0 150h300v40H0z"/><path fill="#efe3cf" d="M70 88h150v66H70z"/><path fill="#3f8a94" d="M96 88c0-34 24-44 49-62 25 18 49 28 49 62z"/><path stroke="#c98f3c" stroke-width="3" d="M145 26V12"/><path fill="#c98f3c" d="M149 4a7 7 0 1 0 0 12 9 9 0 0 1 0-12z"/><path fill="#efe3cf" d="M244 44h20v110h-20z"/><path fill="#3f8a94" d="M240 44c0-14 14-16 14-28 0 12 14 14 14 28z"/><path fill="#c9b78e" d="M240 78h28v6h-28z"/><g fill="#54658c"><path d="M130 154v-30c0-10 8-14 15-20 7 6 15 10 15 20v30zM84 140v-18c0-6 5-9 9-13 4 4 9 7 9 13v18zM188 140v-18c0-6 5-9 9-13 4 4 9 7 9 13v18z"/></g><g fill="#3f6b45"><circle cx="30" cy="118" r="20"/></g><path fill="#6d4a3a" d="M27 134h6v22h-6z"/></svg>
+  <svg viewBox="0 0 300 190" role="img" aria-label="Ikkinchi rasm: kitob javonlari va o‘qish stoli"><rect width="300" height="190" fill="#f1e6d2"/><path fill="#c8a57c" d="M0 158h300v32H0z"/><path fill="#7a5238" d="M18 14h264v104H18z"/><path fill="#5d3c29" d="M26 22h248v40H26zM26 70h248v40H26z"/><g fill="#b4472e"><path d="M32 30h10v32H32zM92 26h12v36H92zM168 32h10v30h-10zM236 28h12v34h-12zM58 78h12v32H58zM142 76h10v34h-10zM214 80h12v30h-12z"/></g><g fill="#3f8a94"><path d="M44 26h12v36H44zM106 34h10v28h-10zM182 26h12v36h-12zM36 82h10v28H36zM98 76h12v34H98zM182 78h10v32h-10zM250 80h10v30h-10z"/></g><g fill="#e8b04a"><path d="M62 34h10v28H62zM126 28h12v34h-12zM206 30h10v32h-10zM78 80h10v30H78zM122 78h10v32h-10zM162 82h12v28h-12zM234 76h10v34h-10z"/></g><path fill="#8f6243" d="M60 134h180v10H60zM74 144h8v36h-8zM218 144h8v36h-8z"/><path fill="#fff" d="M118 132c12-8 24-6 32 0 8-6 20-8 32 0v-10c-12-8-24-6-32 0-8-6-20-8-32 0z"/><path stroke="#9aa3b8" stroke-width="1.5" d="M150 122v10"/></svg>`,
+  eid: `<svg viewBox="0 0 300 190" role="img" aria-label="Birinchi rasm: iftor dasturxoni, xurmo, suv va non"><rect width="300" height="190" fill="#24335f"/><path fill="#3a4c82" d="M96 12h108v82H96z"/><path fill="#101a36" d="M102 18h96v70h-96z"/><path fill="#f6dfa8" d="M160 32a18 18 0 1 0 10 32 22 22 0 0 1-10-32z"/><g fill="#fff"><circle cx="120" cy="36" r="2"/><circle cx="182" cy="44" r="2"/><circle cx="128" cy="70" r="2"/></g><path fill="#efe3cf" d="M20 124h260l16 44H4z"/><path fill="#b4472e" d="M4 168h292v8H4z"/><ellipse cx="92" cy="144" rx="34" ry="11" fill="#fff"/><g fill="#6b3a22"><ellipse cx="78" cy="138" rx="9" ry="5"/><ellipse cx="96" cy="136" rx="9" ry="5"/><ellipse cx="88" cy="131" rx="9" ry="5"/><ellipse cx="108" cy="140" rx="9" ry="5"/></g><path fill="#a9d3e6" d="M146 112h18l-3 38h-12z"/><path fill="#6fb0cf" d="M147 124h16l-2 26h-12z"/><ellipse cx="222" cy="144" rx="38" ry="14" fill="#d99a4e"/><ellipse cx="222" cy="142" rx="22" ry="7" fill="#c07f38"/></svg>
+  <svg viewBox="0 0 300 190" role="img" aria-label="Ikkinchi rasm: hayit bezaklari, sovg‘alar va shirinliklar"><rect width="300" height="190" fill="#fbe9cf"/><path fill="none" stroke="#7a5238" stroke-width="2" d="M0 18q75 34 150 10t150 0"/><g fill="#3f8a94"><path d="M36 28l14 5-10 16zM156 27l14-2-4 18z"/></g><g fill="#b4472e"><path d="M88 35l14-1-5 17zM222 22l14 0-7 17z"/></g><g fill="#e8b04a"><path d="M124 32l13-3-3 17zM262 24l14 1-8 16z"/></g><path fill="#d7b98d" d="M0 146h300v44H0z"/><path fill="#b4472e" d="M36 96h68v60H36z"/><path fill="#f6dfa8" d="M64 96h12v60H64z"/><path fill="#f6dfa8" d="M70 96c-22-2-26-22-12-22 8 0 12 12 12 22 0-10 4-22 12-22 14 0 10 20-12 22z"/><path fill="#3f8a94" d="M112 116h48v40h-48z"/><path fill="#fff" d="M132 116h8v40h-8zM112 131h48v8h-48z"/><ellipse cx="228" cy="152" rx="50" ry="12" fill="#fff"/><g fill="#c07f38"><path d="M192 148l12-12 12 12-12 8zM216 146l12-12 12 12-12 8zM240 148l12-12 12 12-12 8zM206 134l12-10 12 10-12 8zM230 134l12-10 12 10-12 8z"/></g></svg>`
+};
 function stopTalk() {
   if (!talk) return;
   clearInterval(talk.timer);
@@ -363,6 +382,7 @@ function speaking() {
   stopTalk(); talk = null;
   show(`<div class="wrap narrow"><h1>Gapirish</h1>
     <p class="lead">8 qadam, 4 qism. Vaqt imtihondagidek: 1-qismda tayyorgarlik yo‘q, 2 va 3-qismda 1 daqiqadan bor. Ovozingiz faqat shu sahifada turadi, hech qayerga yuborilmaydi.</p>
+    ${topicPicker("speaking", SPEAKING)}
     <ul class="facts"><li>To‘xtab qolsangiz, misol yoki shaxsiy tajriba qo‘shing.</li><li>2-qismda rasmni tasvirlamang, savollarga javob bering.</li><li>3-qismda har ikki tomondan 2 tadan band ayting.</li></ul>
     <div class="foot"><button class="btn" data-talk="mic">Mikrofon bilan boshlash</button><button class="btn ghost" data-talk="nomic">Yozib olmasdan mashq qilish</button></div></div>`, "speaking");
 }
@@ -371,14 +391,14 @@ async function startTalk(mic) {
   if (mic) try { talk.stream = await navigator.mediaDevices.getUserMedia({ audio: true }); }
     catch { talk.note = "Mikrofonga ruxsat berilmadi, ovoz yozilmaydi. Mashqni davom ettirishingiz mumkin."; }
   if (document.body.dataset.page !== "speaking") return stopTalk();
-  stage(SPEAKING[0].prep ? "prep" : "answer");
+  stage(steps()[0].prep ? "prep" : "answer");
 }
 function stage(phase) {
-  const s = SPEAKING[talk.at], secs = phase === "prep" ? s.prep : s.answer;
+  const s = steps()[talk.at], secs = phase === "prep" ? s.prep : s.answer;
   talk.phase = phase; talk.end = Date.now() + secs * 1000;
-  show(`<div class="wrap narrow talk"><div class="bar"><span>${s.part}-qism, ${s.level}</span><time id="ttime">${clock(secs)}</time><span>${talk.at + 1} / ${SPEAKING.length}</span></div>
+  show(`<div class="wrap narrow talk"><div class="bar"><span>${s.part}-qism, ${s.level}</span><time id="ttime">${clock(secs)}</time><span>${talk.at + 1} / ${steps().length}</span></div>
     <p class="phase ${phase}">${phase === "prep" ? "Tayyorlaning" : talk.stream ? "Gapiring, ovoz yozilmoqda" : "Gapiring"}</p>
-    ${s.pics ? PICS : ""}${s.q.map(t => ar(t, "p", "q")).join("")}
+    ${s.pics ? `<div class="pics">${PICS[s.pics]}</div>` : ""}${s.q.map(t => ar(t, "p", "q")).join("")}
     ${s.pro ? `<div class="sides" dir="rtl"><div><h3 lang="ar">مع</h3><ul lang="ar">${s.pro.map(x => `<li>${x}</li>`).join("")}</ul></div><div><h3 lang="ar">ضد</h3><ul lang="ar">${s.con.map(x => `<li>${x}</li>`).join("")}</ul></div></div>` : ""}
     <p class="hint">${mix(s.tip)}</p>${talk.note ? `<p class="hint">${talk.note}</p>` : ""}
     <div class="foot"><button class="btn ghost" data-talk="stop">To‘xtatish</button><button class="btn" data-talk="next">${phase === "prep" ? "Tayyorman" : "Keyingisi"}</button></div></div>`, "speaking");
@@ -400,16 +420,16 @@ function stage(phase) {
 function nextTalk() {
   clearInterval(talk.timer);
   if (talk.phase === "prep") return stage("answer");
-  const last = talk.at === SPEAKING.length - 1;
+  const last = talk.at === steps().length - 1;
   if (last) { talk.over = true; markDone("output"); }
   if (talk.rec?.state === "recording") talk.rec.stop();
   if (last) { stopTalk(); return talkResult(talk); }
-  talk.at++; stage(SPEAKING[talk.at].prep ? "prep" : "answer");
+  talk.at++; stage(steps()[talk.at].prep ? "prep" : "answer");
 }
 function talkResult(t) {
   show(`<div class="wrap narrow"><h1>Endi o‘zingizni tinglang</h1>
     <p class="lead">${t.clips.length ? "Har javobni tinglab, bitta narsani belgilang: qayerda to‘xtadim va nega? O‘sha savolga darhol yana bir bor javob bering." : "Qaysi savolda to‘xtab qoldingiz? O‘sha savolga hozir yana bir bor javob bering."}</p>
-    ${SPEAKING.map((s, i) => `<div class="clip"><small>${s.part}-qism</small>${ar(s.q[0])}${t.clips[i] ? `<audio controls src="${t.clips[i]}"></audio>` : ""}</div>`).join("")}
+    ${steps().map((s, i) => `<div class="clip"><small>${s.part}-qism</small>${ar(s.q[0])}${t.clips[i] ? `<audio controls src="${t.clips[i]}"></audio>` : ""}</div>`).join("")}
     <div class="foot"><a class="btn ghost" href="#/today">Bugungi reja</a><button class="btn" data-talk="restart">Yana bir marta</button></div></div>`, "speaking");
 }
 
@@ -434,6 +454,7 @@ document.addEventListener("click", e => {
   else if (d.shadow) { const s = SETS.find(x => x.id === d.shadow); say(s.text, s.audio, .75); }
   else if (d.say) say(d.say);
   else if (d.word) { if (d.word === "open") open = true; else rate(d.word); words(); ($(".foot .btn:last-child")).focus({ preventScroll: true }); }
+  else if (d.topic) { topic[d.kind] = +d.topic; (d.kind === "writing" ? writing : speaking)(); $(`[data-topic="${d.topic}"]`).focus({ preventScroll: true }); }
   else if (d.check) checkText(d.check);
   else if (d.talk) {
     if (d.talk === "mic" || d.talk === "nomic") startTalk(d.talk === "mic");
@@ -481,7 +502,7 @@ document.addEventListener("input", e => {
   const t = e.target;
   if (t.matches("[data-calc]")) calc();
   if (t.name === "help") store.set("help", !!t.value);
-  if (t.tagName === "TEXTAREA") { store.set("drafts", { ...store.get("drafts", {}), [t.id]: t.value }); showCount(WRITING.tasks.find(x => x.id === t.id)); }
+  if (t.tagName === "TEXTAREA") { store.set("drafts", { ...store.get("drafts", {}), [t.id]: t.value }); showCount(writingTask(t.id)); }
 });
 document.addEventListener("submit", e => {
   e.preventDefault();

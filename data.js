@@ -4,6 +4,331 @@
 // Listening sets may set `audio: "audio/file.mp3"`; without it the browser's Arabic voice reads the text.
 
 const SETS = [
+  // Sahobalar va Islom. `src` names where the event is reported; have a teacher review before publishing.
+  {
+    id: "s1", type: "read", level: "B1", theme: "islom", title: "Abu Bakr Siddiq", src: "Hijrat voqeasi: Sahihi Buxoriy. Qolgani: siyrat kitoblari",
+    text: "كَانَ أَبُو بَكْرٍ رَضِيَ اللهُ عَنْهُ تَاجِرًا مَعْرُوفًا فِي مَكَّةَ، وَكَانَ صَدِيقَ النَّبِيِّ ﷺ قَبْلَ الإِسْلَامِ وَبَعْدَهُ. أَسْلَمَ فِي أَوَّلِ الدَّعْوَةِ، وَأَنْفَقَ كَثِيرًا مِنْ مَالِهِ فِي سَبِيلِ اللهِ، وَاشْتَرَى بِلَالًا ثُمَّ أَعْتَقَهُ. وَعِنْدَ الهِجْرَةِ رَافَقَ النَّبِيَّ ﷺ مِنْ مَكَّةَ إِلَى المَدِينَةِ، وَأَقَامَا فِي غَارِ ثَوْرٍ ثَلَاثَ لَيَالٍ. وَلُقِّبَ بِالصِّدِّيقِ لِأَنَّهُ صَدَّقَ النَّبِيَّ ﷺ مِنْ غَيْرِ تَرَدُّدٍ. وَبَعْدَ وَفَاةِ النَّبِيِّ ﷺ اخْتَارَهُ المُسْلِمُونَ أَوَّلَ خَلِيفَةٍ.",
+    gloss: {
+      "تاجرا": ["savdogar", "ت ج ر"], "وأنفق": ["va sarfladi", "ن ف ق"], "أعتقه": ["uni ozod qildi", "ع ت ق"], "رافق": ["hamroh bo‘ldi", "ر ف ق"],
+      "غار": ["g‘or", "غ و ر"], "ولقب": ["va laqab berildi", "ل ق ب"], "تردد": ["ikkilanish", "ر د د"], "وفاة": ["vafot", "و ف ي"]
+    },
+    questions: [
+      { id: "s1a", q: "بم عُرف أبو بكر رضي الله عنه في مكة؟", o: ["بالزراعة", "بالتجارة", "بالطب", "بالشعر"], a: 1, why: [
+        "الزراعة — «dehqonchilik». Matnda bu haqda gap yo‘q.",
+        "To‘g‘ri. تاجرًا معروفًا — «taniqli savdogar». تاجر va تجارة bitta ildizdan (ت ج ر).",
+        "Tabiblik matnda tilga olinmagan.",
+        "She’riyat ham tilga olinmagan."] },
+      { id: "s1b", q: "لماذا لُقب بالصديق؟", o: ["لأنه كان صديقًا للتجار", "لأنه كان أول خليفة", "لأنه أعتق بلالًا", "لأنه صدّق النبي ﷺ بلا تردد"], a: 3, why: [
+        "صَدِيق — «do‘st», صِدِّيق esa «juda rostgo‘y, chin dildan tasdiqlovchi». Harakatsiz yozuvda bir xil ko‘rinadi, ma’noni gapdan toping.",
+        "Xalifa bo‘lgani to‘g‘ri, ammo laqab sababi bu emas.",
+        "Bilolni ozod qilgani boshqa fazilati.",
+        "To‘g‘ri. لأنه dan keyin sabab keladi: صدّق النبي ﷺ من غير تردد. Matndagi من غير savolda بلا bilan almashtirilgan."] },
+      { id: "s1c", q: "أين أقاما ثلاث ليال في أثناء الهجرة؟", o: ["في غار ثور", "في غار حراء", "في بيت أبي بكر", "في المدينة"], a: 0, why: [
+        "To‘g‘ri. أقاما — ikkilik: «ikkalasi turdilar». Hijrat paytida Savr g‘orida.",
+        "Hiro g‘ori — vahiy boshlangan joy. Matnda boshqa g‘or aytilgan.",
+        "Uy matnda tilga olinmagan.",
+        "Madina — safar oxiridagi manzil (إلى المدينة)."] },
+      { id: "s1d", q: "«اشترى أبو بكر بلالًا ليعمل عنده.»", o: ["صحيح", "خطأ", "غير مذكور"], a: 1, why: [
+        "Gapning boshi to‘g‘ri, lekin maqsadi noto‘g‘ri ko‘rsatilgan.",
+        "To‘g‘ri. ثم أعتقه — «so‘ng ozod qildi». Sotib olishdan maqsad ishlatish emas, ozod qilish edi.",
+        "Matnda bu haqda aniq aytilgan."] }
+    ]
+  },
+  {
+    id: "s2", type: "read", level: "B1", theme: "islom", title: "Bilol ibn Raboh", src: "Siyrat kitoblari. Azon va ovozi haqida: Abu Dovud, 499; Termiziy, 189",
+    text: "كَانَ بِلَالُ بْنُ رَبَاحٍ رَضِيَ اللهُ عَنْهُ عَبْدًا فِي مَكَّةَ عِنْدَ أُمَيَّةَ بْنِ خَلَفٍ. أَسْلَمَ مُبَكِّرًا، فَعَذَّبَهُ سَيِّدُهُ عَلَى الرِّمَالِ الحَارَّةِ لِيَتْرُكَ دِينَهُ، لَكِنَّهُ كَانَ يُكَرِّرُ كَلِمَةً وَاحِدَةً: أَحَدٌ، أَحَدٌ. ثُمَّ أَعْتَقَهُ أَبُو بَكْرٍ رَضِيَ اللهُ عَنْهُ. وَفِي المَدِينَةِ اخْتَارَهُ النَّبِيُّ ﷺ لِيُؤَذِّنَ لِلصَّلَاةِ لِأَنَّ صَوْتَهُ كَانَ جَمِيلًا عَالِيًا، فَصَارَ أَوَّلَ مُؤَذِّنٍ فِي الإِسْلَامِ.",
+    gloss: {
+      "عبدا": ["qul", "ع ب د"], "مبكرا": ["erta", "ب ك ر"], "فعذبه": ["shunda uni qiynadi", "ع ذ ب"], "سيده": ["uning xo‘jayini", "س و د"],
+      "الرمال": ["qumlar", "ر م ل"], "يكرر": ["takrorlaydi", "ك ر ر"], "ليؤذن": ["azon aytishi uchun", "أ ذ ن"], "عاليا": ["baland", "ع ل و"]
+    },
+    questions: [
+      { id: "s2a", q: "لماذا عذب أمية بلالًا؟", o: ["لأنه هرب من مكة", "لأنه رفض العمل", "ليترك الإسلام", "ليبيعه بثمن أعلى"], a: 2, why: [
+        "Qochgani aytilmagan.",
+        "Ishdan bosh tortgani haqida gap yo‘q.",
+        "To‘g‘ri. ليترك دينه — bu yerdagi لـ maqsadni bildiradi: «dinini tark etishi uchun».",
+        "Narx haqida matnda hech narsa yo‘q."] },
+      { id: "s2b", q: "ما معنى «أعتقه» في النص؟", o: ["جعله حرًّا", "أعطاه عملًا", "دافع عنه بالكلام", "علمه القراءة"], a: 0, why: [
+        "To‘g‘ri. أعتق — «qullikdan ozod qildi», حرّ — «ozod odam». Matn عبدًا («qul») so‘zi bilan boshlangani ham yordam beradi.",
+        "Ish berish — وظّف yoki أعطاه عملًا.",
+        "Himoya qilish — دافع. Bu yerda undan ko‘proq ish qilingan.",
+        "O‘qitish — علّم."] },
+      { id: "s2c", q: "لماذا اختاره النبي ﷺ للأذان؟", o: ["لأنه كان أكبر الصحابة سنًّا", "لأنه كان يسكن قرب المسجد", "لأنه أول من أسلم", "لجمال صوته وعلوه"], a: 3, why: [
+        "Yoshi haqida matnda gap yo‘q.",
+        "Qayerda yashagani aytilmagan.",
+        "أسلم مبكرًا — «erta musulmon bo‘lgan», ammo «birinchi» deyilmagan. Bu sabab ham emas.",
+        "To‘g‘ri. لأن صوته كان جميلًا عاليًا. Savolda sifatlar masdarga aylangan: جميل → جمال, عالٍ → علوّ."] },
+      { id: "s2d", q: "«كان بلال أول مؤذن في الإسلام.»", o: ["صحيح", "خطأ", "غير مذكور"], a: 0, why: [
+        "To‘g‘ri. فصار أول مؤذن في الإسلام — matnning oxirgi gapi.",
+        "Matnda aynan shu fikr tasdiqlangan.",
+        "Oxirgi gapni qayta o‘qing: صار («bo‘ldi») dan keyin javob bor."] }
+    ]
+  },
+  {
+    id: "s3", type: "read", level: "B1", theme: "islom", title: "Xadicha onamiz", src: "Vahiy boshlanishi: Sahihi Buxoriy. Savdo safari: siyrat kitoblari",
+    text: "كَانَتْ خَدِيجَةُ بِنْتُ خُوَيْلِدٍ رَضِيَ اللهُ عَنْهَا تَاجِرَةً مِنْ أَشْرَفِ نِسَاءِ مَكَّةَ. سَمِعَتْ بِصِدْقِ مُحَمَّدٍ ﷺ وَأَمَانَتِهِ، فَطَلَبَتْ مِنْهُ أَنْ يُسَافِرَ بِتِجَارَتِهَا إِلَى الشَّامِ، ثُمَّ تَزَوَّجَا. وَعِنْدَمَا نَزَلَ الوَحْيُ أَوَّلَ مَرَّةٍ عَادَ النَّبِيُّ ﷺ إِلَى بَيْتِهِ خَائِفًا، فَطَمْأَنَتْهُ خَدِيجَةُ وَقَالَتْ إِنَّ اللهَ لَنْ يُخْزِيَهُ أَبَدًا، لِأَنَّهُ يَصِلُ الرَّحِمَ وَيُكْرِمُ الضَّيْفَ وَيُسَاعِدُ الضَّعِيفَ. وَكَانَتْ أَوَّلَ مَنْ آمَنَ بِهِ، وَوَقَفَتْ مَعَهُ فِي أَصْعَبِ السَّنَوَاتِ.",
+    gloss: {
+      "تاجرة": ["savdogar ayol", "ت ج ر"], "وأمانته": ["va omonatdorligi", "أ م ن"], "تزوجا": ["turmush qurdilar (ikkisi)", "ز و ج"], "الوحي": ["vahiy", "و ح ي"],
+      "فطمأنته": ["shunda uni tinchlantirdi", "ط م ن"], "يخزيه": ["uni sharmanda qiladi", "خ ز ي"], "الرحم": ["qarindoshlik rishtasi", "ر ح م"], "ويكرم": ["va izzat-ikrom qiladi", "ك ر م"]
+    },
+    questions: [
+      { id: "s3a", q: "لماذا اختارت خديجة رضي الله عنها محمدًا ﷺ لتجارتها؟", o: ["لأنه كان يعرف الشام جيدًا", "لصدقه وأمانته", "لأنه كان أغنى أهل مكة", "لأن أهلها طلبوا ذلك"], a: 1, why: [
+        "Shomni bilishi haqida matnda gap yo‘q.",
+        "To‘g‘ri. سمعت بصدق محمد ﷺ وأمانته، فطلبت منه: فـ sababni natija bilan bog‘laydi.",
+        "Boylik haqida gap yo‘q.",
+        "Oilasi iltimos qilgani aytilmagan."] },
+      { id: "s3b", q: "ماذا فعلت خديجة حين عاد النبي ﷺ خائفًا؟", o: ["سافرت معه إلى الشام", "طلبت منه أن يصمت", "طمأنته وذكرت أخلاقه الحسنة", "دعت أهل مكة إلى بيتها"], a: 2, why: [
+        "Shom safari ancha oldin bo‘lgan.",
+        "Bunday iltimos matnda yo‘q.",
+        "To‘g‘ri. فطمأنته ... لأنه يصل الرحم ويكرم الضيف: tinchlantirdi va go‘zal xulqlarini dalil qilib keltirdi.",
+        "Mehmon chaqirgani aytilmagan."] },
+      { id: "s3c", q: "أي صفة لم تُذكر في النص؟", o: ["حفظ الشعر", "صلة الرحم", "إكرام الضيف", "مساعدة الضعيف"], a: 0, why: [
+        "To‘g‘ri. Savolda لم تُذكر («aytilmagan») so‘ralgan. She’r yodlash matnda yo‘q.",
+        "Bor: يصل الرحم — qarindoshlik rishtasini bog‘laydi.",
+        "Bor: يكرم الضيف — mehmonni izzat qiladi.",
+        "Bor: يساعد الضعيف — zaifga yordam beradi."] },
+      { id: "s3d", q: "«كانت خديجة أول من آمن بالنبي ﷺ.»", o: ["صحيح", "خطأ", "غير مذكور"], a: 0, why: [
+        "To‘g‘ri. وكانت أول من آمن به — «unga birinchi bo‘lib iymon keltirgan».",
+        "Matn buni tasdiqlaydi.",
+        "Oxirgi gapda ochiq aytilgan."] }
+    ]
+  },
+  {
+    id: "s4", type: "read", level: "B1", theme: "islom", title: "Ramazon oyi", src: "Baqara surasi, 185-oyat. Fitr zakoti haqida: Buxoriy va Muslim",
+    text: "شَهْرُ رَمَضَانَ هُوَ الشَّهْرُ التَّاسِعُ فِي السَّنَةِ الهِجْرِيَّةِ. فِيهِ يَصُومُ المُسْلِمُونَ كُلَّ يَوْمٍ مِنَ الفَجْرِ إِلَى غُرُوبِ الشَّمْسِ. وَيَجُوزُ لِلْمَرِيضِ وَالمُسَافِرِ أَنْ يُفْطِرَا، ثُمَّ يَصُومَانِ تِلْكَ الأَيَّامَ بَعْدَ رَمَضَانَ. وَيَقْرَأُ النَّاسُ القُرْآنَ كَثِيرًا فِي هَذَا الشَّهْرِ، لِأَنَّهُ الشَّهْرُ الَّذِي أُنْزِلَ فِيهِ. وَفِي نِهَايَتِهِ يُخْرِجُونَ زَكَاةَ الفِطْرِ قَبْلَ صَلَاةِ العِيدِ لِمُسَاعَدَةِ الفُقَرَاءِ، ثُمَّ يَحْتَفِلُونَ بِعِيدِ الفِطْرِ.",
+    gloss: {
+      "يصوم": ["ro‘za tutadi", "ص و م"], "غروب": ["botish", "غ ر ب"], "ويجوز": ["va joiz, mumkin", "ج و ز"], "يفطرا": ["ro‘za tutmasliklari (ikkisi)", "ف ط ر"],
+      "أنزل": ["nozil qilingan", "ن ز ل"], "يخرجون": ["chiqaradilar, beradilar", "خ ر ج"], "الفقراء": ["kambag‘allar", "ف ق ر"], "يحتفلون": ["nishonlaydilar", "ح ف ل"]
+    },
+    questions: [
+      { id: "s4a", q: "متى ينتهي الصوم كل يوم؟", o: ["عند الفجر", "بعد صلاة العشاء", "عند الظهر", "عند غروب الشمس"], a: 3, why: [
+        "Tong — boshlanishi: من الفجر. من va إلى ni ajrating.",
+        "Xufton matnda tilga olinmagan.",
+        "Peshin ham aytilmagan.",
+        "To‘g‘ri. إلى غروب الشمس — «quyosh botguncha»."] },
+      { id: "s4b", q: "ماذا يفعل المسافر إذا أفطر في رمضان؟", o: ["يصوم تلك الأيام لاحقًا", "لا يفعل شيئًا", "يصوم ضعف عدد الأيام", "يعود من سفره فورًا"], a: 0, why: [
+        "To‘g‘ri. ثم يصومان تلك الأيام بعد رمضان. لاحقًا («keyinroq») = بعد رمضان.",
+        "Qazosini tutishi kerakligi aytilgan.",
+        "«Ikki baravar» deyilmagan, aynan o‘sha kunlar: تلك الأيام.",
+        "Safardan qaytish shart qilinmagan."] },
+      { id: "s4c", q: "متى تُخرج زكاة الفطر بحسب النص؟", o: ["في أول رمضان", "بعد العيد بأسبوع", "قبل صلاة العيد", "في شهر آخر"], a: 2, why: [
+        "Matnda وفي نهايته — «oxirida» deyilgan.",
+        "Hayitdan keyin emas, oldin.",
+        "To‘g‘ri. قبل صلاة العيد — «hayit namozidan oldin», maqsadi: لمساعدة الفقراء.",
+        "Boshqa oy haqida gap yo‘q."] },
+      { id: "s4d", q: "«شهر رمضان ثلاثون يومًا كل سنة.»", o: ["صحيح", "خطأ", "غير مذكور"], a: 2, why: [
+        "Matnda kunlar soni yo‘q. (Aslida qamariy oy 29 yoki 30 kun bo‘ladi.)",
+        "Bilimingiz bo‘yicha xato, lekin bu mashqda faqat matnga tayaning: u kunlar sonini aytmaydi.",
+        "To‘g‘ri. Matnda faqat to‘qqizinchi oy ekani bor, necha kunligi aytilmagan."] }
+    ]
+  },
+  {
+    id: "s5", type: "read", level: "B2", theme: "islom", title: "Salmon Forsiy va xandaq", src: "Xandaqni sahobalar bilan birga qazgani: Sahihi Buxoriy. Maslahat va Salmonning taklifi siyrat kitoblarida mashhur, lekin sahih sanad bilan kelmagan",
+    text: "فِي السَّنَةِ الخَامِسَةِ لِلْهِجْرَةِ عَلِمَ المُسْلِمُونَ أَنَّ جَيْشًا كَبِيرًا يَتَّجِهُ إِلَى المَدِينَةِ. شَاوَرَ النَّبِيُّ ﷺ أَصْحَابَهُ، وَتَذْكُرُ كُتُبُ السِّيرَةِ أَنَّ سَلْمَانَ الفَارِسِيَّ رَضِيَ اللهُ عَنْهُ اقْتَرَحَ فِكْرَةً لَمْ يَكُنِ العَرَبُ يَعْرِفُونَهَا: أَنْ يَحْفِرُوا خَنْدَقًا عِنْدَ الجِهَةِ المَكْشُوفَةِ مِنَ المَدِينَةِ. أَعْجَبَتِ الفِكْرَةُ النَّبِيَّ ﷺ، فَبَدَأَ العَمَلُ رَغْمَ البَرْدِ وَالجُوعِ، وَكَانَ النَّبِيُّ ﷺ يَنْقُلُ التُّرَابَ مَعَ أَصْحَابِهِ. وَحِينَ وَصَلَ الجَيْشُ فُوجِئَ بِالخَنْدَقِ، وَلَمْ يَسْتَطِعْ دُخُولَ المَدِينَةِ. وَهَكَذَا جَمَعَتْ هَذِهِ الحَادِثَةُ بَيْنَ المَشُورَةِ وَالعَمَلِ الجَمَاعِيِّ.",
+    gloss: {
+      "جيشا": ["qo‘shin", "ج ي ش"], "يتجه": ["yo‘l olgan", "و ج ه"], "شاور": ["maslahatlashdi", "ش و ر"], "اقترح": ["taklif qildi", "ق ر ح"],
+      "يحفروا": ["qazishlari", "ح ف ر"], "المكشوفة": ["ochiq, himoyasiz", "ك ش ف"], "ينقل": ["tashiydi", "ن ق ل"], "فوجئ": ["hayron qoldi, kutmagan edi", "ف ج أ"]
+    },
+    questions: [
+      { id: "s5a", q: "ما الجديد في اقتراح سلمان رضي الله عنه؟", o: ["أن يخرج المسلمون من المدينة", "أن يطلبوا الصلح", "أنه طريقة لم يعرفها العرب من قبل", "أن يؤجلوا القتال إلى الشتاء"], a: 2, why: [
+        "Aksincha, reja shaharda qolib himoyalanishga asoslangan.",
+        "Sulh (الصلح) matnda tilga olinmagan.",
+        "To‘g‘ri. فكرة لم يكن العرب يعرفونها. لم يكن + muzori’ — o‘tmishdagi davomli inkor: «bilmas edilar».",
+        "Sovuq (البرد) ish sharoiti sifatida aytilgan, taklif sifatida emas."] },
+      { id: "s5b", q: "ما معنى «شاور النبي ﷺ أصحابه»؟", o: ["أمرهم بالعمل", "طلب رأيهم", "أخبرهم بقراره", "شكرهم على عملهم"], a: 1, why: [
+        "Buyurdi — أمر.",
+        "To‘g‘ri. شاور — «maslahat so‘radi». Oxirgi gapdagi المشورة («maslahat») ham shu ildizdan (ش و ر).",
+        "Qarorni xabar qilish — أخبر. Bu yerda qaror hali yo‘q edi.",
+        "Tashakkur — شكر."] },
+      { id: "s5c", q: "علام يدل نقل النبي ﷺ التراب مع أصحابه؟", o: ["على مشاركة القائد أصحابه في العمل", "على قلة عدد المسلمين", "على سهولة العمل", "على أن العمل انتهى بسرعة"], a: 0, why: [
+        "To‘g‘ri. مع أصحابه — «sahobalari bilan birga». Bu xulosa chiqarish savoli: matnda العمل الجماعي («jamoaviy ish») deb umumlashtirilgan.",
+        "Sonlari haqida ma’lumot berilmagan.",
+        "Aksincha: رغم البرد والجوع — sovuq va ochlikka qaramay.",
+        "Qancha davom etgani aytilmagan."] },
+      { id: "s5d", q: "«استمر حفر الخندق شهرًا كاملًا.»", o: ["صحيح", "خطأ", "غير مذكور"], a: 2, why: [
+        "Matnda muddat ko‘rsatilmagan.",
+        "Xato deyish uchun matnda boshqa muddat aytilishi kerak edi.",
+        "To‘g‘ri. Faqat yil (beshinchi) aytilgan, qazish qancha davom etgani emas."] }
+    ]
+  },
+  {
+    id: "s6", type: "read", level: "B2", theme: "islom", title: "Zayd ibn Sobit", src: "Qur’on jamlanishi: Sahihi Buxoriy. Yozuv o‘rganishi: Termiziy, 2715; Abu Dovud, 3645",
+    text: "كَانَ زَيْدُ بْنُ ثَابِتٍ رَضِيَ اللهُ عَنْهُ غُلَامًا حِينَ قَدِمَ النَّبِيُّ ﷺ المَدِينَةَ. طَلَبَ مِنْهُ النَّبِيُّ ﷺ أَنْ يَتَعَلَّمَ كِتَابَةَ اليَهُودِ لِيَكْتُبَ رَسَائِلَهُ إِلَيْهِمْ وَيَقْرَأَ لَهُ رَسَائِلَهُمْ، فَأَتْقَنَهَا فِي نَحْوِ نِصْفِ شَهْرٍ. وَكَانَ زَيْدٌ مِنْ كُتَّابِ الوَحْيِ. وَبَعْدَ وَفَاةِ النَّبِيِّ ﷺ كَلَّفَهُ أَبُو بَكْرٍ رَضِيَ اللهُ عَنْهُ بِجَمْعِ القُرْآنِ، فَرَأَى أَنَّ نَقْلَ جَبَلٍ مِنَ الجِبَالِ أَهْوَنُ مِنْ هَذِهِ المَسْؤُولِيَّةِ. وَمَعَ ذَلِكَ قَامَ بِهَا بِدِقَّةٍ كَبِيرَةٍ، فَكَانَ يَجْمَعُ الآيَاتِ مِمَّا كُتِبَ وَمِمَّا حَفِظَهُ الرِّجَالُ فِي صُدُورِهِمْ.",
+    gloss: {
+      "غلاما": ["o‘smir bola", "غ ل م"], "قدم": ["keldi", "ق د م"], "فأتقنها": ["shunda uni mukammal egalladi", "ت ق ن"], "كلفه": ["unga topshirdi", "ك ل ف"],
+      "أهون": ["yengilroq", "ه و ن"], "بدقة": ["aniqlik, sinchkovlik bilan", "د ق ق"], "الآيات": ["oyatlar", "أ ي ي"], "صدورهم": ["ko‘kslari (xotiralari)", "ص د ر"]
+    },
+    questions: [
+      { id: "s6a", q: "لماذا تعلم زيد كتابة اليهود؟", o: ["ليسافر إلى بلادهم", "ليعلمها للصحابة", "ليعمل بالتجارة معهم", "ليكتب رسائل النبي ﷺ إليهم ويقرأ رسائلهم"], a: 3, why: [
+        "Safar haqida gap yo‘q.",
+        "O‘rgatish maqsad qilib qo‘yilmagan.",
+        "Savdo matnda tilga olinmagan.",
+        "To‘g‘ri. ليكتب ... ويقرأ — ikkala fe’l ham لـ dan keyin nasb holatida, maqsadni bildiradi."] },
+      { id: "s6b", q: "علام يدل تشبيه جمع القرآن بنقل جبل؟", o: ["على ثقل المسؤولية", "على بعد المكان", "على رفض زيد للمهمة", "على كثرة الجبال في المدينة"], a: 0, why: [
+        "To‘g‘ri. أهون من — «...dan yengilroq»: tog‘ ko‘chirish ham bu mas’uliyatdan yengil tuyulgan.",
+        "Masofa haqida gap yo‘q.",
+        "ومع ذلك قام بها — «shunga qaramay bajardi». Demak rad etmagan.",
+        "Bu so‘zma-so‘z tushunish. Matnda tashbeh ishlatilgan."] },
+      { id: "s6c", q: "من أين جمع زيد الآيات؟", o: ["من رسائل الملوك", "من المكتوب ومن حفظ الرجال", "من ذاكرته وحده", "من كتب اليهود"], a: 1, why: [
+        "Podshohlar matnda yo‘q.",
+        "To‘g‘ri. مما كُتب («yozilganlardan») va مما حفظه الرجال («kishilar yod olganidan»): ikki manba.",
+        "O‘zining xotirasi bilan cheklanmagan, shuning uchun بدقة كبيرة deyilgan.",
+        "Yahudiy yozuvi faqat xatlar uchun edi."] },
+      { id: "s6d", q: "«احتاج زيد إلى سنة ليتقن كتابة اليهود.»", o: ["صحيح", "خطأ", "غير مذكور"], a: 1, why: [
+        "Muddatni qayta tekshiring: نحو نصف شهر.",
+        "To‘g‘ri. Taxminan yarim oyda egallagan: في نحو نصف شهر.",
+        "Muddat matnda aniq aytilgan."] }
+    ]
+  },
+  {
+    id: "s7", type: "read", level: "C1", theme: "islom", title: "Umar va vabo xabari", src: "Sahihi Buxoriy, 5729",
+    text: "خَرَجَ عُمَرُ بْنُ الخَطَّابِ رَضِيَ اللهُ عَنْهُ إِلَى الشَّامِ، فَلَمَّا اقْتَرَبَ مِنْهَا أُخْبِرَ بِأَنَّ الوَبَاءَ قَدْ وَقَعَ فِيهَا. فَاسْتَشَارَ المُهَاجِرِينَ ثُمَّ الأَنْصَارَ فَاخْتَلَفُوا، ثُمَّ اسْتَشَارَ شُيُوخَ قُرَيْشٍ فَأَشَارُوا عَلَيْهِ جَمِيعًا بِالرُّجُوعِ. فَلَمَّا عَزَمَ عَلَى العَوْدَةِ سَأَلَهُ أَبُو عُبَيْدَةَ: أَفِرَارًا مِنْ قَدَرِ اللهِ؟ فَأَجَابَهُ عُمَرُ: نَعَمْ، نَفِرُّ مِنْ قَدَرِ اللهِ إِلَى قَدَرِ اللهِ. ثُمَّ جَاءَ عَبْدُ الرَّحْمَنِ بْنُ عَوْفٍ، وَكَانَ غَائِبًا، فَأَخْبَرَهُمْ أَنَّهُ سَمِعَ مِنَ النَّبِيِّ ﷺ النَّهْيَ عَنْ دُخُولِ أَرْضٍ وَقَعَ بِهَا الوَبَاءُ، وَعَنِ الخُرُوجِ مِنْهَا فِرَارًا مِنْهُ. فَحَمِدَ عُمَرُ اللهَ وَانْصَرَفَ. وَتَكْشِفُ هَذِهِ الحَادِثَةُ أَنَّ التَّوَكُّلَ لَا يَتَعَارَضُ مَعَ الأَخْذِ بِالأَسْبَابِ.",
+    gloss: {
+      "الوباء": ["vabo, epidemiya", "و ب أ"], "فاستشار": ["shunda maslahat so‘radi", "ش و ر"], "فأشاروا": ["shunda maslahat berishdi", "ش و ر"], "عزم": ["qat’iy qaror qildi", "ع ز م"],
+      "نفر": ["qochamiz", "ف ر ر"], "النهي": ["taqiq", "ن ه ي"], "وانصرف": ["va qaytib ketdi", "ص ر ف"], "التوكل": ["tavakkul", "و ك ل"], "يتعارض": ["zid keladi", "ع ر ض"]
+    },
+    questions: [
+      { id: "s7a", q: "كيف وصل عمر رضي الله عنه إلى قراره؟", o: ["قرر وحده من دون سؤال أحد", "انتظر حتى زال الوباء", "استشار أكثر من جماعة", "أرسل رسالة إلى أهل الشام"], a: 2, why: [
+        "Matnda uch marta maslahat so‘ragani aytilgan.",
+        "Vabo tugashini kutmagan, qaytgan.",
+        "To‘g‘ri. Avval muhojirlar, keyin ansorlar, so‘ng Quraysh keksalari. فلما va ثم voqealar tartibini ko‘rsatadi.",
+        "Xat haqida gap yo‘q."] },
+      { id: "s7b", q: "ما المقصود بقول عمر «نفر من قدر الله إلى قدر الله»؟", o: ["أن الهروب لا فائدة منه", "أن الأخذ بالأسباب هو أيضًا من قدر الله", "أن الشام أفضل من المدينة", "أن السفر ممنوع دائمًا"], a: 1, why: [
+        "Agar shunday bo‘lsa, u qaytmagan bo‘lardi.",
+        "To‘g‘ri. Oxirgi gap buni ochib beradi: التوكل لا يتعارض مع الأخذ بالأسباب — tavakkul sabablarni qilishga zid emas.",
+        "Joylar qiyoslanmagan.",
+        "Taqiq faqat vabo tushgan yerga tegishli."] },
+      { id: "s7c", q: "ما أهمية ما قاله عبد الرحمن بن عوف؟", o: ["خالف قرار عمر", "طلب تأجيل السفر", "ذكر خبرًا عن أهل الشام", "نقل حديثًا يوافق قرار عمر"], a: 3, why: [
+        "Aksincha: shundan keyin Umar Allohga hamd aytgan (فحمد عمر الله).",
+        "Kechiktirishni so‘ramagan.",
+        "U Shom xabarini emas, Nabiy ﷺ dan eshitganini yetkazgan.",
+        "To‘g‘ri. Hadis vabo bor yerga kirmaslikni aytadi — Umarning qarori shunga muvofiq chiqqan."] },
+      { id: "s7d", q: "ما معنى «عزم على العودة»؟", o: ["قرر أن يعود", "خاف أن يعود", "تأخر في العودة", "ندم على العودة"], a: 0, why: [
+        "To‘g‘ri. عزم على = قرر: «qat’iy ahd qildi». O‘zbekcha «azm» ham shu ildizdan.",
+        "Qo‘rqdi — خاف. Matnda qo‘rquv emas, qaror haqida gap boradi.",
+        "Kechikdi — تأخر.",
+        "Pushaymon bo‘ldi — ندم."] }
+    ]
+  },
+  {
+    id: "s8", type: "read", level: "C1", theme: "islom", title: "Ibn Abbos eshik oldida", src: "Hokim, «Mustadrak», 367",
+    text: "بَعْدَ وَفَاةِ النَّبِيِّ ﷺ دَعَا ابْنُ عَبَّاسٍ رَضِيَ اللهُ عَنْهُمَا رَجُلًا مِنَ الأَنْصَارِ إِلَى أَنْ يَسْأَلَا الصَّحَابَةَ وَيَتَعَلَّمَا مِنْهُمْ وَهُمْ كَثِيرُونَ. فَاسْتَغْرَبَ الرَّجُلُ، وَرَأَى أَنَّ النَّاسَ لَنْ يَحْتَاجُوا إِلَى ابْنِ عَبَّاسٍ مَعَ وُجُودِ كِبَارِ الصَّحَابَةِ. لَمْ يَثْنِ ذَلِكَ ابْنَ عَبَّاسٍ عَنْ عَزْمِهِ، فَكَانَ إِذَا بَلَغَهُ الحَدِيثُ عَنْ رَجُلٍ ذَهَبَ إِلَى بَيْتِهِ، فَإِنْ وَجَدَهُ نَائِمًا وَقْتَ الظَّهِيرَةِ انْتَظَرَهُ عِنْدَ بَابِهِ وَالرِّيحُ تَرْمِي عَلَيْهِ التُّرَابَ، حَتَّى يَخْرُجَ إِلَيْهِ. وَمَرَّتِ السَّنَوَاتُ، فَرَأَى ذَلِكَ الرَّجُلُ النَّاسَ مُجْتَمِعِينَ حَوْلَ ابْنِ عَبَّاسٍ يَسْأَلُونَهُ، فَقَالَ: كَانَ هَذَا الفَتَى أَعْقَلَ مِنِّي.",
+    gloss: {
+      "فاستغرب": ["shunda ajablandi", "غ ر ب"], "يثن": ["qaytarmadi (لم bilan)", "ث ن ي"], "عزمه": ["uning azmi", "ع ز م"], "بلغه": ["unga yetib kelsa", "ب ل غ"],
+      "الظهيرة": ["tush payti", "ظ ه ر"], "والريح": ["shamol esa", "ر و ح"], "ترمي": ["otadi, uchiradi", "ر م ي"], "أعقل": ["aqlliroq", "ع ق ل"]
+    },
+    questions: [
+      { id: "s8a", q: "ما معنى «لم يثن ذلك ابن عباس عن عزمه»؟", o: ["لم يفهم كلام الرجل", "لم يغير قراره بسبب ذلك الكلام", "لم يجد من يعلمه", "لم يشكر الرجل على نصيحته"], a: 1, why: [
+        "Tushunmagani haqida gap yo‘q.",
+        "To‘g‘ri. ثنى عن — «qaytardi, fikridan aynitdi». لم bilan: hech narsa uni azmidan qaytarmadi.",
+        "Ustozlar ko‘p edi: وهم كثيرون.",
+        "Matnda maslahatga minnatdorchilik masalasi yo‘q."] },
+      { id: "s8b", q: "علام يدل انتظاره عند الباب وقت الظهيرة؟", o: ["على احترامه لمن يتعلم منه", "على أنه لا يعرف البيت", "على خوفه من الرجل", "على أنه كان مسافرًا"], a: 0, why: [
+        "To‘g‘ri. Ochiq aytilmagan, xulosa qilinadi: uyg‘otmaydi, issiq va changda o‘zi chiqishini kutadi. Bu — ilm odobi.",
+        "Uyiga o‘zi borgan: ذهب إلى بيته.",
+        "Qo‘rquv alomati yo‘q.",
+        "Safar haqida gap yo‘q."] },
+      { id: "s8c", q: "ماذا أدرك الرجل في النهاية؟", o: ["أن كبار الصحابة ما زالوا كثيرين", "أن السؤال لا يفيد", "أن ابن عباس نسي الحديث", "أن ابن عباس كان على صواب"], a: 3, why: [
+        "Bu uning boshidagi fikri edi.",
+        "Aksincha: odamlar Ibn Abbosdan so‘rash uchun yig‘ilgan.",
+        "Unutgani aytilmagan.",
+        "To‘g‘ri. كان هذا الفتى أعقل مني — «bu yigit mendan aqlliroq ekan»: xatosini tan oldi."] },
+      { id: "s8d", q: "ما الفكرة الرئيسة في النص؟", o: ["السفر ضروري لكل عالم", "كبار السن أعلم دائمًا", "الصبر في طلب العلم يؤتي ثماره", "النوم وقت الظهيرة مفيد"], a: 2, why: [
+        "Safar matnda yo‘q.",
+        "دائمًا («doim») keskin so‘z. Hikoya buning aksini ko‘rsatadi.",
+        "To‘g‘ri. يؤتي ثماره — «mevasini beradi». Boshida kutish va chang, oxirida — atrofida savol so‘rayotgan odamlar.",
+        "Bu mayda tafsilot, asosiy fikr emas."] }
+    ]
+  },
+  {
+    id: "t1", type: "listen", level: "B1", theme: "islom", title: "Anas ibn Molik xizmatda", src: "Sahihi Buxoriy, 6038",
+    text: "خَدَمَ أَنَسُ بْنُ مَالِكٍ رَضِيَ اللهُ عَنْهُ النَّبِيَّ ﷺ عَشْرَ سِنِينَ، وَكَانَ صَبِيًّا عِنْدَمَا بَدَأَ. قَالَ أَنَسٌ إِنَّ النَّبِيَّ ﷺ لَمْ يَقُلْ لَهُ أُفٍّ قَطُّ، وَلَمْ يَسْأَلْهُ عَنْ شَيْءٍ فَعَلَهُ: لِمَ فَعَلْتَهُ؟ وَلَا عَنْ شَيْءٍ تَرَكَهُ: لِمَ تَرَكْتَهُ؟ وَهَكَذَا تَعَلَّمَ أَنَسٌ الرِّفْقَ مِنْ أَحْسَنِ النَّاسِ خُلُقًا.",
+    gloss: { "خدم": ["xizmat qildi", "خ د م"], "صبيا": ["yosh bola", "ص ب و"], "قط": ["hech qachon", "ق ط ط"], "الرفق": ["muloyimlik", "ر ف ق"], "خلقا": ["xulq jihatidan", "خ ل ق"] },
+    questions: [
+      { id: "t1a", q: "كم سنة خدم أنس رضي الله عنه النبي ﷺ؟", o: ["سنتين", "خمس سنين", "عشر سنين", "عشرين سنة"], a: 2, why: [
+        "Ikki yil — سنتين. Matnda bu yo‘q.",
+        "Besh aytilmagan.",
+        "To‘g‘ri. عشر سنين — o‘n yil.",
+        "عشر (10) va عشرين (20) ni ajratib eshiting."] },
+      { id: "t1b", q: "كيف عامل النبي ﷺ أنسًا؟", o: ["برفق ولين", "بشدة أحيانًا", "كما يعامل الغرباء", "لم يُذكر ذلك"], a: 0, why: [
+        "To‘g‘ri. لم يقل له أفٍّ قط — bir marta ham «uf» demagan. Oxirida الرفق so‘zi bilan umumlashtirilgan.",
+        "قط («hech qachon») bunga zid.",
+        "Aksincha, juda yaqin muomala tasvirlangan.",
+        "Matnning asosiy mavzusi aynan shu."] },
+      { id: "t1c", q: "متى بدأ أنس خدمته؟", o: ["وهو شيخ كبير", "بعد زواجه", "بعد وفاة النبي ﷺ", "وهو صبي"], a: 3, why: [
+        "شيخ — keksa odam. Matnda teskarisi.",
+        "Uylangani aytilmagan.",
+        "Xizmat Nabiy ﷺ hayotlik chog‘ida bo‘lgan.",
+        "To‘g‘ri. وكان صبيًّا عندما بدأ — «boshlaganida yosh bola edi»."] }
+    ]
+  },
+  {
+    id: "t2", type: "listen", level: "B1", theme: "islom", title: "Masjiddagi e’lon", src: "Mashq uchun tuzilgan matn",
+    text: "إِعْلَانٌ: يَبْدَأُ يَوْمَ الأَحَدِ القَادِمِ دَرْسٌ جَدِيدٌ فِي السِّيرَةِ النَّبَوِيَّةِ فِي مَسْجِدِ الحَيِّ بَعْدَ صَلَاةِ المَغْرِبِ. مَوْضُوعُ الدَّرْسِ الأَوَّلِ حَيَاةُ الصَّحَابِيِّ مُصْعَبِ بْنِ عُمَيْرٍ. الدَّرْسُ مَجَّانِيٌّ وَمَفْتُوحٌ لِلْجَمِيعِ، وَيَسْتَمِرُّ سَاعَةً وَاحِدَةً. نَرْجُو إِحْضَارَ دَفْتَرٍ وَقَلَمٍ.",
+    gloss: { "إعلان": ["e’lon", "ع ل ن"], "السيرة": ["siyrat", "س ي ر"], "الحي": ["mahalla", "ح ي ي"], "ويستمر": ["va davom etadi", "م ر ر"], "إحضار": ["olib kelish", "ح ض ر"], "دفتر": ["daftar", "د ف ت ر"] },
+    questions: [
+      { id: "t2a", q: "متى يبدأ الدرس؟", o: ["بعد صلاة الفجر", "بعد صلاة المغرب", "بعد صلاة العشاء", "قبل صلاة الجمعة"], a: 1, why: [
+        "Bomdod aytilmagan.",
+        "To‘g‘ri. بعد صلاة المغرب — shomdan keyin.",
+        "Xufton emas. المغرب va العشاء ni farqlang.",
+        "Juma emas, yakshanba: يوم الأحد."] },
+      { id: "t2b", q: "ما موضوع الدرس الأول؟", o: ["أحكام الصيام", "تاريخ المسجد", "تعليم الخط العربي", "حياة أحد الصحابة"], a: 3, why: [
+        "Ro‘za haqida gap yo‘q.",
+        "Masjid — faqat dars o‘tadigan joy.",
+        "Xat san’ati aytilmagan.",
+        "To‘g‘ri. حياة الصحابي مصعب بن عمير. Javobda ism o‘rniga umumiy ibora: أحد الصحابة — «sahobalardan biri»."] },
+      { id: "t2c", q: "ماذا يحضر الطالب معه؟", o: ["دفترًا وقلمًا", "ثمن الدرس", "كتاب السيرة", "بطاقة المسجد"], a: 0, why: [
+        "To‘g‘ri. نرجو إحضار دفتر وقلم — «daftar va qalam olib kelishingizni so‘raymiz».",
+        "Dars bepul: مجاني.",
+        "Kitob so‘ralmagan.",
+        "Guvohnoma aytilmagan, dars hammaga ochiq."] }
+    ]
+  },
+  {
+    id: "t3", type: "listen", level: "B2", theme: "islom", title: "Mus’ab ibn Umayr", src: "Madinada Qur’on o‘rgatgani: Sahihi Buxoriy, 3925. Kafani: Sahihi Buxoriy, 4047. Qolgani: siyrat kitoblari",
+    text: "كَانَ مُصْعَبُ بْنُ عُمَيْرٍ رَضِيَ اللهُ عَنْهُ يَعِيشُ فِي مَكَّةَ حَيَاةً مُرِيحَةً بَيْنَ أَهْلِهِ الأَغْنِيَاءِ، فَلَمَّا أَسْلَمَ تَرَكَ ذَلِكَ كُلَّهُ. أَرْسَلَهُ النَّبِيُّ ﷺ إِلَى المَدِينَةِ قَبْلَ الهِجْرَةِ لِيُعَلِّمَ أَهْلَهَا القُرْآنَ. كَانَ يُحَدِّثُ النَّاسَ بِهُدُوءٍ وَيَدْعُوهُمْ إِلَى الِاسْتِمَاعِ قَبْلَ الحُكْمِ، فَأَسْلَمَ عَلَى يَدَيْهِ كَثِيرٌ مِنْهُمْ. وَعِنْدَمَا اسْتُشْهِدَ فِي غَزْوَةِ أُحُدٍ، لَمْ يَتْرُكْ إِلَّا ثَوْبًا قَصِيرًا كُفِّنَ فِيهِ.",
+    gloss: { "مريحة": ["qulay, farovon", "ر و ح"], "الأغنياء": ["boylar", "غ ن ي"], "بهدوء": ["xotirjam, sokin", "ه د أ"], "الحكم": ["hukm chiqarish", "ح ك م"], "استشهد": ["shahid bo‘ldi", "ش ه د"], "ثوبا": ["kiyim, mato", "ث و ب"], "كفن": ["kafanlandi", "ك ف ن"] },
+    questions: [
+      { id: "t3a", q: "كيف كانت حياة مصعب قبل الإسلام؟", o: ["فقيرة وصعبة", "مليئة بالأسفار", "مريحة بين أهل أغنياء", "لم تُذكر في النص"], a: 2, why: [
+        "Aksincha: oilasi boy edi.",
+        "Safarlar haqida gap yo‘q.",
+        "To‘g‘ri. حياة مريحة بين أهله الأغنياء. Keyingi ترك ذلك كله («hammasini tark etdi») shunga qaytadi.",
+        "Matn aynan shundan boshlanadi."] },
+      { id: "t3b", q: "لماذا أرسله النبي ﷺ إلى المدينة؟", o: ["ليعلم أهلها القرآن", "ليبني بيتًا", "ليتاجر فيها", "ليزور أهله"], a: 0, why: [
+        "To‘g‘ri. ليعلّم أهلها القرآن — «ahliga Qur’on o‘rgatish uchun».",
+        "Uy qurish aytilmagan.",
+        "Savdo ham aytilmagan.",
+        "Oilasi Makkada edi."] },
+      { id: "t3c", q: "بم تميز أسلوبه في الدعوة؟", o: ["بالشدة", "بالسرعة", "بكثرة المال", "بالهدوء وطلب الاستماع أولًا"], a: 3, why: [
+        "Qattiqlik emas, xotirjamlik: بهدوء.",
+        "Tezlik haqida gap yo‘q.",
+        "Molini tark etgan edi.",
+        "To‘g‘ri. يحدث الناس بهدوء ويدعوهم إلى الاستماع قبل الحكم — avval tinglashga, keyin hukm qilishga chaqirgan."] }
+    ]
+  },
+  {
+    id: "t4", type: "listen", level: "C1", theme: "islom", title: "Imom Buxoriy va xabarni tekshirish", src: "Imom Buxoriy tarjimayi holi: hadis ilmi tarixiga oid kitoblar",
+    text: "وُلِدَ الإِمَامُ البُخَارِيُّ رَحِمَهُ اللهُ فِي بُخَارَى، وَرَحَلَ فِي طَلَبِ الحَدِيثِ إِلَى مَكَّةَ وَالمَدِينَةِ وَبَغْدَادَ وَغَيْرِهَا. وَلَمْ يَكُنْ يَكْتَفِي بِسَمَاعِ الرِّوَايَةِ، بَلْ كَانَ يَتَحَقَّقُ مِنْ كُلِّ رَاوٍ: هَلْ هُوَ صَادِقٌ؟ وَهَلْ لَقِيَ مَنْ يَرْوِي عَنْهُ؟ وَقَدْ أَمْضَى فِي تَأْلِيفِ صَحِيحِهِ نَحْوَ سِتَّ عَشْرَةَ سَنَةً. وَلَعَلَّ الدَّرْسَ الأَهَمَّ لَنَا اليَوْمَ، وَنَحْنُ نَنْشُرُ الأَخْبَارَ بِضَغْطَةِ زِرٍّ، أَنْ نَسْأَلَ قَبْلَ النَّشْرِ: مَنْ قَالَ هَذَا؟ وَكَيْفَ عَرَفَ؟",
+    gloss: { "ورحل": ["va safar qildi", "ر ح ل"], "يكتفي": ["kifoyalanadi", "ك ف ي"], "الرواية": ["rivoyat", "ر و ي"], "يتحقق": ["tekshiradi, aniqlaydi", "ح ق ق"], "راو": ["roviy", "ر و ي"], "أمضى": ["o‘tkazdi (vaqt)", "م ض ي"], "تأليف": ["yozish, tasnif", "أ ل ف"], "بضغطة": ["bir bosish bilan", "ض غ ط"] },
+    questions: [
+      { id: "t4a", q: "بم تميز منهج الإمام البخاري؟", o: ["بكثرة الكتابة", "بالتحقق من كل راو", "بجمع كل ما يسمعه", "بالاعتماد على شيخ واحد"], a: 1, why: [
+        "Yozganlari soni haqida gap yo‘q.",
+        "To‘g‘ri. لم يكن يكتفي ... بل كان يتحقق — «kifoyalanmas, balki tekshirar edi». Muhim fikr بل dan keyin.",
+        "Aksincha: eshitganining o‘zi yetarli emas edi.",
+        "Ko‘p shaharlarga safar qilgan."] },
+      { id: "t4b", q: "كم استغرق تأليف «الصحيح»؟", o: ["ست سنوات", "ستين سنة", "ست عشرة سنة تقريبًا", "سنة واحدة"], a: 2, why: [
+        "ست (6) ning yonida عشرة ham bor edi.",
+        "ستين (60) emas. Sonlarni oxirigacha tinglang.",
+        "To‘g‘ri. نحو ست عشرة سنة. نحو = تقريبًا: «taxminan».",
+        "Bir yil aytilmagan."] },
+      { id: "t4c", q: "ما الدرس الذي يستخلصه المتحدث لعصرنا؟", o: ["التثبت من الخبر قبل نشره", "ترك وسائل التواصل", "السفر إلى بغداد", "حفظ الأخبار كلها"], a: 0, why: [
+        "To‘g‘ri. أن نسأل قبل النشر: من قال هذا؟ التثبت — «aniqlashtirish» — shu fikrning bir so‘zdagi ifodasi.",
+        "Tark etishga chaqirmaydi, tekshirishga chaqiradi.",
+        "Bag‘dod — Imomning safar manzillaridan biri, xolos.",
+        "Yodlash emas, tekshirish haqida gap boryapti."] }
+    ]
+  },
+
+  // Umumiy mavzular
   {
     id: "r1", type: "read", level: "B1", title: "Samarqandga sayohat",
     text: "أَصْدِقَائِي الأَعِزَّاءَ، يُنَظِّمُ نَادِي السَّفَرِ رِحْلَةً إِلَى مَدِينَةِ سَمَرْقَنْدَ يَوْمَ السَّبْتِ القَادِمِ. تَنْطَلِقُ الحَافِلَةُ مِنْ أَمَامِ النَّادِي فِي السَّاعَةِ السَّادِسَةِ صَبَاحًا، وَنَعُودُ فِي المَسَاءِ. سَنَزُورُ سَاحَةَ رِيجِسْتَانَ أَوَّلًا، ثُمَّ نَتَنَاوَلُ الغَدَاءَ فِي مَطْعَمٍ قَرِيبٍ مِنَ السُّوقِ. ثَمَنُ الرِّحْلَةِ يَشْمَلُ النَّقْلَ وَالغَدَاءَ، وَلَكِنَّهُ لَا يَشْمَلُ تَذَاكِرَ المَتَاحِفِ. عَلَى مَنْ يَرْغَبُ فِي المُشَارَكَةِ أَنْ يُسَجِّلَ اسْمَهُ قَبْلَ يَوْمِ الخَمِيسِ.",
@@ -115,11 +440,378 @@ const SETS = [
         "Daromadi kamaygan bo‘lsa ham, qaytish istagi aytilmagan.",
         "To‘g‘ri. ومع ذلك لست نادمًا: «shunga qaramay pushaymon emasman», demak qaroridan rozi."] }
     ]
+  },
+  {
+    id: "r4", type: "read", level: "B1", title: "Yangi uydan xat",
+    text: "عَزِيزِي كَرِيم، انْتَقَلْتُ مَعَ أُسْرَتِي إِلَى بَيْتٍ جَدِيدٍ قَبْلَ أُسْبُوعَيْنِ. البَيْتُ أَصْغَرُ مِنْ بَيْتِنَا القَدِيمِ، لَكِنَّهُ قَرِيبٌ مِنْ مَدْرَسَتِي، فَأَذْهَبُ إِلَيْهَا الآنَ مَاشِيًا. فِي البِدَايَةِ كُنْتُ حَزِينًا لِأَنَّنِي لَا أَعْرِفُ أَحَدًا فِي هَذَا الحَيِّ. ثُمَّ دَعَانِي جَارُنَا إِلَى لَعِبِ كُرَةِ القَدَمِ، وَتَعَرَّفْتُ هُنَاكَ إِلَى ثَلَاثَةِ أَصْدِقَاءَ. أَمَامَ البَيْتِ حَدِيقَةٌ صَغِيرَةٌ زَرَعَتْ فِيهَا أُمِّي الوَرْدَ. أَرْجُو أَنْ تَزُورَنَا فِي العُطْلَةِ، فَعِنْدَنَا غُرْفَةٌ لِلضُّيُوفِ.",
+    gloss: {
+      "انتقلت": ["ko‘chib o‘tdim", "ن ق ل"], "ماشيا": ["piyoda", "م ش ي"], "الحي": ["mahalla", "ح ي ي"], "دعاني": ["meni taklif qildi", "د ع و"],
+      "زرعت": ["ekdi", "ز ر ع"], "العطلة": ["ta’til", "ع ط ل"], "للضيوف": ["mehmonlar uchun", "ض ي ف"]
+    },
+    questions: [
+      { id: "r4a", q: "لماذا يذهب الكاتب إلى المدرسة ماشيًا؟", o: ["لأنه لا يحب الحافلة", "لأن أصدقاءه يمشون معه", "لأن البيت الجديد قريب منها", "لأن الطبيب نصحه بذلك"], a: 2, why: [
+        "Avtobus haqida matnda gap yo‘q.",
+        "Do‘stlari bilan u futbolda tanishgan, birga yurishlari aytilmagan.",
+        "To‘g‘ri. قريب من مدرستي، فأذهب ... ماشيًا: bu yerdagi فـ «shuning uchun» ma’nosida, sababdan natijaga o‘tadi.",
+        "Shifokor matnda umuman tilga olinmagan."] },
+      { id: "r4b", q: "أين تعرف الكاتب إلى أصدقائه الجدد؟", o: ["في المدرسة", "في ملعب كرة القدم", "في حديقة البيت", "في الحافلة"], a: 1, why: [
+        "Maktab faqat uyga yaqinligi sababli tilga olingan.",
+        "To‘g‘ri. Qo‘shnisi futbolga chaqirgan, هناك («o‘sha yerda») so‘zi aynan shu joyga ishora qiladi.",
+        "Bog‘da onasi gul ekkan, tanishuv u yerda bo‘lmagan.",
+        "Matnda avtobus yo‘q."] },
+      { id: "r4c", q: "بم يتميز البيت القديم من البيت الجديد؟", o: ["كان أكبر", "كان أقرب إلى المدرسة", "كانت أمامه حديقة", "كانت فيه غرفة للضيوف"], a: 0, why: [
+        "To‘g‘ri. Yangi uy eskisidan kichikroq (أصغر من) bo‘lsa, eskisi kattaroq bo‘lgan. Qiyosni teskari tomondan o‘qishni mashq qiling.",
+        "Aksincha: maktabga yaqin bo‘lgani — yangi uy.",
+        "Bog‘ yangi uyning oldida.",
+        "Mehmonxona yangi uyda bor: فعندنا غرفة للضيوف."] },
+      { id: "r4d", q: "«سيزور كريم البيت الجديد في العطلة.»", o: ["صحيح", "خطأ", "غير مذكور"], a: 2, why: [
+        "أرجو أن تزورنا — «kelishingni umid qilaman». Bu taklif, Karim hali rozi bo‘lgani yo‘q.",
+        "Karim kelmasligi ham aytilmagan. «Xato» deyish uchun matnda teskari ma’lumot bo‘lishi kerak.",
+        "To‘g‘ri. Faqat taklif bor, Karimning javobi yo‘q. Demak «aytilmagan»."] }
+    ]
+  },
+  {
+    id: "r5", type: "read", level: "B1", title: "Sport klubi qoidalari",
+    text: "أَهْلًا بِكُمْ فِي النَّادِي الرِّيَاضِيِّ. نَفْتَحُ أَبْوَابَنَا كُلَّ يَوْمٍ مِنَ السَّاعَةِ السَّابِعَةِ صَبَاحًا حَتَّى العَاشِرَةِ مَسَاءً، إِلَّا يَوْمَ الجُمُعَةِ فَنَبْدَأُ بَعْدَ الظُّهْرِ. يُمْكِنُ لِلْمُبْتَدِئِينَ أَنْ يَحْضُرُوا دَرْسًا وَاحِدًا مَجَّانًا قَبْلَ الِاشْتِرَاكِ. يَجِبُ عَلَى الجَمِيعِ ارْتِدَاءُ حِذَاءٍ رِيَاضِيٍّ نَظِيفٍ دَاخِلَ القَاعَةِ. وَمَنْ كَانَ عُمْرُهُ أَقَلَّ مِنْ سِتَّ عَشْرَةَ سَنَةً، فَعَلَيْهِ أَنْ يَأْتِيَ مَعَ أَحَدِ وَالِدَيْهِ. لِلطُّلَّابِ خَصْمٌ إِذَا قَدَّمُوا بِطَاقَةَ الجَامِعَةِ.",
+    gloss: {
+      "للمبتدئين": ["yangi boshlovchilar uchun", "ب د أ"], "مجانا": ["bepul", "م ج ن"], "الاشتراك": ["a’zo bo‘lish", "ش ر ك"], "ارتداء": ["kiyish", "ر د ي"],
+      "حذاء": ["poyabzal", "ح ذ و"], "خصم": ["chegirma", "خ ص م"], "بطاقة": ["guvohnoma, karta", "ب ط ق"]
+    },
+    questions: [
+      { id: "r5a", q: "متى يفتح النادي أبوابه يوم الجمعة؟", o: ["في السابعة صباحًا", "في العاشرة مساءً", "لا يفتح أبدًا", "بعد الظهر"], a: 3, why: [
+        "Bu boshqa kunlar uchun. إلا («...dan tashqari») dan keyin juma alohida aytilgan.",
+        "Soat 22:00 — yopilish vaqti: حتى العاشرة مساءً.",
+        "Klub juma kuni ham ishlaydi, faqat kechroq ochiladi.",
+        "To‘g‘ri. إلا يوم الجمعة فنبدأ بعد الظهر — «juma bundan mustasno, tushdan keyin boshlaymiz»."] },
+      { id: "r5b", q: "ماذا يستطيع المبتدئ أن يفعل قبل الاشتراك؟", o: ["أن يجرب درسًا بلا مقابل", "أن يحصل على خصم", "أن يتدرب شهرًا مجانًا", "أن يأخذ حذاء من النادي"], a: 0, why: [
+        "To‘g‘ri. بلا مقابل («evazsiz») matndagi مجانًا («bepul») bilan ma’nodosh.",
+        "Chegirma talabalar uchun, yangi boshlovchilar uchun emas.",
+        "Bepul bo‘lgani bir oy emas, bitta dars: درسًا واحدًا.",
+        "Poyabzalni har kim o‘zi kiyib keladi, klub berishi aytilmagan."] },
+      { id: "r5c", q: "من يجب أن يأتي مع أحد والديه؟", o: ["كل الطلاب", "المبتدئون", "من لم يبلغ السادسة عشرة", "من يأتي يوم الجمعة"], a: 2, why: [
+        "Talabalardan faqat guvohnoma so‘raladi.",
+        "Yangi boshlovchilarga bunday shart qo‘yilmagan.",
+        "To‘g‘ri. أقل من ست عشرة سنة — «16 yoshdan kichik», لم يبلغ السادسة عشرة — «16 ga yetmagan». Bir ma’no, ikki ifoda.",
+        "Juma faqat ish vaqti bilan bog‘liq."] },
+      { id: "r5d", q: "«يحصل الطالب على الخصم من دون أن يقدم أي وثيقة.»", o: ["صحيح", "خطأ", "غير مذكور"], a: 1, why: [
+        "إذا قدموا بطاقة الجامعة shartiga e’tibor bering: guvohnomasiz chegirma yo‘q.",
+        "To‘g‘ri. Matnda shart bor: إذا («agar») universitet guvohnomasini ko‘rsatsa. Gap matnga zid.",
+        "Bu haqda matnda aniq ma’lumot bor, demak «aytilmagan» emas."] }
+    ]
+  },
+  {
+    id: "r6", type: "read", level: "B2", title: "Shahar nega issiq",
+    text: "تَرْتَفِعُ دَرَجَاتُ الحَرَارَةِ فِي المُدُنِ الكَبِيرَةِ أَكْثَرَ مِمَّا تَرْتَفِعُ فِي القُرَى المُحِيطَةِ بِهَا. وَيَرْجِعُ ذَلِكَ إِلَى أَنَّ الإِسْفَلْتَ وَالمَبَانِيَ تَمْتَصُّ حَرَارَةَ الشَّمْسِ نَهَارًا، ثُمَّ تُطْلِقُهَا لَيْلًا. وَقَدْ حَاوَلَتْ بَعْضُ المُدُنِ حَلَّ المُشْكِلَةِ بِزِرَاعَةِ الأَشْجَارِ عَلَى جَوَانِبِ الشَّوَارِعِ، فَالشَّجَرَةُ لَا تُوَفِّرُ الظِّلَّ فَحَسْبُ، بَلْ تُبَرِّدُ الهَوَاءَ أَيْضًا. غَيْرَ أَنَّ غَرْسَ الأَشْجَارِ وَحْدَهُ لَا يَكْفِي، إِذْ يَمُوتُ كَثِيرٌ مِنْهَا فِي السَّنَوَاتِ الأُولَى بِسَبَبِ قِلَّةِ العِنَايَةِ. لِذَلِكَ يَنْصَحُ الخُبَرَاءُ بِاخْتِيَارِ أَنْوَاعٍ تُنَاسِبُ المُنَاخَ المَحَلِّيَّ وَتَحْتَاجُ إِلَى مَاءٍ قَلِيلٍ.",
+    gloss: {
+      "تمتص": ["shimib oladi", "م ص ص"], "تطلقها": ["uni chiqaradi", "ط ل ق"], "توفر": ["ta’minlaydi", "و ف ر"], "الظل": ["soya", "ظ ل ل"],
+      "غرس": ["ko‘chat ekish", "غ ر س"], "العناية": ["parvarish", "ع ن ي"], "الخبراء": ["mutaxassislar", "خ ب ر"], "المناخ": ["iqlim", "ن و خ"]
+    },
+    questions: [
+      { id: "r6a", q: "لماذا تبقى المدن حارة في الليل؟", o: ["لكثرة السيارات ليلًا", "لأن المباني تطلق الحرارة التي امتصتها نهارًا", "لأن الأشجار تمنع حركة الهواء", "لأن القرى المحيطة بها حارة"], a: 1, why: [
+        "Mashinalar haqida matnda gap yo‘q. O‘z bilimingizdan emas, matndan javob izlang.",
+        "To‘g‘ri. يرجع ذلك إلى أن («buning sababi shuki») dan keyin izoh keladi: kunduzi yutadi, kechasi chiqaradi.",
+        "Aksincha: daraxt havoni salqinlatadi.",
+        "Qishloqlar shahardan salqinroq ekani aytilgan."] },
+      { id: "r6b", q: "ما المشكلة في زراعة الأشجار بحسب النص؟", o: ["أنها لا تبرد الهواء", "أنها تشغل مساحة كبيرة", "أن ثمنها مرتفع", "أن كثيرًا منها يموت لقلة الرعاية"], a: 3, why: [
+        "Matnda teskarisi: بل تبرد الهواء أيضًا.",
+        "Joy masalasi tilga olinmagan.",
+        "Narx haqida ham gap yo‘q.",
+        "To‘g‘ri. قلة العناية («parvarish kamligi») bu yerda قلة الرعاية deb qayta ifodalangan."] },
+      { id: "r6c", q: "ما أفضل عنوان لهذا النص؟", o: ["كيف نخفف حر المدن؟", "تاريخ زراعة الأشجار", "لماذا يهاجر الناس إلى القرى؟", "فوائد الشمس للإنسان"], a: 0, why: [
+        "To‘g‘ri. Matn muammo (issiq) → yechim (daraxt) → shart (parvarish) tartibida qurilgan. Sarlavha hammasini qamrab oladi.",
+        "Matnda tarix yo‘q, hozirgi muammo muhokama qilinadi.",
+        "Qishloq faqat qiyoslash uchun keltirilgan, ko‘chish haqida gap yo‘q.",
+        "Quyosh bu yerda foyda emas, issiqlik manbai sifatida tilga olingan."] },
+      { id: "r6d", q: "«توفر الأشجار الظل، لكنها لا تؤثر في حرارة الهواء.»", o: ["صحيح", "خطأ", "غير مذكور"], a: 1, why: [
+        "Gapning birinchi yarmi to‘g‘ri, ikkinchisi esa noto‘g‘ri. Butun gapni tekshiring.",
+        "To‘g‘ri. لا ... فحسب، بل ... أيضًا — «nafaqat..., balki ... ham»: daraxt soya beradi va havoni ham sovitadi.",
+        "Matnda bu haqda ochiq aytilgan: تبرد الهواء."] }
+    ]
+  },
+  {
+    id: "r7", type: "read", level: "B2", title: "Kitob qutisi",
+    text: "قَبْلَ ثَلَاثِ سَنَوَاتٍ بَدَأَتْ سَلْمَى مَشْرُوعًا بَسِيطًا: جَمَعَتِ الكُتُبَ الَّتِي لَمْ يَعُدْ أَصْحَابُهَا يَحْتَاجُونَ إِلَيْهَا، وَوَضَعَتْهَا فِي صُنْدُوقٍ خَشَبِيٍّ أَمَامَ بَيْتِهَا. كَانَتِ القَاعِدَةُ سَهْلَةً: خُذْ كِتَابًا وَاتْرُكْ آخَرَ مَكَانَهُ. تَوَقَّعَ الجِيرَانُ أَنْ تَخْتَفِيَ الكُتُبُ خِلَالَ أَيَّامٍ، لَكِنَّ العَكْسَ هُوَ الَّذِي حَدَثَ، فَقَدْ صَارَ الصُّنْدُوقُ يَمْتَلِئُ كُلَّ مَسَاءٍ. وَاليَوْمَ تُوجَدُ فِي المَدِينَةِ عَشَرَاتُ الصَّنَادِيقِ، وَيُشْرِفُ عَلَيْهَا مُتَطَوِّعُونَ مِنْ أَعْمَارٍ مُخْتَلِفَةٍ. تَقُولُ سَلْمَى إِنَّهَا لَمْ تَكْسِبِ الكُتُبَ فَقَطْ، بَلْ كَسِبَتْ ثِقَةَ النَّاسِ أَيْضًا.",
+    gloss: {
+      "مشروعا": ["loyiha", "ش ر ع"], "صندوق": ["quti, sandiq", "ص ن د ق"], "القاعدة": ["qoida", "ق ع د"], "تختفي": ["yo‘qoladi", "خ ف ي"],
+      "يمتلئ": ["to‘ladi", "م ل أ"], "ويشرف": ["va nazorat qiladi", "ش ر ف"], "متطوعون": ["ko‘ngillilar", "ط و ع"], "ثقة": ["ishonch", "و ث ق"]
+    },
+    questions: [
+      { id: "r7a", q: "ماذا توقع الجيران في البداية؟", o: ["أن يمتلئ الصندوق كل مساء", "أن تبيع سلمى الكتب", "أن يأخذ الناس الكتب ولا يتركوا غيرها", "أن ينتشر المشروع في المدينة"], a: 2, why: [
+        "Bu haqiqatda bo‘lgan voqea, qo‘shnilar kutgani emas.",
+        "Sotish haqida gap yo‘q: qoida «ol va o‘rniga qo‘y».",
+        "To‘g‘ri. أن تختفي الكتب — «kitoblar g‘oyib bo‘lishini» kutishgan, ya’ni olib ketib, o‘rniga qo‘ymaydilar deb o‘ylashgan.",
+        "Loyiha keyinchalik tarqalgan, buni hech kim oldindan kutmagan."] },
+      { id: "r7b", q: "ما معنى «لم يعد أصحابها يحتاجون إليها»؟", o: ["كانوا يحتاجون إليها ثم استغنوا عنها", "لم يحتاجوا إليها قط", "ما زالوا يحتاجون إليها", "سيحتاجون إليها قريبًا"], a: 0, why: [
+        "To‘g‘ri. لم يعد + muzori’ = «endi ... emas»: avval kerak edi, hozir kerak emas.",
+        "قط («hech qachon») ortiqcha: ilgari kerak bo‘lgan.",
+        "ما زال — «hali ham», ya’ni aynan teskari ma’no.",
+        "Kelajak haqida gap yo‘q."] },
+      { id: "r7c", q: "كيف تطور المشروع؟", o: ["توقف بعد أيام", "صار مكتبة كبيرة", "انتقل إلى الإنترنت", "انتشر في المدينة بمساعدة متطوعين"], a: 3, why: [
+        "Qo‘shnilar shunday bo‘ladi deb o‘ylashgan, ammo teskarisi sodir bo‘lgan (العكس).",
+        "Bitta katta kutubxona emas, o‘nlab kichik qutilar paydo bo‘lgan.",
+        "Internet matnda tilga olinmagan.",
+        "To‘g‘ri. عشرات الصناديق («o‘nlab qutilar») va متطوعون («ko‘ngillilar») shuni bildiradi."] },
+      { id: "r7d", q: "«حصلت سلمى على مال من البلدية لمشروعها.»", o: ["صحيح", "خطأ", "غير مذكور"], a: 2, why: [
+        "Matnda hokimiyat (البلدية) ham, pul ham yo‘q.",
+        "«Xato» deyish uchun matnda «pul olmagan» deyilishi kerak edi.",
+        "To‘g‘ri. Matn moliyalashtirish haqida hech narsa demaydi."] }
+    ]
+  },
+  {
+    id: "r8", type: "read", level: "C1", title: "Tanlov ko‘p bo‘lsa",
+    text: "يَبْدُو مِنَ البَدِيهِيِّ أَنَّ كَثْرَةَ الخِيَارَاتِ تَعْنِي مَزِيدًا مِنَ الحُرِّيَّةِ، وَمِنْ ثَمَّ مَزِيدًا مِنَ الرِّضَا. بَيْدَ أَنَّ التَّجْرِبَةَ اليَوْمِيَّةَ تُكَذِّبُ هَذَا الِافْتِرَاضَ فِي أَحْيَانٍ كَثِيرَةٍ. فَالوُقُوفُ أَمَامَ عَشَرَاتِ الأَصْنَافِ المُتَشَابِهَةِ قَدْ يُرْهِقُ المُشْتَرِيَ بَدَلَ أَنْ يُسْعِدَهُ، وَقَدْ يَدْفَعُهُ إِلَى تَأْجِيلِ القَرَارِ أَوِ العُدُولِ عَنْهُ. وَحَتَّى إِذَا اخْتَارَ، ظَلَّ يَتَسَاءَلُ عَمَّا فَاتَهُ. وَلَيْسَ المَقْصُودُ مِنْ هَذَا الكَلَامِ الدَّعْوَةَ إِلَى تَقْيِيدِ الحُرِّيَّةِ، وَإِنَّمَا التَّنْبِيهُ إِلَى أَنَّ الِاخْتِيَارَ الجَيِّدَ يَبْدَأُ بِتَحْدِيدِ مَا نُرِيدُهُ حَقًّا، لَا بِاسْتِعْرَاضِ كُلِّ مَا هُوَ مُتَاحٌ.",
+    gloss: {
+      "البديهي": ["o‘z-o‘zidan ravshan", "ب د ه"], "الافتراض": ["faraz", "ف ر ض"], "يرهق": ["charchatadi", "ر ه ق"], "تأجيل": ["keyinga surish", "أ ج ل"],
+      "العدول": ["voz kechish", "ع د ل"], "يتساءل": ["o‘ziga savol beradi", "س أ ل"], "تقييد": ["cheklash", "ق ي د"], "متاح": ["mavjud, qo‘l yetadigan", "ت ي ح"]
+    },
+    questions: [
+      { id: "r8a", q: "ما الافتراض الذي يناقشه الكاتب؟", o: ["أن السعر يحدد قرار المشتري", "أن كثرة الخيارات تزيد الرضا", "أن الحرية خطر على المجتمع", "أن الناس لا يحبون التسوق"], a: 1, why: [
+        "Narx matnda umuman yo‘q.",
+        "To‘g‘ri. Birinchi gapda «ravshan tuyuladi» (يبدو من البديهي) deb keltirilgan fikr — tanlov ko‘p bo‘lsa, mamnunlik ham ko‘p.",
+        "Muallif erkinlikni cheklashga chaqirmasligini alohida aytadi.",
+        "Muammo xarid qilishda emas, tanlovning haddan tashqari ko‘pligida."] },
+      { id: "r8b", q: "ما معنى «العدول عنه» في النص؟", o: ["العدل فيه", "الإسراع فيه", "السؤال عنه", "التراجع عنه"], a: 3, why: [
+        "Ildiz bir xil (ع د ل), ammo عدل عن — «voz kechdi». Predlog ma’noni o‘zgartiradi.",
+        "Matnda teskarisi: qaror keyinga suriladi yoki undan voz kechiladi.",
+        "Savol berish keyingi gapda, boshqa fe’l bilan aytilgan: يتساءل.",
+        "To‘g‘ri. عدل عن القرار = تراجع عنه: qaroridan qaytdi."] },
+      { id: "r8c", q: "بم ينصح الكاتب؟", o: ["بمعرفة ما نريده قبل أن نختار", "بتقليل عدد المنتجات في الأسواق", "بتأجيل القرارات المهمة", "بمقارنة كل ما هو متاح"], a: 0, why: [
+        "To‘g‘ri. الاختيار الجيد يبدأ بتحديد ما نريده حقًّا — yaxshi tanlov istakni aniqlashdan boshlanadi.",
+        "Muallif cheklash tarafdori emas: وليس المقصود ... تقييد الحرية.",
+        "Keyinga surish matnda ortiqcha tanlovning salbiy oqibati sifatida keltirilgan.",
+        "Oxirgi gapda aynan shu rad etiladi: لا باستعراض كل ما هو متاح."] },
+      { id: "r8d", q: "ما وظيفة «بيد أن» في النص؟", o: ["تقديم مثال", "بيان السبب", "الانتقال إلى رأي مخالف", "تلخيص ما سبق"], a: 2, why: [
+        "Misol keyingi gapda keladi. Misol uchun على سبيل المثال ishlatiladi.",
+        "Sabab لأن yoki إذ bilan bildiriladi.",
+        "To‘g‘ri. بيد أن = غير أن = لكن: «biroq». C1 matnlarida asosiy fikr ko‘pincha shundan keyin keladi.",
+        "Xulosa uchun خلاصة القول yoki وهكذا ishlatiladi."] }
+    ]
+  },
+  {
+    id: "r9", type: "read", level: "C1", title: "Eski bozorni ta’mirlash",
+    text: "حِينَ تُرَمَّمُ الأَسْوَاقُ القَدِيمَةُ، يَنْشَأُ سُؤَالٌ يَتَجَاوَزُ الحِجَارَةَ وَالسُّقُوفَ: لِمَنْ نُرَمِّمُهَا؟ فَإِذَا كَانَ الهَدَفُ جَذْبَ السُّيَّاحِ وَحْدَهُمْ، فَإِنَّنَا نُخَاطِرُ بِتَحْوِيلِ المَكَانِ إِلَى مَتْحَفٍ بِلَا رُوحٍ، يَرْحَلُ عَنْهُ الحِرَفِيُّونَ بِسَبَبِ ارْتِفَاعِ الإِيجَارِ. أَمَّا إِذَا رُوعِيَتْ مَصَالِحُ السُّكَّانِ مُنْذُ البِدَايَةِ، فَإِنَّ التَّرْمِيمَ يُعِيدُ الحَيَاةَ إِلَى السُّوقِ مِنْ غَيْرِ أَنْ يَسْلُبَهُ هُوِيَّتَهُ. وَلَا تَعَارُضَ بَيْنَ الأَمْرَيْنِ بِالضَّرُورَةِ، فَالسَّائِحُ نَفْسُهُ يَبْحَثُ فِي الغَالِبِ عَنْ مَكَانٍ يَعِيشُ فِيهِ النَّاسُ، لَا عَنْ وَاجِهَةٍ جَمِيلَةٍ خَالِيَةٍ مِنْهُمْ.",
+    gloss: {
+      "ترمم": ["ta’mirlanadi", "ر م م"], "يتجاوز": ["chegarasidan chiqadi", "ج و ز"], "نخاطر": ["tavakkal qilamiz, xavfga qo‘yamiz", "خ ط ر"], "الحرفيون": ["hunarmandlar", "ح ر ف"],
+      "الإيجار": ["ijara haqi", "أ ج ر"], "روعيت": ["hisobga olinsa", "ر ع ي"], "يسلبه": ["undan tortib oladi", "س ل ب"], "هويته": ["uning o‘ziga xosligi", "ه و ي"], "واجهة": ["old ko‘rinish, fasad", "و ج ه"]
+    },
+    questions: [
+      { id: "r9a", q: "ما الخطر الذي يحذر منه الكاتب؟", o: ["انهيار المباني القديمة", "قلة عدد السياح", "ارتفاع ثمن الحجارة", "خلو السوق من أهله وحرفييه"], a: 3, why: [
+        "Binolar qulashi haqida gap yo‘q.",
+        "Sayyohlar kamligi emas, faqat ularni o‘ylash xavfli deyilgan.",
+        "Ijara haqi (الإيجار) oshadi, tosh narxi emas.",
+        "To‘g‘ri. يرحل عنه الحرفيون — «hunarmandlar undan ketadi»: bino qoladi, hayot yo‘qoladi."] },
+      { id: "r9b", q: "كيف يرى الكاتب العلاقة بين السياحة ومصالح السكان؟", o: ["متعارضتان دائمًا", "يمكن الجمع بينهما", "السياحة أهم من السكان", "لا يذكر رأيه فيها"], a: 1, why: [
+        "Matn aynan shuni inkor qiladi: ولا تعارض ... بالضرورة.",
+        "To‘g‘ri. لا تعارض بين الأمرين بالضرورة — «ikkisi bir-biriga albatta zid emas».",
+        "Muallif aholi manfaatini boshidanoq hisobga olishni aytadi.",
+        "Fikri ochiq: oxirgi gapda dalil ham keltirgan."] },
+      { id: "r9c", q: "ما المقصود بعبارة «متحف بلا روح»؟", o: ["مكان جميل لا حياة فيه", "متحف لا يزوره أحد", "مبنى يحتاج إلى ترميم", "سوق يبيع أشياء قديمة"], a: 0, why: [
+        "To‘g‘ri. Bu istiora: tashqi ko‘rinishi bor, lekin unda yashaydigan va ishlaydigan odam yo‘q.",
+        "Sayyohlar kelishi mumkin, gap ular haqida emas.",
+        "Bino allaqachon ta’mirlangan bo‘ladi.",
+        "Eski buyum savdosi haqida gap yo‘q."] },
+      { id: "r9d", q: "«يرى الكاتب أن ترميم الأسواق القديمة خطأ في كل الأحوال.»", o: ["صحيح", "خطأ", "غير مذكور"], a: 1, why: [
+        "في كل الأحوال («har qanday holatda») juda keskin. Muallif shart qo‘yadi, butunlay rad etmaydi.",
+        "To‘g‘ri. Aholi hisobga olinsa, ta’mirlash bozorga hayotni qaytaradi: يعيد الحياة إلى السوق.",
+        "Muallif fikrini ochiq aytgan, demak ma’lumot bor."] }
+    ]
+  },
+  {
+    id: "l3", type: "listen", level: "B1", title: "Laylodan ovozli xabar",
+    text: "مَرْحَبًا يَا سَارَة، أَنَا لَيْلَى. كُنَّا قَدِ اتَّفَقْنَا عَلَى أَنْ نَلْتَقِيَ يَوْمَ الثُّلَاثَاءِ أَمَامَ السِّينِمَا، لَكِنَّ عِنْدِي مَوْعِدًا عِنْدَ طَبِيبِ الأَسْنَانِ فِي ذَلِكَ اليَوْمِ. هَلْ يُنَاسِبُكِ يَوْمُ الأَرْبِعَاءِ فِي الوَقْتِ نَفْسِهِ؟ إِذَا وَافَقْتِ، فَسَأَشْتَرِي التَّذَاكِرَ اللَّيْلَةَ. اِتَّصِلِي بِي قَبْلَ التَّاسِعَةِ مِنْ فَضْلِكِ.",
+    gloss: { "اتفقنا": ["kelishdik", "و ف ق"], "موعدا": ["belgilangan qabul", "و ع د"], "يناسبك": ["senga to‘g‘ri keladi", "ن س ب"], "وافقت": ["rozi bo‘lsang", "و ف ق"], "اتصلي": ["qo‘ng‘iroq qil", "و ص ل"] },
+    questions: [
+      { id: "l3a", q: "لماذا تريد ليلى تغيير الموعد؟", o: ["لأن السينما مغلقة", "لأن عندها موعدًا عند الطبيب", "لأن التذاكر نفدت", "لأنها مسافرة"], a: 1, why: [
+        "Kinoteatr yopiqligi aytilmagan.",
+        "To‘g‘ri. لكن dan keyin sabab keladi: عندي موعدًا عند طبيب الأسنان — tish shifokoriga yozilgan.",
+        "Chiptalarni u hali olmagan, bugun kechqurun oladi.",
+        "Safar haqida gap yo‘q."] },
+      { id: "l3b", q: "ما اليوم الجديد الذي تقترحه ليلى؟", o: ["الاثنين", "الثلاثاء", "الأربعاء", "الخميس"], a: 2, why: [
+        "Dushanba tilga olinmagan.",
+        "Bu eski kelishuv: كنا قد اتفقنا — «kelishgan edik».",
+        "To‘g‘ri. هل يناسبك يوم الأربعاء — «chorshanba senga to‘g‘ri keladimi?»",
+        "Payshanba aytilmagan. Kun nomlari o‘xshash eshitiladi: الثلاثاء, الأربعاء ni mashq qiling."] },
+      { id: "l3c", q: "ماذا تطلب ليلى من سارة؟", o: ["أن تتصل بها قبل التاسعة", "أن تشتري التذاكر", "أن تذهب معها إلى الطبيب", "أن تنتظرها أمام البيت"], a: 0, why: [
+        "To‘g‘ri. اتصلي بي — ayolga qaratilgan buyruq: «menga qo‘ng‘iroq qil».",
+        "Chiptani Laylo o‘zi oladi: سأشتري.",
+        "Shifokorga birga borish so‘ralmagan.",
+        "Uchrashuv joyi — kinoteatr oldi, uy emas."] }
+    ]
+  },
+  {
+    id: "l4", type: "listen", level: "B1", title: "Ob-havo",
+    text: "نَشْرَةُ الطَّقْسِ: يَكُونُ الجَوُّ غَدًا مُشْمِسًا فِي الصَّبَاحِ، ثُمَّ تَظْهَرُ الغُيُومُ بَعْدَ الظُّهْرِ، وَيَسْقُطُ المَطَرُ فِي المَسَاءِ عَلَى المَنَاطِقِ الجَبَلِيَّةِ. دَرَجَةُ الحَرَارَةِ نَهَارًا خَمْسَ عَشْرَةَ دَرَجَةً، وَتَنْخَفِضُ لَيْلًا إِلَى خَمْسِ دَرَجَاتٍ. نَنْصَحُ المُسَافِرِينَ إِلَى الجِبَالِ بِالِانْطِلَاقِ صَبَاحًا.",
+    gloss: { "الغيوم": ["bulutlar", "غ ي م"], "الجبلية": ["tog‘li", "ج ب ل"], "وتنخفض": ["va pasayadi", "خ ف ض"], "ننصح": ["maslahat beramiz", "ن ص ح"], "بالانطلاق": ["yo‘lga chiqishni", "ط ل ق"] },
+    questions: [
+      { id: "l4a", q: "أين يسقط المطر غدًا؟", o: ["في كل المدن", "على الساحل", "لن يسقط المطر", "في المناطق الجبلية"], a: 3, why: [
+        "Butun mamlakat aytilmagan, faqat bitta hudud.",
+        "الساحل — «sohil». Matnda bu so‘z yo‘q.",
+        "Ertalab quyoshli, ammo kechqurun yomg‘ir yog‘adi.",
+        "To‘g‘ri. على المناطق الجبلية — «tog‘li hududlarda». جبل — tog‘."] },
+      { id: "l4b", q: "كم تكون درجة الحرارة ليلًا؟", o: ["خمس درجات", "خمس عشرة درجة", "خمسين درجة", "عشر درجات"], a: 0, why: [
+        "To‘g‘ri. تنخفض ليلًا إلى خمس درجات — «kechasi 5 darajagacha pasayadi».",
+        "15 daraja — kunduzgi harorat (نهارًا).",
+        "خمس (5) va خمسين (50) ni ajratib eshiting.",
+        "10 matnda aytilmagan."] },
+      { id: "l4c", q: "لماذا يُنصح بالسفر إلى الجبال صباحًا؟", o: ["لأن الحافلات قليلة مساءً", "لأن الصباح أبرد", "لأن الجو يكون مشمسًا قبل المطر", "لأن الطرق مزدحمة ليلًا"], a: 2, why: [
+        "Avtobuslar haqida gap yo‘q.",
+        "Sovuqroq vaqt — kecha, va bu sabab ham emas.",
+        "To‘g‘ri. Sabab ochiq aytilmagan, uni xulosa qilish kerak: ertalab quyosh, kechqurun tog‘da yomg‘ir.",
+        "Yo‘l tirbandligi aytilmagan."] }
+    ]
+  },
+  {
+    id: "l5", type: "listen", level: "B2", title: "To‘rt til o‘rgangan odam",
+    text: "كَثِيرًا مَا يَسْأَلُنِي النَّاسُ كَيْفَ تَعَلَّمْتُ أَرْبَعَ لُغَاتٍ. الحَقِيقَةُ أَنَّنِي لَسْتُ مَوْهُوبًا، فَقَدْ رَسَبْتُ فِي أَوَّلِ امْتِحَانٍ لِي فِي اللُّغَةِ الإِنْجِلِيزِيَّةِ. مَا غَيَّرَ الأَمْرَ هُوَ أَنَّنِي تَوَقَّفْتُ عَنِ الخَوْفِ مِنَ الخَطَأِ، وَبَدَأْتُ أَتَكَلَّمُ كُلَّ يَوْمٍ وَلَوْ خَمْسَ دَقَائِقَ. أَنْصَحُ كُلَّ مُتَعَلِّمٍ بِأَنْ يُسَجِّلَ صَوْتَهُ ثُمَّ يَسْتَمِعَ إِلَيْهِ بَعْدَ شَهْرٍ، فَسَيُدْهِشُهُ الفَرْقُ.",
+    gloss: { "موهوبا": ["iqtidorli", "و ه ب"], "رسبت": ["yiqildim (imtihondan)", "ر س ب"], "توقفت": ["to‘xtatdim", "و ق ف"], "يسجل": ["yozib oladi", "س ج ل"], "فسيدهشه": ["uni hayratga soladi", "د ه ش"] },
+    questions: [
+      { id: "l5a", q: "ما الذي ساعد المتحدث على التعلم؟", o: ["موهبته الكبيرة", "السفر إلى الخارج", "كثرة الامتحانات", "أنه لم يعد يخاف من الخطأ"], a: 3, why: [
+        "لست موهوبًا — «iqtidorli emasman». Inkorni o‘tkazib yubormang.",
+        "Chet elga borish aytilmagan.",
+        "Imtihon faqat yiqilgani misolida keltirilgan.",
+        "To‘g‘ri. توقفت عن الخوف من الخطأ = لم يعد يخاف: «xatodan qo‘rqmay qo‘ydi»."] },
+      { id: "l5b", q: "ماذا حدث في أول امتحان له في الإنجليزية؟", o: ["نجح بدرجة عالية", "لم ينجح فيه", "لم يحضره", "لا يتذكر النتيجة"], a: 1, why: [
+        "رسب — نجح ning teskarisi.",
+        "To‘g‘ri. رسبت في أول امتحان — «birinchi imtihondan yiqildim».",
+        "Imtihonga kirgan, lekin o‘ta olmagan.",
+        "Natijani aniq aytadi."] },
+      { id: "l5c", q: "بم ينصح المتعلمين؟", o: ["بتسجيل أصواتهم والاستماع إليها لاحقًا", "بالدراسة خمس ساعات كل يوم", "بتعلم أربع لغات معًا", "بحفظ القواعد أولًا"], a: 0, why: [
+        "To‘g‘ri. يسجل صوته ثم يستمع إليه بعد شهر — ovozini yozib, bir oydan keyin eshitadi. Buni «Gapirish» bo‘limida sinab ko‘ring.",
+        "خمس دقائق — besh daqiqa, soat emas.",
+        "To‘rt til — uning tajribasi, maslahati emas.",
+        "Qoidalarni yodlash haqida gap yo‘q."] }
+    ]
+  },
+  {
+    id: "l6", type: "listen", level: "C1", title: "Vaqt yetishmasligi haqida",
+    text: "يَشْكُو كَثِيرُونَ مِنْ ضِيقِ الوَقْتِ، غَيْرَ أَنَّ المُشْكِلَةَ فِي رَأْيِي لَيْسَتْ فِي عَدَدِ السَّاعَاتِ، بَلْ فِي تَشَتُّتِ الِانْتِبَاهِ. فَنَحْنُ نَنْتَقِلُ مِنْ رِسَالَةٍ إِلَى أُخْرَى، وَنَظُنُّ أَنَّنَا نُنْجِزُ أَعْمَالًا كَثِيرَةً فِي وَقْتٍ وَاحِدٍ، وَالحَالُ أَنَّنَا نَبْدَأُ كُلَّ شَيْءٍ وَلَا نُتِمُّ شَيْئًا. لَا أَدْعُو إِلَى التَّخَلِّي عَنِ الهَاتِفِ، فَهَذَا غَيْرُ وَاقِعِيٍّ، وَلَكِنْ مَاذَا لَوْ خَصَّصْنَا سَاعَةً وَاحِدَةً فِي اليَوْمِ لِعَمَلٍ وَاحِدٍ لَا يُقَاطِعُنَا فِيهِ أَحَدٌ؟",
+    gloss: { "تشتت": ["tarqalib ketish", "ش ت ت"], "الانتباه": ["diqqat", "ن ب ه"], "ننجز": ["bajaramiz", "ن ج ز"], "نتم": ["oxiriga yetkazamiz", "ت م م"], "التخلي": ["voz kechish", "خ ل و"], "خصصنا": ["ajratsak", "خ ص ص"], "يقاطعنا": ["bizni bo‘ladi, xalaqit beradi", "ق ط ع"] },
+    questions: [
+      { id: "l6a", q: "ما سبب المشكلة في رأي المتحدث؟", o: ["قلة ساعات اليوم", "كثرة الأعمال المنزلية", "تشتت الانتباه", "سوء استخدام المال"], a: 2, why: [
+        "Buni ko‘pchilik aytadi, ammo so‘zlovchi rad etadi: ليست في عدد الساعات.",
+        "Uy ishlari tilga olinmagan.",
+        "To‘g‘ri. ليست في ... بل في ... — «...da emas, balki ...da». Javob بل dan keyin keladi.",
+        "Pul haqida gap yo‘q."] },
+      { id: "l6b", q: "ما موقف المتحدث من الهاتف؟", o: ["يدعو إلى تركه نهائيًا", "يرى أن تركه تمامًا غير واقعي", "لا يراه سببًا للتشتت", "يراه ضروريًا للنجاح"], a: 1, why: [
+        "لا أدعو إلى التخلي عن الهاتف — «telefondan voz kechishga chaqirmayman».",
+        "To‘g‘ri. فهذا غير واقعي — «bu real emas». U o‘rtacha yechim taklif qiladi.",
+        "Xabardan xabarga o‘tishni chalg‘ish misoli qilib keltiradi.",
+        "Telefon muvaffaqiyat uchun zarur degan fikr yo‘q."] },
+      { id: "l6c", q: "ماذا يقترح المتحدث؟", o: ["ساعة يومية لعمل واحد بلا مقاطعة", "إنجاز عدة أعمال في وقت واحد", "الرد على الرسائل ليلًا", "العمل ساعات أطول"], a: 0, why: [
+        "To‘g‘ri. ماذا لو («...sak-chi?») — bu savol emas, taklif: kuniga bir soat bitta ishga.",
+        "Aynan shu odatni tanqid qiladi: hammasini boshlaymiz, hech birini tugatmaymiz.",
+        "Kechqurun javob yozish aytilmagan.",
+        "Muammo soatlar sonida emasligini boshida aytgan."] }
+    ]
   }
 ];
 
-const GRAMMAR = {
-  id: "g", type: "grammar", title: "Grammatika", questions: [
+const GRAMMAR = [
+  { id: "gi1", type: "grammar", theme: "islom", title: "Fe’l qoidalari", questions: [
+    { id: "gi1a", rule: "Majhul nisbat", q: "______ الإمام البخاري في بخارى.", o: ["وَلَدَ", "وُلِدَ", "يُولَدُ", "مَوْلِدُ"], a: 1, why: [
+      "وَلَدَ — «tug‘di». Bu yerda «tug‘ildi» kerak.",
+      "To‘g‘ri. O‘tgan zamon majhuli فُعِلَ qolipida: وُلِدَ — «tug‘ildi», كُتِبَ — «yozildi», أُرْسِلَ — «yuborildi».",
+      "Muzori’ majhuli: «tug‘iladi». Voqea esa o‘tmishda bo‘lgan.",
+      "مولد — ot: «tug‘ilgan joy yoki vaqt». Bu yerda fe’l kerak."] },
+    { id: "gi1b", rule: "Ikkilikda fe’l", q: "الصحابيان ______ إلى الحبشة.", o: ["هاجر", "هاجروا", "هاجرتا", "هاجرا"], a: 3, why: [
+      "Birlik. Ega oldin kelgani uchun fe’l u bilan sonda ham moslashadi.",
+      "Ko‘plik, ya’ni uch va undan ortiq kishi uchun.",
+      "Muannas ikkilik uchun: الصحابيتان هاجرتا.",
+      "To‘g‘ri. ان — ikkilik belgisi, fe’l ham alif oladi: الصحابيان هاجرا."] },
+    { id: "gi1c", rule: "إنْ bilan shart gap", q: "إِنْ ______ فِي طَلَبِ العِلْمِ تَنْجَحْ.", o: ["تَجْتَهِدْ", "تَجْتَهِدُ", "تَجْتَهِدَ", "مُجْتَهِدٌ"], a: 0, why: [
+      "To‘g‘ri. إنْ ikki muzori’ni jazm qiladi: shart (تجتهدْ) va javob (تنجحْ). Ikkalasida ham sukun.",
+      "Damma oddiy darak gapda bo‘ladi. إنْ esa jazm qiladi.",
+      "Fatha أنْ, لنْ, لِـ dan keyin keladi. إنْ (agar) va أنْ ni adashtirmang.",
+      "إنْ dan keyin fe’l kerak, sifat emas."] },
+    { id: "gi1d", rule: "ما زال va uning xabari", q: "مَا زَالَ المَسْجِدُ ______ لِلنَّاسِ.", o: ["مَفْتُوحٌ", "مَفْتُوحٍ", "مَفْتُوحًا", "المَفْتُوحُ"], a: 2, why: [
+      "ما زال bo‘lmasa, raf bo‘lardi: المسجدُ مفتوحٌ.",
+      "Jar uchun predlog yoki izofa kerak.",
+      "To‘g‘ri. ما زال («hali ham») كان kabi ishlaydi: xabari nasb holatida.",
+      "Xabar bu yerda noaniq va nasb holatida bo‘lishi kerak."] },
+    { id: "gi1e", rule: "لِـ bilan maqsad", q: "سافر بعض الصحابة ______ الناس القرآن.", o: ["لِيُعَلِّمُونَ", "لِيُعَلِّمُوا", "لِيُعَلِّمَ", "لِتُعَلِّمَ"], a: 1, why: [
+      "لِـ fe’lni nasb qiladi, oxiridagi ن tushishi kerak.",
+      "To‘g‘ri. «O‘rgatish uchun»: لِـ dan keyin يعلّمون dagi ن tushadi — ليعلّموا.",
+      "Birlik. Ega — ko‘pchilik: بعض الصحابة oldin kelgan, fe’l ko‘plikda bo‘ladi.",
+      "«Sen» yoki «u (ayol)» shakli, egaga mos emas."] },
+    { id: "gi1f", rule: "Buyruq fe’li, muannas", q: "يا فاطمة، ______ القصة بصوت واضح.", o: ["اِقْرَأْ", "تَقْرَئِينَ", "اِقْرَؤُوا", "اِقْرَئِي"], a: 3, why: [
+      "Erkak kishiga: يا أحمد، اقرأ.",
+      "Bu darak: «o‘qiyapsan». Murojaatdan keyin buyruq kerak.",
+      "Ko‘pchilikka: يا طلاب، اقرؤوا.",
+      "To‘g‘ri. Ayol kishiga buyruqda ي qo‘shiladi: اقرئي، اكتبي، اسمعي."] },
+    { id: "gi1g", rule: "Fe’l va predlog", q: "دعا مصعب أهل المدينة ______ الإسلام.", o: ["إلى", "عن", "على", "من"], a: 0, why: [
+      "To‘g‘ri. دعا ... إلى — «...ga chaqirdi». Fe’lni predlogi bilan birga yodlang.",
+      "عن — «...dan, ... haqida». دعا bilan bu ma’noda kelmaydi.",
+      "دعا على — «duoibad qildi». Predlog ma’noni butunlay o‘zgartiradi!",
+      "من — «...dan». Yo‘nalish uchun إلى kerak."] },
+    { id: "gi1h", rule: "Masdar", q: "بدأ المسلمون ______ الخندق.", o: ["حَفَرُوا", "حَافِرٌ", "حَفْرَ", "مَحْفُورٌ"], a: 2, why: [
+      "Ikki o‘tgan zamon fe’li bunday ketma-ket kelmaydi. بدأ dan keyin masdar yoki muzori’ keladi: بدؤوا يحفرون.",
+      "حافر — «qazuvchi». Ma’no chiqmaydi.",
+      "To‘g‘ri. Masdar ish nomini bildiradi: حَفْر — «qazish». بدأ ning to‘ldiruvchisi, shuning uchun fatha.",
+      "محفور — «qazilgan»."] },
+    { id: "gi1i", rule: "لا bilan taqiq", q: "يَا أَخِي، لَا ______ خَبَرًا قَبْلَ أَنْ تَتَحَقَّقَ مِنْهُ! (نهي)", o: ["نَشَرْتَ", "تَنْشُرْ", "اُنْشُرْ", "تَنْشُرَ"], a: 1, why: [
+      "O‘tgan zamon taqiqni bildirmaydi.",
+      "To‘g‘ri. نهي — taqiq. لا + jazmli muzori’: لا تنشرْ — «tarqatma».",
+      "Buyruq fe’li oldiga لا qo‘yilmaydi.",
+      "Fatha أن, لن, لِـ dan keyin keladi. Taqiqda sukun bo‘ladi."] },
+    { id: "gi1j", rule: "لن bilan kelasi zamon inkori", q: "قال الطالب: لَنْ ______ صلاة الفجر بعد اليوم.", o: ["أَتْرُكُ", "أَتْرُكْ", "تَرَكْتُ", "أَتْرُكَ"], a: 3, why: [
+      "Damma لا bilan bo‘ladi: لا أتركُ. لن esa nasb qiladi.",
+      "Sukun لم bilan: لم أتركْ — «tark etmadim».",
+      "لن dan keyin faqat muzori’ keladi.",
+      "To‘g‘ri. لن + fathali muzori’ — kelajakdagi qat’iy inkor: «hech qachon tark etmayman»."] }
+  ] },
+  { id: "gi2", type: "grammar", theme: "islom", title: "Ot va son qoidalari", questions: [
+    { id: "gi2a", rule: "11–19 sonlari", q: "ألف البخاري كتابه في نحو ______ سنة.", o: ["سِتَّةَ عَشَرَ", "سِتَّةَ عَشْرَةَ", "سِتَّ عَشْرَةَ", "سِتَّ عَشَرَ"], a: 2, why: [
+      "Bu muzakkar ot bilan: ستة عشر يومًا. سنة esa muannas.",
+      "Ikkala qismda ham ة bo‘lmaydi.",
+      "To‘g‘ri. 13–19 da birlik qismi teskari jinsda (ست), o‘nlik qismi ot bilan bir jinsda (عشرة) keladi.",
+      "عشر muannas ot bilan ة oladi: عشرة."] },
+    { id: "gi2b", rule: "Sondan keyingi ot", q: "في القرآن الكريم مئة وأربع عشرة ______ .", o: ["سُورَةً", "سُوَرٍ", "سُورَةٍ", "سُوَرًا"], a: 0, why: [
+      "To‘g‘ri. 11–99 dan keyin ot birlikda va nasb holatida keladi. Sonning oxirgi qismiga qarang: أربع عشرة.",
+      "Ko‘plik va jar 3–10 dan keyin: أربع سورٍ.",
+      "Birlik va jar 100 ning o‘zidan keyin: مئة سورةٍ. Bu yerda oxirgi qism — 14.",
+      "Nasb to‘g‘ri, lekin birlik kerak."] },
+    { id: "gi2c", rule: "Besh ism: أبو، أبا، أبي", q: "هاجر النبي ﷺ مع ______ بكر.", o: ["أبو", "أبي", "أبا", "أب"], a: 1, why: [
+      "أبو — raf holati, ega bo‘lganda: أسلم أبو بكر.",
+      "To‘g‘ri. مع dan keyin jar holati, bu ismda u ي bilan bildiriladi: أبي بكر.",
+      "أبا — nasb holati, to‘ldiruvchi bo‘lganda: اختار المسلمون أبا بكر.",
+      "Izofada bu ism uzun unli oladi: أبو، أبا، أبي."] },
+    { id: "gi2d", rule: "Qiyosiy daraja", q: "صَوْتُ هَذَا المُؤَذِّنِ ______ مِنْ صَوْتِي.", o: ["جَمِيلٌ", "الأَجْمَلُ", "جَمِيلَةٌ", "أَجْمَلُ"], a: 3, why: [
+      "Oddiy sifat. من bilan qiyoslashda أفعل qolipi kerak.",
+      "ال bilan «eng chiroyli» bo‘ladi va undan keyin من kelmaydi.",
+      "صوت muzakkar, bundan tashqari qiyos shakli kerak.",
+      "To‘g‘ri. أَفْعَلُ مِنْ — «...dan ko‘ra ...roq»: أجمل من، أكبر من، أعقل من."] },
+    { id: "gi2e", rule: "Ikkilik, nasb holati", q: "صَلَّى المُسَافِرُ ______ .", o: ["رَكْعَتَانِ", "رَكْعَتَيْنِ", "رَكْعَتَا", "رَكْعَتَيْ"], a: 1, why: [
+      "ان — raf holati (ega). Bu yerda to‘ldiruvchi.",
+      "To‘g‘ri. Ikkilik nasb va jar holatida ـَيْنِ oladi: صلّى ركعتين.",
+      "ن faqat izofada tushadi, bu yerda izofa yo‘q.",
+      "Bu izofadagi shakl: ركعتي الفجر — «bomdodning ikki rakati»."] },
+    { id: "gi2f", rule: "ون va ين ko‘pligi", q: "شكر الناس ______ على صبرهم.", o: ["المُعَلِّمُونَ", "مُعَلِّمُو", "المُعَلِّمِينَ", "مُعَلِّمُونَ"], a: 2, why: [
+      "ون — raf. Shukr qilgan الناس, muallimlar esa to‘ldiruvchi.",
+      "ن izofada tushadi: معلمو المدرسة. Bu yerda izofa yo‘q.",
+      "To‘g‘ri. To‘ldiruvchi nasb holatida: المعلمين.",
+      "Ham raf holati, ham noaniq."] },
+    { id: "gi2g", rule: "Tanvin olmaydigan otlar", q: "صَلَّيْتُ فِي ______ كَثِيرَةٍ.", o: ["مَسَاجِدَ", "مَسَاجِدٍ", "مَسَاجِدُ", "مَسَاجِدٌ"], a: 0, why: [
+      "To‘g‘ri. مفاعل qolipidagi ko‘plik tanvin olmaydi, noaniq holatda jarda ham fatha bo‘ladi: في مساجدَ، في مدارسَ.",
+      "Bu qolip tanvin olmaydi. ال bilan esa kasra qaytadi: في المساجدِ.",
+      "Damma raf uchun, في dan keyin emas.",
+      "Raf ham, tanvin ham to‘g‘ri kelmaydi."] },
+    { id: "gi2h", rule: "Ishora olmoshi", q: "______ الصحابة هاجروا إلى الحبشة.", o: ["هذا", "هذه", "ذلك", "هؤلاء"], a: 3, why: [
+      "هذا — muzakkar birlik: هذا الصحابي.",
+      "هذه jonsiz ko‘plik bilan keladi: هذه الكتب. Bu yerda esa insonlar.",
+      "ذلك — muzakkar birlik, uzoqdagi.",
+      "To‘g‘ri. Insonlar ko‘pligi uchun هؤلاء, fe’l ham ko‘plikda: هاجروا."] },
+    { id: "gi2i", rule: "Sifat moslashuvi", q: "قَرَأْتُ السِّيرَةَ ______ .", o: ["نَبَوِيَّةً", "النَّبَوِيَّةَ", "النَّبَوِيَّ", "النَّبَوِيَّةُ"], a: 1, why: [
+      "السيرة aniq holatda, sifat ham ال olishi kerak.",
+      "To‘g‘ri. Sifat otga to‘rt jihatda mos: jins, son, aniqlik va holat. السيرةَ النبويةَ.",
+      "السيرة — muannas, sifatda ham ة kerak.",
+      "Ot nasb holatida, sifat ham fatha olishi kerak."] },
+    { id: "gi2j", rule: "رغم va لأن farqi", q: "اشتهر ابن عباس بالعلم ______ صغر سنه.", o: ["لأن", "لذلك", "رغم", "لكن"], a: 2, why: [
+      "Yoshlik ilmga sabab emas. لأن dan keyin to‘liq gap ham kerak bo‘lardi.",
+      "لذلك dan keyin natija keladi, bu yerda esa qarama-qarshi holat.",
+      "To‘g‘ri. رغم + ot — «...ga qaramay»: رغم صغر سنه — «yosh bo‘lishiga qaramay».",
+      "لكن dan keyin to‘liq gap keladi: لكنه كان صغيرًا."] }
+  ] },
+  { id: "g", type: "grammar", title: "10 ta asosiy qoida", questions: [
     { id: "g1", rule: "3–10 sonlari", q: "في الصف ______ طالبات.", o: ["خمسة", "خمس", "الخمسة", "خامس"], a: 1, why: [
       "طالبات — muannas, xuddi shu sababli ة kerak emas. 3–10 sonlari sanalgan otga teskari jinsda keladi.",
       "To‘g‘ri. Ot muannas (طالبة), son esa ة siz: خمس طالبات. Erkaklar bilan aksincha: خمسة طلاب.",
@@ -170,11 +862,54 @@ const GRAMMAR = {
       "لأن dan keyin sabab keladi, bu yerda esa natija turibdi. Undan keyin ism yoki olmosh ham kerak bo‘lardi.",
       "To‘g‘ri. لذلك — «shuning uchun»: birinchi qism sabab, ikkinchisi natija. Insho yozishda juda kerak bo‘ladi.",
       "بالرغم من («...ga qaramay») dan keyin ot keladi, fe’l emas."] }
-  ]
-};
+  ] }
+];
 
 // kind: "same" = familiar from Uzbek, "false" = looks familiar but means something else
 const WORDS = [
+  // Islom va sahobalar
+  { ar: "صَحَابِيٌّ", uz: "sahoba", root: "ص ح ب", ex: "بِلَالٌ صَحَابِيٌّ جَلِيلٌ.", exuz: "Bilol — ulug‘ sahoba.", kind: "same", note: "Ko‘pligi: صَحَابَة. O‘zbekchada shu ko‘plik shakli birlik bo‘lib qolgan" },
+  { ar: "نِيَّةٌ", uz: "niyat", root: "ن و ي", ex: "إِنَّمَا الأَعْمَالُ بِالنِّيَّاتِ.", exuz: "Amallar niyatlarga ko‘radir. (Buxoriy, Muslim)", kind: "same", note: "O‘zbekcha «niyat» bilan bir xil" },
+  { ar: "رِسَالَةٌ", uz: "xat, xabar; payg‘ambarlik vazifasi", root: "ر س ل", ex: "كَتَبَ زَيْدٌ رَسَائِلَ النَّبِيِّ ﷺ.", exuz: "Zayd Nabiy ﷺ ning xatlarini yozgan.", kind: "false", note: "O‘zbekcha «risola» — kitobcha. Arabchada esa avvalo «xat»" },
+  { ar: "أَمَانَةٌ", uz: "omonat, omonatdorlik", root: "أ م ن", ex: "عُرِفَ التَّاجِرُ بِالأَمَانَةِ.", exuz: "Savdogar omonatdorligi bilan tanilgan.", kind: "same", note: "«Iymon», «amin», «omon» bilan ildizi bir" },
+  { ar: "صِدْقٌ", uz: "rostgo‘ylik", root: "ص د ق", ex: "الصِّدْقُ أَسَاسُ الثِّقَةِ.", exuz: "Rostgo‘ylik — ishonch asosi.", kind: "same", note: "«Sodiq», «sadoqat», «Siddiq» shu ildizdan" },
+  { ar: "هَاجَرَ", uz: "hijrat qildi, ko‘chib ketdi", root: "ه ج ر", ex: "هَاجَرَ المُسْلِمُونَ إِلَى المَدِينَةِ.", exuz: "Musulmonlar Madinaga hijrat qildilar.", kind: "same", note: "Bugungi matnlarda «muhojirlikka ketdi» ma’nosida ham keladi" },
+  { ar: "غَرِيبٌ", uz: "begona; g‘alati", root: "غ ر ب", ex: "سَاعَدَ الصَّحَابِيُّ رَجُلًا غَرِيبًا.", exuz: "Sahoba begona odamga yordam berdi.", kind: "false", note: "«G‘arib» (bechora) emas. Bechora, kambag‘al — فَقِير، مِسْكِين" },
+  { ar: "صَبْرٌ", uz: "sabr", root: "ص ب ر", ex: "تَعَلَّمْتُ الصَّبْرَ مِنْ قِصَّةِ بِلَالٍ.", exuz: "Bilol qissasidan sabrni o‘rgandim.", kind: "same", note: "O‘zbekcha «sabr» bilan bir xil" },
+  { ar: "أَسْلَمَ", uz: "Islomni qabul qildi", root: "س ل م", ex: "أَسْلَمَ أَبُو بَكْرٍ فِي أَوَّلِ الدَّعْوَةِ.", exuz: "Abu Bakr da’vatning boshida Islomni qabul qildi.", kind: "same", note: "«Islom», «muslim», «salom» shu ildizdan" },
+  { ar: "دَعْوَةٌ", uz: "da’vat; taklif", root: "د ع و", ex: "وَصَلَتْنِي دَعْوَةٌ إِلَى الإِفْطَارِ.", exuz: "Menga iftorga taklif keldi.", kind: "same", note: "Kundalik tilda «taklifnoma» ma’nosida ko‘p keladi" },
+  { ar: "اِسْتَشَارَ", uz: "maslahat so‘radi", root: "ش و ر", ex: "اِسْتَشَارَ عُمَرُ أَصْحَابَهُ.", exuz: "Umar o‘z hamrohlaridan maslahat so‘radi.", note: "مَشُورَة — maslahat, مُسْتَشَار — maslahatchi" },
+  { ar: "أَنْفَقَ", uz: "sarfladi, xarj qildi", root: "ن ف ق", ex: "أَنْفَقَ مَالَهُ فِي مُسَاعَدَةِ الفُقَرَاءِ.", exuz: "Molini kambag‘allarga yordamga sarfladi.", kind: "same", note: "«Nafaqa» shu ildizdan" },
+  { ar: "حَدِيثٌ", uz: "hadis; suhbat; zamonaviy", root: "ح د ث", ex: "هَذَا حَدِيثٌ صَحِيحٌ.", exuz: "Bu — sahih hadis.", kind: "false", note: "Uch ma’nosi bor: بَيْتٌ حَدِيث — «zamonaviy uy». Gapga qarab ajrating" },
+  { ar: "خُلُقٌ", uz: "xulq", root: "خ ل ق", ex: "كَانَ أَحْسَنَ النَّاسِ خُلُقًا.", exuz: "U odamlarning eng go‘zal xulqlisi edi.", kind: "same", note: "Ko‘pligi أَخْلَاق — «axloq»" },
+  { ar: "رَحْمَةٌ", uz: "rahmat, rahm-shafqat", root: "ر ح م", ex: "الرَّحْمَةُ بِالصِّغَارِ وَاجِبَةٌ.", exuz: "Kichiklarga rahmdil bo‘lish shart.", kind: "false", note: "O‘zbekcha «rahmat» (tashakkur) emas! Tashakkur — شُكْرًا" },
+  { ar: "عَدْلٌ", uz: "adolat", root: "ع د ل", ex: "اِشْتَهَرَ عُمَرُ بِالعَدْلِ.", exuz: "Umar adolati bilan mashhur bo‘lgan.", kind: "same", note: "«Adolat», «odil», «e’tidol» bilan ildizi bir" },
+  { ar: "أَذَانٌ", uz: "azon", root: "أ ذ ن", ex: "سَمِعْنَا الأَذَانَ مِنَ المَسْجِدِ.", exuz: "Masjiddan azonni eshitdik.", kind: "same", note: "أُذُن — «quloq» ham shu ildizdan" },
+  { ar: "صَدَقَةٌ", uz: "sadaqa", root: "ص د ق", ex: "تَبَسُّمُكَ فِي وَجْهِ أَخِيكَ لَكَ صَدَقَةٌ.", exuz: "Birodaringga tabassuming sen uchun sadaqadir. (Termiziy)", kind: "same", note: "«Sidq» bilan bir ildizdan" },
+  { ar: "صَامَ", uz: "ro‘za tutdi", root: "ص و م", ex: "صَامَ الوَلَدُ أَوَّلَ يَوْمٍ مِنْ رَمَضَانَ.", exuz: "Bola Ramazonning birinchi kuni ro‘za tutdi.", note: "Oti صَوْم yoki صِيَام. «Ro‘za» esa forschadan kirgan" },
+  { ar: "صَلَّى", uz: "namoz o‘qidi", root: "ص ل و", ex: "صَلَّيْنَا العَصْرَ فِي المَسْجِدِ.", exuz: "Asrni masjidda o‘qidik.", note: "Oti صَلَاة. «Namoz» forscha so‘z" },
+  { ar: "وَعْدٌ", uz: "va’da", root: "و ع د", ex: "وَفَى بِوَعْدِهِ.", exuz: "U va’dasining ustidan chiqdi.", kind: "same", note: "مَوْعِد — «belgilangan vaqt» ham shu ildizdan" },
+  { ar: "جَارٌ", uz: "qo‘shni", root: "ج و ر", ex: "أَحْسِنْ إِلَى جَارِكَ.", exuz: "Qo‘shningga yaxshilik qil.", note: "Ko‘pligi: جِيرَان" },
+  { ar: "ضَيْفٌ", uz: "mehmon", root: "ض ي ف", ex: "أَكْرَمَ الضَّيْفَ بِالطَّعَامِ.", exuz: "Mehmonni taom bilan siyladi.", kind: "same", note: "«Ziyofat» shu ildizdan" },
+  { ar: "أَكْرَمَ", uz: "izzat-ikrom qildi, siyladi", root: "ك ر م", ex: "أَكْرَمَنَا أَهْلُ القَرْيَةِ.", exuz: "Qishloq ahli bizni siyladi.", kind: "same", note: "«Ikrom», «karam», «Karim» shu ildizdan" },
+  { ar: "عَفْوٌ", uz: "avf, kechirim", root: "ع ف و", ex: "العَفْوُ أَقْوَى مِنَ الِانْتِقَامِ.", exuz: "Kechirim qasosdan kuchliroq.", kind: "same", note: "عَفْوًا kundalik tilda: «arzimaydi» yoki «kechirasiz»" },
+  { ar: "سِيرَةٌ", uz: "siyrat, hayot yo‘li", root: "س ي ر", ex: "نَدْرُسُ السِّيرَةَ كُلَّ أُسْبُوعٍ.", exuz: "Har hafta siyrat o‘rganamiz.", kind: "same", note: "سِيرَةٌ ذَاتِيَّة — ishga kirish uchun «rezyume»" },
+  { ar: "رَوَى", uz: "rivoyat qildi, hikoya qildi", root: "ر و ي", ex: "رَوَى أَنَسٌ أَحَادِيثَ كَثِيرَةً.", exuz: "Anas ko‘p hadis rivoyat qilgan.", kind: "same", note: "«Roviy», «rivoyat» shu ildizdan. رِوَايَة bugun «roman» ham" },
+  { ar: "أُخُوَّةٌ", uz: "birodarlik", root: "أ خ و", ex: "الأُخُوَّةُ تُقَوِّي المُجْتَمَعَ.", exuz: "Birodarlik jamiyatni kuchaytiradi.", note: "أَخ — «aka-uka» dan" },
+  { ar: "قُدْوَةٌ", uz: "o‘rnak, namuna", root: "ق د و", ex: "المُعَلِّمُ قُدْوَةٌ لِطُلَّابِهِ.", exuz: "Muallim shogirdlariga o‘rnak.", note: "Yozish va gapirishda foydali so‘z" },
+  { ar: "تَوَاضُعٌ", uz: "kamtarlik", root: "و ض ع", ex: "زَادَهُ العِلْمُ تَوَاضُعًا.", exuz: "Ilm uning kamtarligini oshirdi.", kind: "same", note: "«Tavozu» shu so‘zning o‘zi" },
+  { ar: "شَجَاعَةٌ", uz: "jasorat", root: "ش ج ع", ex: "قَوْلُ الحَقِّ يَحْتَاجُ إِلَى شَجَاعَةٍ.", exuz: "Haqni aytish jasorat talab qiladi.", kind: "same", note: "«Shijoat» bilan bir so‘z" },
+  { ar: "حَفِظَ", uz: "yodladi; saqladi", root: "ح ف ظ", ex: "حَفِظَ الطِّفْلُ سُورَةً قَصِيرَةً.", exuz: "Bola qisqa bir sura yodladi.", kind: "same", note: "«Hofiz», «muhofaza» shu ildizdan" },
+  { ar: "طَلَبَ", uz: "so‘radi, talab qildi", root: "ط ل ب", ex: "سَافَرَ فِي طَلَبِ العِلْمِ.", exuz: "Ilm talabida safar qildi.", kind: "same", note: "«Talaba», «talab», «tolib» shu ildizdan" },
+  { ar: "عِيدٌ", uz: "hayit, bayram", root: "ع و د", ex: "زُرْنَا الأَقَارِبَ فِي العِيدِ.", exuz: "Hayitda qarindoshlarni ziyorat qildik.", note: "عَاد — «qaytdi» bilan ildizi bir: har yili qaytadi" },
+  { ar: "فَقِيرٌ", uz: "kambag‘al", root: "ف ق ر", ex: "وَزَّعُوا الطَّعَامَ عَلَى الفُقَرَاءِ.", exuz: "Taomni kambag‘allarga tarqatdilar.", kind: "same", note: "Ko‘pligi فُقَرَاء — «fuqaro»ning asli ham shu" },
+  { ar: "تَاجِرٌ", uz: "savdogar", root: "ت ج ر", ex: "كَانَتْ خَدِيجَةُ تَاجِرَةً نَاجِحَةً.", exuz: "Xadicha muvaffaqiyatli savdogar edi.", kind: "same", note: "«Tijorat» shu ildizdan" },
+  { ar: "أَصْبَحَ", uz: "...bo‘ldi, ...ga aylandi", root: "ص ب ح", ex: "أَصْبَحَ أَبُو بَكْرٍ خَلِيفَةً.", exuz: "Abu Bakr xalifa bo‘ldi.", note: "كان kabi xabarini nasb qiladi: خليفةً" },
+  { ar: "اِخْتَارَ", uz: "tanladi", root: "خ ي ر", ex: "اِخْتَارَ المُسْلِمُونَ خَلِيفَةً.", exuz: "Musulmonlar xalifa tanladilar.", kind: "same", note: "«Ixtiyor» bilan bir ildizdan" },
+  { ar: "شَارَكَ فِي", uz: "qatnashdi", root: "ش ر ك", ex: "شَارَكَ الجَمِيعُ فِي حَفْرِ الخَنْدَقِ.", exuz: "Hamma xandaq qazishda qatnashdi.", kind: "same", note: "«Ishtirok», «sherik» shu ildizdan. Predlogi — في" },
+  { ar: "تَحَقَّقَ مِنْ", uz: "tekshirdi, aniqlashtirdi", root: "ح ق ق", ex: "تَحَقَّقْ مِنَ الخَبَرِ قَبْلَ نَشْرِهِ.", exuz: "Xabarni tarqatishdan oldin tekshir.", kind: "same", note: "«Haqiqat», «tahqiq» shu ildizdan" },
+
+  // Umumiy so‘zlar
   { ar: "سَبَبٌ", uz: "sabab", root: "س ب ب", ex: "مَا سَبَبُ التَّأَخُّرِ؟", exuz: "Kechikishning sababi nima?", kind: "same", note: "O‘zbekcha «sabab» bilan bir xil" },
   { ar: "نَتِيجَةٌ", uz: "natija", root: "ن ت ج", ex: "ظَهَرَتْ نَتِيجَةُ الِامْتِحَانِ أَمْسِ.", exuz: "Imtihon natijasi kecha chiqdi.", kind: "same", note: "O‘zbekcha «natija» bilan bir xil" },
   { ar: "مَكْتَبٌ", uz: "idora, ish stoli", root: "ك ت ب", ex: "المُدِيرُ فِي مَكْتَبِهِ.", exuz: "Direktor o‘z idorasida.", kind: "false", note: "«Maktab» emas! Maktab arabcha مَدْرَسَة" },
@@ -205,34 +940,109 @@ const FAMILY = [
   ["مَكْتَبَةٌ", "kutubxona, kitob do‘koni", "Shu ildiz, joy ma’nosi. «Kutubxona»ning «kutub» qismi ham shundan: كُتُب — kitoblar.", "same"]
 ];
 
-const WRITING = {
-  mail: "قراءنا الأعزاء، نود إخباركم بأن قاعة المطالعة في مكتبة المدينة ستغلق مدة شهرين بسبب أعمال الترميم. وخلال هذه الفترة يمكنكم استعارة الكتب إلى المنزل، أو استخدام قاعة صغيرة في مدرسة قريبة. نرجو أن تكتبوا إلينا برأيكم في هذا التغيير، وبالحل الذي تفضلونه، وبأي اقتراح آخر يساعد القراء. مع أطيب التحيات، إدارة المكتبة",
-  tasks: [
-    { id: "w1", title: "Do‘stingizga xat", level: "B1", min: 40, max: 60, target: "50 so‘z atrofida",
-      ask: "Siz shu kutubxonaga borib turasiz. Do‘stingizga yozing: yangilikdan nimani his qildingiz va endi nima qilmoqchisiz?",
-      phrases: [["مرحبًا يا ...", "Salom, ..."], ["هل سمعت الخبر؟", "Yangilikni eshitdingmi?"], ["أنا حزين لأن ...", "Xafaman, chunki ..."], ["أفكر في أن ...", "...ni o‘ylayapman"], ["إلى اللقاء", "Ko‘rishguncha"]],
-      check: ["Murojaat va xayrlashuv bor", "His-tuyg‘u va reja aytilgan", "Ohang do‘stona, rasmiy iboralar yo‘q"] },
-    { id: "w2", title: "Kutubxona rahbariga xat", level: "B2", min: 120, max: 150, target: "120–150 so‘z",
-      ask: "Kutubxona rahbariyatiga rasmiy xat yozing. Uchala bandga javob bering: fikringiz, qaysi yechim ma’qul, yana qanday taklifingiz bor.",
-      phrases: [["حضرة السيد المدير المحترم،", "Hurmatli janob direktor,"], ["أكتب إليكم بخصوص ...", "Sizga ... yuzasidan yozyapman"], ["أفضل الحل الأول لأن ...", "Birinchi yechimni afzal ko‘raman, chunki ..."], ["أقترح أن ...", "...ni taklif qilaman"], ["وتفضلوا بقبول فائق الاحترام", "Chuqur hurmat bilan"]],
-      check: ["Xatdagi 3 bandning hammasiga javob bor", "Har bir fikr sabab bilan asoslangan", "Ohang boshidan oxirigacha rasmiy", "Bog‘lovchilar bor: لأن، لذلك، كما أن"] },
-    { id: "w3", title: "Blog uchun maqola", level: "C1", min: 180, max: 200, target: "180–200 so‘z",
-      ask: "Onlayn nashr uchun blog post yozing: «هل ينبغي للمدارس أن تمنع الهاتف في الصف؟» Ikki tomonni ko‘rsating, o‘z fikringizni misollar bilan asoslang.",
-      phrases: [["لا شك في أن ...", "Shubhasiz, ..."], ["من ناحية ... ومن ناحية أخرى ...", "Bir tomondan ... ikkinchi tomondan ..."], ["على سبيل المثال", "Masalan"], ["ومع ذلك", "Shunga qaramay"], ["في رأيي", "Menimcha"], ["خلاصة القول", "Xulosa qilib aytganda"]],
-      check: ["Sarlavha va kirishda mavzu aniq", "Ikki tomon ham misol bilan yoritilgan", "O‘z pozitsiyam aniq aytilgan", "Xulosa bor", "Bir xil so‘z va gap qolipi takrorlanmagan"] }
-  ]
-};
+const WRITING = [
+  { title: "Siyrat to‘garagi", theme: "islom",
+    mail: "إلى أهل الحي الكرام، السلام عليكم ورحمة الله. نود أن نفتح في مكتبة المسجد حلقة أسبوعية للشباب في السيرة النبوية وحياة الصحابة. لم نقرر بعد هل تكون الحلقة مساء الجمعة أم صباح الأحد. نرجو أن تكتبوا إلينا برأيكم في هذه الفكرة، وبالوقت الذي يناسبكم، وبالموضوعات التي تحبون أن نبدأ بها. وجزاكم الله خيرًا، إدارة المسجد",
+    tasks: [
+      { id: "sira1", title: "Do‘stingizga xat", level: "B1", min: 40, max: 60, target: "50 so‘z atrofida",
+        ask: "Do‘stingizga to‘garak haqida yozing: bu xabardan nimani his qildingiz va uni birga borishga qanday ko‘ndirasiz?",
+        phrases: [["السلام عليكم يا ...", "Assalomu alaykum, ..."], ["هل سمعت عن الحلقة الجديدة؟", "Yangi to‘garak haqida eshitdingmi?"], ["فرحت كثيرًا لأن ...", "Juda quvondim, chunki ..."], ["ما رأيك أن نذهب معًا؟", "Birga borsak-chi?"], ["في أمان الله", "Allohning panohida bo‘l"]],
+        check: ["Salom va xayrlashuv bor", "His-tuyg‘u va taklif aytilgan", "Ohang do‘stona, rasmiy iboralar yo‘q"] },
+      { id: "sira2", title: "Masjid ma’muriyatiga xat", level: "B2", min: 120, max: 150, target: "120–150 so‘z",
+        ask: "Ma’muriyatga rasmiy xat yozing. Uchala bandga javob bering: g‘oya haqidagi fikringiz, qulay vaqt, qaysi mavzulardan boshlash kerak.",
+        phrases: [["إلى إدارة المسجد المحترمة،", "Hurmatli masjid ma’muriyatiga,"], ["قرأت رسالتكم باهتمام", "Xatingizni qiziqish bilan o‘qidim"], ["يناسبني مساء الجمعة لأن ...", "Menga juma oqshomi qulay, chunki ..."], ["أقترح أن نبدأ بـ ...", "...dan boshlashni taklif qilaman"], ["جزاكم الله خيرًا على جهودكم", "Sa’y-harakatlaringiz uchun Alloh sizlarni yaxshilik bilan mukofotlasin"]],
+        check: ["Xatdagi 3 bandning hammasiga javob bor", "Har bir fikr sabab bilan asoslangan", "Ohang boshidan oxirigacha rasmiy", "Bog‘lovchilar bor: لأن، لذلك، كما أن"] },
+      { id: "sira3", title: "Blog uchun maqola", level: "C1", min: 180, max: 200, target: "180–200 so‘z",
+        ask: "Onlayn nashr uchun maqola yozing: «كيف تفيدنا قصص الصحابة في حياتنا اليوم؟» Kamida ikki sahoba misolini keltiring va har biridan bugungi hayotga xulosa chiqaring.",
+        phrases: [["في سيرة ... درس مهم", "... siyratida muhim saboq bor"], ["نتعلم من هذه القصة أن ...", "Bu qissadan shuni o‘rganamizki, ..."], ["قد يقول قائل إن ...", "Kimdir ... deyishi mumkin"], ["ومع ذلك", "Shunga qaramay"], ["ما أحوجنا اليوم إلى ...", "Bugun ...ga naqadar muhtojmiz"], ["خلاصة القول", "Xulosa qilib aytganda"]],
+        check: ["Sarlavha va kirishda mavzu aniq", "Ikki misol bor va ular ishonchli manbadan", "Har misoldan bugungi hayotga xulosa chiqarilgan", "Xulosa bor", "Bir xil so‘z va gap qolipi takrorlanmagan"] }
+    ] },
+  { title: "Ramazondagi xayriya", theme: "islom",
+    mail: "إخواننا وأخواتنا في الحي، السلام عليكم. كنا في كل رمضان نوزع سلال الطعام على الأسر المحتاجة. ونفكر هذا العام في إقامة إفطار جماعي كل يوم سبت بدلًا من السلال، حتى يتعارف الجيران. لكننا نحتاج إلى متطوعين وإلى مكان مناسب. نرجو أن تكتبوا إلينا: أي الطريقتين أفضل في رأيكم؟ وكيف يمكنكم أن تساعدوا؟ وما المكان الذي تقترحونه؟ تقبل الله منا ومنكم، لجنة الحي",
+    tasks: [
+      { id: "iftor1", title: "Do‘stingizga xat", level: "B1", min: 40, max: 60, target: "50 so‘z atrofida",
+        ask: "Do‘stingizga jamoaviy iftor rejasi haqida yozing: fikringiz qanday va siz nima qilmoqchisiz?",
+        phrases: [["السلام عليكم يا ...", "Assalomu alaykum, ..."], ["عندي خبر جميل", "Yaxshi yangilik bor"], ["أعجبتني الفكرة لأن ...", "Bu fikr menga yoqdi, chunki ..."], ["سأساعد في ...", "...da yordam beraman"], ["رمضان كريم", "Ramazon muborak"]],
+        check: ["Salom va xayrlashuv bor", "Fikr va reja aytilgan", "Ohang do‘stona, rasmiy iboralar yo‘q"] },
+      { id: "iftor2", title: "Mahalla qo‘mitasiga xat", level: "B2", min: 120, max: 150, target: "120–150 so‘z",
+        ask: "Qo‘mitaga rasmiy xat yozing. Uchala savolga javob bering: qaysi usul yaxshiroq, qanday yordam bera olasiz, qaysi joyni taklif qilasiz.",
+        phrases: [["إلى لجنة الحي المحترمة،", "Hurmatli mahalla qo‘mitasiga,"], ["أرى أن الإفطار الجماعي أفضل لأن ...", "Menimcha, jamoaviy iftor yaxshiroq, chunki ..."], ["لكن بعض الأسر قد ...", "Lekin ba’zi oilalar ... mumkin"], ["يسرني أن أتطوع في ...", "...da ko‘ngilli bo‘lishdan xursandman"], ["وتفضلوا بقبول فائق الاحترام", "Chuqur hurmat bilan"]],
+        check: ["3 savolning hammasiga javob bor", "Ikki usul sabab bilan qiyoslangan", "Ohang boshidan oxirigacha rasmiy", "Bog‘lovchilar bor: لأن، بينما، لذلك"] },
+      { id: "iftor3", title: "Blog uchun maqola", level: "C1", min: 180, max: 200, target: "180–200 so‘z",
+        ask: "Onlayn nashr uchun maqola yozing: «هل تكفي الصدقة وحدها لحل مشكلة الفقر؟» Ikki tomonni ko‘rsating, o‘z fikringizni misollar bilan asoslang.",
+        phrases: [["لا أحد ينكر أن ...", "Hech kim inkor qilmaydiki, ..."], ["من ناحية ... ومن ناحية أخرى ...", "Bir tomondan ... ikkinchi tomondan ..."], ["توفير فرص العمل", "ish o‘rinlari yaratish"], ["التكافل الاجتماعي", "ijtimoiy hamjihatlik"], ["في رأيي", "Menimcha"], ["خلاصة القول", "Xulosa qilib aytganda"]],
+        check: ["Sarlavha va kirishda mavzu aniq", "Ikki tomon ham misol bilan yoritilgan", "O‘z pozitsiyam aniq aytilgan", "Xulosa bor", "Bir xil so‘z va gap qolipi takrorlanmagan"] }
+    ] },
+  { title: "Hayit bayrami", theme: "islom",
+    mail: "أعزاءنا الطلاب، يقترب عيد الفطر المبارك، ونريد أن ننظم احتفالًا في المركز في اليوم الثاني من العيد. نفكر في مسابقة عن حياة الصحابة، ومعرض للخط العربي، ومائدة يحضر كل طالب إليها طبقًا من بيته. لكن الوقت لا يكفي إلا لنشاطين. نرجو أن تكتبوا إلينا: أي نشاطين تختارون؟ ومن تدعون معكم؟ وكيف نجعل الأطفال يشاركون؟ كل عام وأنتم بخير، مركز اللغة العربية",
+    tasks: [
+      { id: "hayit1", title: "Do‘stingizga xat", level: "B1", min: 40, max: 60, target: "50 so‘z atrofida",
+        ask: "Do‘stingizni bayram tadbiriga taklif qiling: qachon, nima bo‘ladi va nega kelishi kerak?",
+        phrases: [["كل عام وأنت بخير", "Bayraming muborak"], ["أدعوك إلى ...", "Seni ...ga taklif qilaman"], ["في اليوم الثاني من العيد", "hayitning ikkinchi kuni"], ["سيكون هناك ...", "U yerda ... bo‘ladi"], ["أنتظر ردك", "Javobingni kutaman"]],
+        check: ["Tabrik va xayrlashuv bor", "Vaqt va dastur aytilgan", "Ohang do‘stona, rasmiy iboralar yo‘q"] },
+      { id: "hayit2", title: "Markaz rahbariyatiga xat", level: "B2", min: 120, max: 150, target: "120–150 so‘z",
+        ask: "Markazga rasmiy xat yozing. Uchala savolga javob bering: qaysi ikki tadbir, kimlarni taklif qilasiz, bolalarni qanday jalb qilish mumkin.",
+        phrases: [["إلى إدارة المركز المحترمة،", "Hurmatli markaz rahbariyatiga,"], ["أختار المسابقة والمعرض لأن ...", "Musobaqa va ko‘rgazmani tanlayman, chunki ..."], ["أما الأطفال فيمكنهم أن ...", "Bolalar esa ...lari mumkin"], ["أقترح أيضًا أن ...", "Shuningdek, ...ni taklif qilaman"], ["وتفضلوا بقبول فائق الاحترام", "Chuqur hurmat bilan"]],
+        check: ["3 savolning hammasiga javob bor", "Tanlov sabab bilan asoslangan", "Ohang boshidan oxirigacha rasmiy", "Bog‘lovchilar bor: لأن، أما، كما أن"] },
+      { id: "hayit3", title: "Blog uchun maqola", level: "C1", min: 180, max: 200, target: "180–200 so‘z",
+        ask: "Onlayn nashr uchun maqola yozing: «هل غيرت وسائل التواصل طريقة احتفالنا بالعيد؟» Ikki tomonni ko‘rsating, o‘z fikringizni misollar bilan asoslang.",
+        phrases: [["كان الناس في الماضي ...", "Ilgari odamlar ..."], ["أما اليوم فقد أصبح ...", "Bugun esa ... bo‘lib qoldi"], ["صلة الرحم", "qarindoshlik rishtasini bog‘lash"], ["لا تغني الرسالة عن الزيارة", "Xabar ziyorat o‘rnini bosmaydi"], ["ومع ذلك", "Shunga qaramay"], ["خلاصة القول", "Xulosa qilib aytganda"]],
+        check: ["Sarlavha va kirishda mavzu aniq", "O‘tmish va bugun misol bilan qiyoslangan", "O‘z pozitsiyam aniq aytilgan", "Xulosa bor", "Bir xil so‘z va gap qolipi takrorlanmagan"] }
+    ] },
+  { title: "Kutubxona ta’miri",
+    mail: "قراءنا الأعزاء، نود إخباركم بأن قاعة المطالعة في مكتبة المدينة ستغلق مدة شهرين بسبب أعمال الترميم. وخلال هذه الفترة يمكنكم استعارة الكتب إلى المنزل، أو استخدام قاعة صغيرة في مدرسة قريبة. نرجو أن تكتبوا إلينا برأيكم في هذا التغيير، وبالحل الذي تفضلونه، وبأي اقتراح آخر يساعد القراء. مع أطيب التحيات، إدارة المكتبة",
+    tasks: [
+      { id: "w1", title: "Do‘stingizga xat", level: "B1", min: 40, max: 60, target: "50 so‘z atrofida",
+        ask: "Siz shu kutubxonaga borib turasiz. Do‘stingizga yozing: yangilikdan nimani his qildingiz va endi nima qilmoqchisiz?",
+        phrases: [["مرحبًا يا ...", "Salom, ..."], ["هل سمعت الخبر؟", "Yangilikni eshitdingmi?"], ["أنا حزين لأن ...", "Xafaman, chunki ..."], ["أفكر في أن ...", "...ni o‘ylayapman"], ["إلى اللقاء", "Ko‘rishguncha"]],
+        check: ["Murojaat va xayrlashuv bor", "His-tuyg‘u va reja aytilgan", "Ohang do‘stona, rasmiy iboralar yo‘q"] },
+      { id: "w2", title: "Kutubxona rahbariga xat", level: "B2", min: 120, max: 150, target: "120–150 so‘z",
+        ask: "Kutubxona rahbariyatiga rasmiy xat yozing. Uchala bandga javob bering: fikringiz, qaysi yechim ma’qul, yana qanday taklifingiz bor.",
+        phrases: [["حضرة السيد المدير المحترم،", "Hurmatli janob direktor,"], ["أكتب إليكم بخصوص ...", "Sizga ... yuzasidan yozyapman"], ["أفضل الحل الأول لأن ...", "Birinchi yechimni afzal ko‘raman, chunki ..."], ["أقترح أن ...", "...ni taklif qilaman"], ["وتفضلوا بقبول فائق الاحترام", "Chuqur hurmat bilan"]],
+        check: ["Xatdagi 3 bandning hammasiga javob bor", "Har bir fikr sabab bilan asoslangan", "Ohang boshidan oxirigacha rasmiy", "Bog‘lovchilar bor: لأن، لذلك، كما أن"] },
+      { id: "w3", title: "Blog uchun maqola", level: "C1", min: 180, max: 200, target: "180–200 so‘z",
+        ask: "Onlayn nashr uchun blog post yozing: «هل ينبغي للمدارس أن تمنع الهاتف في الصف؟» Ikki tomonni ko‘rsating, o‘z fikringizni misollar bilan asoslang.",
+        phrases: [["لا شك في أن ...", "Shubhasiz, ..."], ["من ناحية ... ومن ناحية أخرى ...", "Bir tomondan ... ikkinchi tomondan ..."], ["على سبيل المثال", "Masalan"], ["ومع ذلك", "Shunga qaramay"], ["في رأيي", "Menimcha"], ["خلاصة القول", "Xulosa qilib aytganda"]],
+        check: ["Sarlavha va kirishda mavzu aniq", "Ikki tomon ham misol bilan yoritilgan", "O‘z pozitsiyam aniq aytilgan", "Xulosa bor", "Bir xil so‘z va gap qolipi takrorlanmagan"] }
+    ] }
+];
 
 // prep and answer times in seconds
 const SPEAKING = [
-  { part: "1.1", level: "A1–A2", q: ["صف لي البيت الذي تعيش فيه."], answer: 30, tip: "Javob + sabab + misol. 3–4 gap yetadi." },
-  { part: "1.1", level: "A1–A2", q: ["ماذا تفعل عادة بعد الدراسة أو العمل؟"], answer: 30, tip: "Bir so‘z bilan javob bermang." },
-  { part: "1.1", level: "A1–A2", q: ["ما الطعام الذي تحبه؟ ولماذا؟"], answer: 30, tip: "لماذا ga ham javob bering: لأن ..." },
-  { part: "1.2", level: "B1", q: ["ماذا ترى في هاتين الصورتين؟"], answer: 45, pics: true, tip: "Sanab chiqmang: umumiy tomoni va farqini ayting." },
-  { part: "1.2", level: "B1", q: ["ما فوائد العيش في القرية؟"], answer: 30, pics: true, tip: "Ikki foyda va har biriga sabab." },
-  { part: "1.2", level: "B1", q: ["لماذا يفضل بعض الناس العيش في المدينة؟"], answer: 30, pics: true, tip: "Boshqalarning fikrini ayting: يرى بعض الناس أن ..." },
-  { part: "2", level: "B2", q: ["حدثني عن شيء صعب تعلمته.", "كيف غيرتك هذه التجربة؟", "ما الذي يساعد الناس على تعلم الأشياء الصعبة؟"], prep: 60, answer: 120, tip: "Har savolga taxminan 40 soniya. Tayyorgarlikda faqat kalit so‘zlar yozing." },
-  { part: "3", level: "C1", q: ["ينبغي أن يعمل الموظفون من المنزل."], prep: 60, answer: 120,
-    pro: ["توفير وقت الطريق", "مرونة في تنظيم اليوم", "تكاليف أقل"], con: ["ضعف التواصل بين الزملاء", "صعوبة الفصل بين العمل والراحة", "بعض الأعمال لا يمكن أداؤها من المنزل"],
-    tip: "Har tomondan 2 tadan band, oxirida qisqa xulosa. Faqat bir tomonni himoya qilmang." }
+  { title: "Sahobalardan o‘rnak", theme: "islom", steps: [
+    { part: "1.1", level: "A1–A2", q: ["صف لي مسجدًا قريبًا من بيتك."], answer: 30, tip: "Joyi, kattaligi, u yerda nima qilishingiz. 3–4 gap yetadi." },
+    { part: "1.1", level: "A1–A2", q: ["ماذا تفعل عادة يوم الجمعة؟"], answer: 30, tip: "Tartib bilan ayting: أولًا ... ثم ... بعد ذلك ..." },
+    { part: "1.1", level: "A1–A2", q: ["من الصحابي الذي تحب قصته؟ ولماذا؟"], answer: 30, tip: "لماذا ga ham javob bering: لأنه كان ..." },
+    { part: "1.2", level: "B1", q: ["ماذا ترى في هاتين الصورتين؟"], answer: 45, pics: "learn", tip: "Sanab chiqmang: umumiy tomoni va farqini ayting." },
+    { part: "1.2", level: "B1", q: ["ماذا يتعلم الناس في كل من هذين المكانين؟"], answer: 30, pics: "learn", tip: "Qiyoslang: في الأول ... أما في الثاني ف..." },
+    { part: "1.2", level: "B1", q: ["لماذا يفضل بعض الناس أن يتعلموا مع جماعة؟"], answer: 30, pics: "learn", tip: "Boshqalarning fikrini ayting: يرى بعض الناس أن ..." },
+    { part: "2", level: "B2", q: ["حدثني عن قصة صحابي أو صحابية أثرت فيك.", "ما الخلق الذي تعلمته من هذه القصة؟", "كيف نعرّف الأطفال بقصص الصحابة؟"], prep: 60, answer: 120, tip: "Har savolga taxminan 40 soniya. Faqat ishonchingiz komil bo‘lgan voqeani ayting." },
+    { part: "3", level: "C1", q: ["ينبغي أن يتعلم الأطفال السيرة من القصص المصورة لا من الكتب."], prep: 60, answer: 120,
+      pro: ["جذب انتباه الطفل", "سهولة التذكر", "لغة بسيطة"], con: ["حذف تفاصيل مهمة", "ضعف عادة القراءة", "أخطاء في بعض القصص المصورة"],
+      tip: "Har tomondan 2 tadan band, oxirida qisqa xulosa. Faqat bir tomonni himoya qilmang." }
+  ] },
+  { title: "Ramazon va hayit", theme: "islom", steps: [
+    { part: "1.1", level: "A1–A2", q: ["ماذا تأكل عادة عند الإفطار في رمضان؟"], answer: 30, tip: "Taom nomlari + nega aynan shu. 3–4 gap yetadi." },
+    { part: "1.1", level: "A1–A2", q: ["كيف تقضي يوم العيد مع أسرتك؟"], answer: 30, tip: "Tartib bilan ayting: في الصباح ... ثم ..." },
+    { part: "1.1", level: "A1–A2", q: ["ما الهدية التي تحب أن تقدمها في العيد؟ ولماذا؟"], answer: 30, tip: "لماذا ga ham javob bering: لأن ..." },
+    { part: "1.2", level: "B1", q: ["ماذا ترى في هاتين الصورتين؟"], answer: 45, pics: "eid", tip: "Sanab chiqmang: umumiy tomoni va farqini ayting." },
+    { part: "1.2", level: "B1", q: ["كيف يختلف يوم العيد عن أيام رمضان؟"], answer: 30, pics: "eid", tip: "Ikki farq va har biriga misol: في رمضان ... بينما في العيد ..." },
+    { part: "1.2", level: "B1", q: ["لماذا يحب الناس الإفطار مع الآخرين؟"], answer: 30, pics: "eid", tip: "Ikki sabab ayting: أولًا ... وثانيًا ..." },
+    { part: "2", level: "B2", q: ["حدثني عن يوم من رمضان لا تنساه.", "ماذا تعلمت من الصوم؟", "كيف يمكننا أن نساعد المحتاجين طوال السنة؟"], prep: 60, answer: 120, tip: "Har savolga taxminan 40 soniya. Tayyorgarlikda faqat kalit so‘zlar yozing." },
+    { part: "3", level: "C1", q: ["من الأفضل أن نتبرع للمحتاجين بالمال لا بالطعام."], prep: 60, answer: 120,
+      pro: ["المحتاج أعرف بحاجته", "سهولة الإرسال", "حفظ كرامة المحتاج"], con: ["قد ينفق المال في غير الضروري", "الطعام يسد الحاجة فورًا", "إعداد الطعام يجمع المتطوعين"],
+      tip: "Har tomondan 2 tadan band, oxirida qisqa xulosa. Faqat bir tomonni himoya qilmang." }
+  ] },
+  { title: "Shahar va qishloq", steps: [
+    { part: "1.1", level: "A1–A2", q: ["صف لي البيت الذي تعيش فيه."], answer: 30, tip: "Javob + sabab + misol. 3–4 gap yetadi." },
+    { part: "1.1", level: "A1–A2", q: ["ماذا تفعل عادة بعد الدراسة أو العمل؟"], answer: 30, tip: "Bir so‘z bilan javob bermang." },
+    { part: "1.1", level: "A1–A2", q: ["ما الطعام الذي تحبه؟ ولماذا؟"], answer: 30, tip: "لماذا ga ham javob bering: لأن ..." },
+    { part: "1.2", level: "B1", q: ["ماذا ترى في هاتين الصورتين؟"], answer: 45, pics: "city", tip: "Sanab chiqmang: umumiy tomoni va farqini ayting." },
+    { part: "1.2", level: "B1", q: ["ما فوائد العيش في القرية؟"], answer: 30, pics: "city", tip: "Ikki foyda va har biriga sabab." },
+    { part: "1.2", level: "B1", q: ["لماذا يفضل بعض الناس العيش في المدينة؟"], answer: 30, pics: "city", tip: "Boshqalarning fikrini ayting: يرى بعض الناس أن ..." },
+    { part: "2", level: "B2", q: ["حدثني عن شيء صعب تعلمته.", "كيف غيرتك هذه التجربة؟", "ما الذي يساعد الناس على تعلم الأشياء الصعبة؟"], prep: 60, answer: 120, tip: "Har savolga taxminan 40 soniya. Tayyorgarlikda faqat kalit so‘zlar yozing." },
+    { part: "3", level: "C1", q: ["ينبغي أن يعمل الموظفون من المنزل."], prep: 60, answer: 120,
+      pro: ["توفير وقت الطريق", "مرونة في تنظيم اليوم", "تكاليف أقل"], con: ["ضعف التواصل بين الزملاء", "صعوبة الفصل بين العمل والراحة", "بعض الأعمال لا يمكن أداؤها من المنزل"],
+      tip: "Har tomondan 2 tadan band, oxirida qisqa xulosa. Faqat bir tomonni himoya qilmang." }
+  ] }
 ];

@@ -1,0 +1,30 @@
+// Checks the content in data.js: node check.js
+const fs = require("fs"), vm = require("vm");
+const { SETS, GRAMMAR, WORDS, WRITING, SPEAKING } = vm.runInNewContext(fs.readFileSync(__dirname + "/data.js", "utf8") + ";({SETS,GRAMMAR,WORDS,WRITING,SPEAKING})");
+const bare = t => t.replace(/[\u064B-\u0652\u0670]/g, "").replace(/[،.؟:«»!]/g, "");
+const bad = [], fail = (where, what) => bad.push(`${where}: ${what}`);
+const unique = (list, name) => list.forEach((x, i) => list.indexOf(x) !== i && fail(name, `takror ${x}`));
+
+const sets = [...SETS, ...GRAMMAR], questions = sets.flatMap(s => s.questions);
+unique(sets.map(s => s.id), "set id"); unique(questions.map(q => q.id), "question id"); unique(WORDS.map(w => w.ar), "word");
+unique(WORDS.map(w => bare(w.ar)), "word without harakat");
+for (const q of questions) {
+  if (![3, 4].includes(q.o.length) || q.why.length !== q.o.length) fail(q.id, "options and explanations");
+  if (new Set(q.o).size !== q.o.length) fail(q.id, "same option twice");
+  const right = q.why.map((w, i) => w.startsWith("To‘g‘ri.") ? i : -1).filter(i => i >= 0);
+  if (right.length !== 1 || right[0] !== q.a) fail(q.id, `answer ${q.a}, explained as ${right}`);
+}
+for (const s of SETS) {
+  const tokens = s.text.split(" ").map(bare);
+  for (const k of Object.keys(s.gloss)) if (!tokens.includes(k)) fail(s.id, `gloss ${k} is not in the text`);
+  if (s.theme && !s.src) fail(s.id, "no source");
+}
+for (const w of WORDS) if (!w.uz || !w.root || !w.ex || !w.exuz) fail(w.ar, "missing field");
+unique(WRITING.flatMap(w => w.tasks.map(t => t.id)), "writing id");
+for (const s of SPEAKING) if (s.steps.length !== 8) fail(s.title, "8 steps expected");
+const text = fs.readFileSync(__dirname + "/data.js", "utf8");
+for (const m of text.matchAll(/[og]['`ʻʼ]/g)) fail("apostrophe", text.slice(m.index - 15, m.index + 10));
+
+const at = {}; questions.filter(q => q.o.length === 4).forEach(q => at[q.a] = (at[q.a] || 0) + 1);
+console.log(`sets ${SETS.length}, grammar ${GRAMMAR.length}, questions ${questions.length}, words ${WORDS.length}, writing ${WRITING.length}, speaking ${SPEAKING.length}; answers`, at);
+console.log(bad.length ? bad.join("\n") : "OK"); process.exit(bad.length ? 1 : 0);

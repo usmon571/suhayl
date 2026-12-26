@@ -140,6 +140,19 @@ const API = {
     if (!b.data || typeof b.data !== "object" || Array.isArray(b.data)) throw new Fail(400, "data");
     run("INSERT INTO progress VALUES (?, ?, ?) ON CONFLICT (user) DO UPDATE SET rev = excluded.rev, data = excluded.data", u, p.rev + 1, JSON.stringify(b.data));
     return { rev: p.rev + 1 };
+  },
+  // The owner's PC takes a copy of the whole database every day (backup.js). It signs the request with a key that never leaves it;
+  // here is only the public half, suhayl-data\backup.pub. Without that file nobody gets anything
+  "GET backup": c => {
+    const pub = path.join(DIR, "backup.pub"), [time, sign] = String(c.req.headers["x-backup"] || "").split(".");
+    if (!fs.existsSync(pub)) throw new Fail(404, "none");
+    if (tooMany("backup " + c.ip, 30, 60 * MIN)) throw new Fail(429, "many");
+    if (!sign || !(Math.abs(Date.now() - time) < 10 * MIN) || !crypto.verify(null, Buffer.from(`suhayl backup ${c.origin} ${time}`), fs.readFileSync(pub, "utf8"), Buffer.from(sign, "base64url"))) throw new Fail(403, "key");
+    const copy = path.join(DIR, `copy-${random(6)}.tmp`), drop = () => fs.rm(copy, { force: true }, () => { });
+    try { run("VACUUM INTO ?", copy); } catch (e) { drop(); throw e; }
+    c.res.writeHead(200, { "Cache-Control": "no-store", "Content-Type": "application/octet-stream", "Content-Length": fs.statSync(copy).size });
+    fs.createReadStream(copy).on("error", () => c.res.destroy()).on("close", drop).pipe(c.res);
+    c.res.on("close", drop); return null; // answered here
   }
 };
 // Another tab may have signed in to a different account meanwhile
@@ -236,7 +249,8 @@ async function serve(req, res) {
       try { body = JSON.parse(await read(req, name === "progress" ? MAX_PROGRESS : 16384)); } catch (e) { throw e instanceof Fail ? e : new Fail(400, "data"); }
       if (!body || typeof body !== "object") throw new Fail(400, "data");
     }
-    answer(c, 200, await act(c, body, url.searchParams));
+    const result = await act(c, body, url.searchParams);
+    if (result) answer(c, 200, result);
   } catch (e) {
     if (!(e instanceof Fail)) console.error(e);
     if (res.headersSent) return res.destroy();

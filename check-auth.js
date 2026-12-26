@@ -88,6 +88,11 @@ server.listen(0, "127.0.0.1", async () => {
     // Deleting takes everything with it
     assert.equal((await a.api("POST", "delete")).code, 200); assert.equal(await p.user(), null);
     const again = browser(); await again.through("apple", false, { sub: "a1", email: "ali@mail.uz", email_verified: true }); assert.notEqual((await again.user()).id, ali.id);
+    // The daily copy: only for the PC whose public key is on the server, and only for this address and time
+    const own = crypto.generateKeyPairSync("ed25519"), other = crypto.generateKeyPairSync("ed25519"), site = "https://site.example:8443";
+    const ask = (k, time = Date.now(), where = site) => browser().ask("GET", "/api/backup", undefined, { "X-Backup": `${time}.${crypto.sign(null, Buffer.from(`suhayl backup ${where} ${time}`), k.privateKey).toString("base64url")}` });
+    assert.equal((await ask(own)).code, 404); fs.writeFileSync(path.join(dir, "backup.pub"), own.publicKey.export({ type: "spki", format: "pem" }));
+    for (const r of [ask(other), ask(own, Date.now() - 36e5), ask(own, "x"), ask(own, Date.now(), "https://evil.example"), browser().ask("GET", "/api/backup")]) assert.equal((await r).error, "key");
     // Guessing is stopped
     const x = browser(); let last; for (let i = 0; i < 11; i++) last = await x.api("POST", "login", { email: vali.email, password: "taxmin" + i }); assert.equal(last.error, "many");
     console.log("OK");

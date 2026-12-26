@@ -1,7 +1,7 @@
 // Colour themes and night mode. Loaded in <head>, so that the page never flashes in the wrong colours. The colours are in styles.css.
 const THEMES = { yashil: ["Yashil", "#17614a"], feruza: ["Feruza", "#1f7583"], moviy: ["Moviy", "#33477a"], binafsha: ["Binafsha", "#6a4a9c"], anor: ["Anor", "#a03a50"], sahro: ["Sahro", "#8a5535"] };
 const saved = k => { try { return JSON.parse(localStorage.getItem("suhayl." + k)); } catch { return null; } };
-const keep = (k, v) => { try { localStorage.setItem("suhayl." + k, JSON.stringify(v)); } catch {} };
+const keep = (k, v) => { try { localStorage.setItem("suhayl." + k, JSON.stringify(v)); } catch {} window.syncSoon?.(k); };
 const themeNow = () => Object.hasOwn(THEMES, saved("theme")) ? saved("theme") : "yashil";
 // "tun" was a theme of its own before night mode worked with every colour
 const modeNow = () => (saved("mode") ?? (saved("theme") === "tun" ? "dark" : "light")) === "dark" ? "dark" : "light";

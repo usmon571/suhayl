@@ -1,5 +1,5 @@
 // The frame around every page: side menu, header with the account menu, short messages, and the settings page (#/settings).
-// There are no accounts on a server: the profile lives in this browser, like the rest of the progress. Loaded before app.js.
+// The profile lives in this browser, like the rest of the progress; account.js shares it between devices. Loaded before app.js.
 const ICONS = {
   home: `<path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>`,
   target: `<circle cx="12" cy="12" r="9.5"/><circle cx="12" cy="12" r="5.5"/><circle cx="12" cy="12" r="1.5"/>`,
@@ -11,6 +11,8 @@ const ICONS = {
   pen: `<path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/>`,
   mic: `<rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10v1a7 7 0 0 0 14 0v-1M12 18v4"/>`,
   gear: `<path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/>`,
+  leave: `<path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 16.5l4.5-4.5L16 7.5M20.5 12H9"/>`,
+  enter: `<path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4M10 16.5l4.5-4.5L10 7.5M14.5 12H3"/>`,
   user: `<circle cx="12" cy="8" r="4.5"/><path d="M4 21a8 8 0 0 1 16 0"/>`,
   headphones: `<path d="M3 14h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-7a9 9 0 0 1 18 0v7a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3"/>`,
   grammar: `<path d="M4 7V4h16v3M9 20h6M12 4v16"/>`,
@@ -72,6 +74,7 @@ function initShell() {
 function drawShell(page) {
   const mine = myLevel(), body = document.body, p = profile(), name = p.name ? esc(p.name) : "Ismingizni yozing";
   if (mine && p.since === null) store.set("profile", { ...p, since: Math.min(today(), ...activeDays()) });
+  $("#entry").hidden = !guest() || ["login", "signup"].includes(page); body.classList.toggle("guest", guest());
   body.classList.toggle("first", !mine); // no menu until the level is known
   body.classList.toggle("app", !!mine && page !== "home");
   body.classList.toggle("focus", page === "test" || (page === "mock" && !!mk) || (page === "place" && !!placeState())); // exercises get the whole width
@@ -82,8 +85,8 @@ function drawShell(page) {
   chip.hidden = !mine; chip.innerHTML = mine ? `<span>Daraja</span> ${badge(mine)}` : ""; chip.setAttribute("aria-label", `Darajangiz ${mine}. O‘zgartirish`);
   $("#who").innerHTML = `${face()}<span><strong>${name}</strong><small>${mine ? `${mine} daraja` : ""}</small></span>${icon("right")}`; $("#who").title = "Profil va sozlamalar";
   $("#account").innerHTML = `${face()}${icon("down")}`;
-  $("#amenu").innerHTML = `<div class="ahead">${face()}<span><strong>${name}</strong><small>${mine ? `${mine} daraja` : ""}</small></span></div>
-    <a href="#/settings">${icon("gear")}Profil va sozlamalar</a><a href="#/level">${icon("target")}Darajani o‘zgartirish</a><a href="#/settings" data-part="set-data">${icon("device")}Boshqa qurilmaga ko‘chirish</a><hr><a href="#/">${icon("home")}Sayt haqida</a>`;
+  $("#amenu").innerHTML = `<div class="ahead">${face()}<span><strong>${name}</strong><small>${user?.email ? esc(user.email) : mine ? `${mine} daraja` : ""}</small></span></div>
+    ${guest() ? `<a href="#/login">${icon("enter")}Kirish</a><a href="#/signup">${icon("user")}Ro‘yxatdan o‘tish</a><hr>` : ""}<a href="#/settings">${icon("gear")}Profil va sozlamalar</a><a href="#/level">${icon("target")}Darajani o‘zgartirish</a>${user ? "" : `<a href="#/settings" data-part="set-data">${icon("device")}Boshqa qurilmaga ko‘chirish</a>`}<hr><a href="#/">${icon("home")}Sayt haqida</a>${user ? `<button data-u="out">${icon("leave")}Chiqish</button>` : ""}`;
   closeDrawer(false); closeAccount(false); closeNoise(); applyTheme();
 }
 const isMini = () => document.documentElement.dataset.side === "mini";
@@ -138,7 +141,7 @@ function settingsPage() {
       <dl class="pfacts">${facts.map(([v, t]) => `<div><dt>${t}</dt><dd>${v}</dd></div>`).join("")}</dl>
       <div class="pmock"><h2>Sinov imtihoni</h2>${mockBars()}</div></section>
     <div class="cols"><div>
-      ${card("set-profile", "user", "Profil", "Ism va reja shu qurilmada saqlanadi, hech kimga yuborilmaydi.", `<form class="fields" id="profile">
+      ${card("set-profile", "user", "Profil", user ? "Ism va reja akkauntingizda saqlanadi." : "Ism va reja shu qurilmada saqlanadi, hech kimga yuborilmaydi.", `<form class="fields" id="profile">
         <label class="wide">Ismingiz<input name="name" maxlength="40" autocomplete="given-name" value="${esc(p.name)}"></label>
         <label>Imtihon sanasi<input type="date" name="date" value="${plan.date || ""}"></label>
         <label>Qachon shug‘ullanasiz?<select name="when"><option value="">Tanlang</option>${Object.entries(WHEN).map(([k, v]) => `<option value="${k}" ${plan.when === k ? "selected" : ""}>${v}</option>`).join("")}</select></label>
@@ -151,9 +154,10 @@ function settingsPage() {
         ${toggle('data-reader="harakat"', r.harakat, "Harakatlar", "Maqolalarda qisqa unlilar belgisi ko‘rinadi")}${toggle('data-reader="uz"', r.uz, "Tarjima ochiq tursin", "Har xatboshi ostida o‘zbekcha tarjima chiqadi")}`)}
       ${card("set-noise", "note", "Brown noise", `<span class="nstate"></span>`, `<div class="nline">${noiseButton()}${noiseRange()}</div>${toggle('data-noise="show"', noiseShown(), "Ovoz panelini ko‘rsatish", "Kompyuterda suriladigan panel, telefonda yuqoridagi nota tugmasi")}<p class="hint">Arabcha yozuv yangraganda yoki ovozingiz yozilayotganda o‘zi jim bo‘ladi.</p>`)}
     </div><div>
+      ${accountCard()}
       ${card("set-level", "target", `${mine} daraja`, ALL_LEVELS[mine].name, `<p>${ALL_LEVELS[mine].can}</p>${res ? `<p class="hint">Oxirgi test: <b>${placeName(res)}</b>, ${dayName(res.day)}</p>` : ""}<div class="stack"><a class="btn ghost" href="#/level">Darajani o‘zgartirish</a><a class="btn ghost" href="#/place">${placeState() ? "Daraja testini davom ettirish" : res ? "Testni qayta topshirish" : "Daraja testidan o‘tish"}</a></div>`)}
       <section class="panel"><h2 class="ptitle">Tezkor o‘tish</h2><div class="list flat">${[["#/today", "home", "Bugungi reja", "To‘rtta qisqa mashq"], ["#/mistakes", "wrong", "Xatolarim", n ? `${n} ta savol takrorlashni kutyapti` : "Hozircha xato yo‘q"], ["#/mock", "exam", "Sinov imtihoni", "Tinglash va o‘qish, 35 tadan"]].map(([h, i, t, s]) => `<a class="row" href="${h}">${tile(i)}<span><strong>${t}</strong><small>${s}</small></span>${icon("right")}</a>`).join("")}</div></section>
-      ${card("set-data", "device", "Boshqa qurilmaga ko‘chirish", "", `<p>So‘zlar, xatolar va yozgan matnlaringiz faqat shu brauzerda turadi. Faylga yuklab oling, keyin boshqa qurilmada oching.</p>
+      ${card("set-data", "device", user ? "Natijalar nusxasi" : "Boshqa qurilmaga ko‘chirish", "", `<p>${user ? "Natijalaringiz akkauntda turibdi. Xohlasangiz, nusxasini faylga saqlab qo‘ying." : "So‘zlar, xatolar va yozgan matnlaringiz faqat shu brauzerda turadi. Faylga yuklab oling, keyin boshqa qurilmada oching."}</p>
         <div class="stack backup"><button class="btn ghost" data-m="export">${icon("download")}Faylga yuklab olish</button><label class="btn ghost">${icon("upload")}Fayldan tiklash<input class="vh" type="file" id="import" accept=".json,application/json"></label></div>`)}
     </div></div></div>`, "settings");
   drawNoise(); if (part) requestAnimationFrame(showPart);

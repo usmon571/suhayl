@@ -21,11 +21,34 @@
 - `audio/` — записи для аудирования, `make-audio.py` создаёт их компьютерным голосом. Чтобы поставить живой голос, замените файл с тем же именем
 - `review.html` — страница для учителя: проверить тексты и скопировать замечания
 - `styles.css` — оформление и цвета тем
-- `shell.js` — боковое меню, меню аккаунта, короткие сообщения и страница настроек (`#/settings`). Входа на сервер нет: имя и прогресс хранятся в браузере
+- `shell.js` — боковое меню, меню аккаунта, короткие сообщения и страница настроек (`#/settings`). Без входа имя и прогресс хранятся в браузере
 - `theme.js` — шесть цветов сайта, дневной и ночной режим
 - `noise.js` — коричневый шум для сосредоточенности, создаётся в браузере: на компьютере панель, которую можно перетащить, на телефоне кнопка в шапке
+- `account.js` — вход и регистрация (`#/login`, `#/signup`), карточка аккаунта в настройках, общий прогресс на всех устройствах
+- `auth-server.js` — аккаунты на сервере: пароли, Google, Apple, прогресс; проверка: `node check-auth.js`
 - `server.js`, `start.cmd` — сервер для компьютера
 - `setup-server.ps1` — установка на постоянно включённый ПК с Tailscale: автозапуск и адрес в интернете (Funnel, порт 8443)
 
 Арабский текст хадисов (`orig` в `articles.js`) взят из [hadith-api](https://github.com/fawazahmed0/hadith-api), общественное достояние.
 - `issledovanie.md` — выводы исследования и источники
+
+## Аккаунты
+
+Аккаунты хранятся на том компьютере, где работает сайт, в папке `%USERPROFILE%\suhayl-data` (не в папке сайта и не на GitHub). Файл `suhayl.db` — вся база: копируйте его время от времени в другое место. Нужен Node.js 22.13 или новее. Без аккаунта сайт работает как раньше.
+
+После обновления `server.js` или `auth-server.js` сервер нужно перезапустить: запустите `setup-server.ps1` ещё раз или перезагрузите компьютер.
+
+- `node auth-server.js list` — список учеников
+- `node auth-server.js reset <email>` — новый пароль для того, кто забыл старый (писем сайт не отправляет)
+
+Кнопки Google и Apple появляются сами, когда ключи записаны в `suhayl-data\login.json` на компьютере с сайтом. Перезапуск не нужен. Ключи никому не показывайте и не кладите в папку сайта.
+
+**Google** (бесплатно), [console.cloud.google.com](https://console.cloud.google.com/auth/clients):
+1. Создайте проект, в Google Auth Platform укажите название и почту, аудитория — External, затем Publish app.
+2. Clients → Create client → Web application. В Authorized redirect URIs добавьте `https://<адрес сайта с портом>/auth/google` и `http://localhost:4180/auth/google`.
+3. Client ID и Client secret запишите в `login.json`: `google.id` и `google.secret`.
+
+**Apple** (нужна платная Apple Developer Program), [developer.apple.com](https://developer.apple.com/account/resources):
+1. Создайте App ID с Sign in with Apple, затем Services ID. В его настройках: домен сайта и Return URL `https://<адрес сайта с портом>/auth/apple`. На localhost вход через Apple не работает.
+2. Создайте ключ (Keys) с Sign in with Apple и положите скачанный `AuthKey_XXXXXXXXXX.p8` в `suhayl-data`.
+3. В `login.json`: `apple.service` — Services ID, `apple.team` — Team ID, `apple.key` — Key ID.

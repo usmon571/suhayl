@@ -30,6 +30,7 @@ function levelPage() {
   show(`<div class="wrap narrow levels"><h1>${mine ? "Darajangiz" : "Avval darajangizni aniqlaymiz"}</h1>
     <p class="lead">${mine ? "Mashq, test va maqolalar shu darajaga moslanadi. O‘zgartirsangiz, natijalaringiz saqlanib qoladi."
       : "Suhayl arab tili milliy sertifikatiga (B1–C1) tayyorlaydi. Yangi boshlovchilar uchun A1 va A2 darsligi bor. Darajangizga qarab mos dars, mashq va maqolalarni ko‘rsatamiz."}</p>
+    ${!mine && guest() ? `<p class="lead">Akkauntingiz bormi? <a href="#/login">Kiring</a>, darajangiz va natijalaringiz tiklanadi.</p>` : ""}
     <section class="lcard advise"><span class="ltop"><strong>${going ? "Boshlagan testingiz turibdi" : res ? "Testni qayta topshirish" : "Daraja testidan o‘ting"}</strong>${res || going ? "" : "<small>Tavsiya</small>"}</span>
       <p>${res && !going ? `Oxirgi natija: <b>${placeName(res)}</b>, ${new Date(res.day * 864e5).toLocaleDateString("ru-RU", { timeZone: "UTC" })}. Bir oydan keyin qayta topshirsangiz, o‘sishingiz ko‘rinadi.`
         : "Grammatika, so‘z boyligi, o‘qish va tinglash tekshiriladi. Savollar javobingizga qarab qiyinlashadi yoki osonlashadi. 15–40 daqiqa ketadi."}</p>

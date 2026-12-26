@@ -1,12 +1,13 @@
 // Serves the site on this computer only and keeps it in step with GitHub.
 // Start: double-click start.cmd, or run `node server.js`.
-const http = require("http"), fs = require("fs"), path = require("path"), { execFile } = require("child_process");
+const http = require("http"), fs = require("fs"), path = require("path"), { execFile } = require("child_process"), accounts = require("./auth-server.js");
 const PORT = +process.env.PORT || 4180;
 const PULL_EVERY = 5 * 60 * 1000;
 const TYPES = { ".html": "text/html; charset=utf-8", ".css": "text/css; charset=utf-8", ".js": "text/javascript; charset=utf-8", ".mp3": "audio/mpeg", ".m4a": "audio/mp4", ".wav": "audio/wav", ".svg": "image/svg+xml", ".png": "image/png", ".ico": "image/x-icon" };
-const PRIVATE = new Set(["server.js", "check.js", "make-audio.py"]);
+const PRIVATE = new Set(["server.js", "auth-server.js", "check.js", "check-auth.js", "make-audio.py"]);
 
 http.createServer((req, res) => {
+  if (accounts(req, res)) return;
   const fail = code => { res.writeHead(code, { "Content-Type": "text/plain" }); res.end(String(code)); };
   if (req.method !== "GET" && req.method !== "HEAD") return fail(405);
   let name;
@@ -16,7 +17,7 @@ http.createServer((req, res) => {
   if (!type || rel.startsWith("..") || path.isAbsolute(rel) || rel.split(path.sep).some(p => p.startsWith(".")) || PRIVATE.has(rel.toLowerCase())) return fail(404);
   fs.stat(file, (err, st) => {
     if (err || !st.isFile()) return fail(404);
-    const head = { "Content-Type": type, "Cache-Control": "no-cache", "X-Content-Type-Options": "nosniff", "Accept-Ranges": "bytes" };
+    const head = { "Content-Type": type, "Cache-Control": "no-cache", "X-Content-Type-Options": "nosniff", "X-Frame-Options": "SAMEORIGIN", "Accept-Ranges": "bytes" };
     // iPhones play audio only from a server that can send a part of the file
     const m = /^bytes=(\d*)-(\d*)$/.exec(req.headers.range || ""), part = m && (m[1] || m[2]);
     const start = part ? (m[1] ? +m[1] : Math.max(0, st.size - +m[2])) : 0, end = part && m[1] && m[2] ? Math.min(+m[2], st.size - 1) : st.size - 1;

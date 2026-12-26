@@ -8,7 +8,7 @@ const STAR = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0l2.2 9.8
 
 const store = {
   get(k, d) { try { return JSON.parse(localStorage.getItem("suhayl." + k)) ?? d; } catch { return d; } },
-  set(k, v) { try { localStorage.setItem("suhayl." + k, JSON.stringify(v)); } catch {} }
+  set(k, v) { try { localStorage.setItem("suhayl." + k, JSON.stringify(v)); } catch {} syncSoon(k); }
 };
 const $ = s => document.querySelector(s);
 const today = () => Math.floor((Date.now() - new Date().getTimezoneOffset() * 60000) / 864e5);
@@ -372,7 +372,7 @@ const writingTask = id => WRITING.flatMap(w => w.tasks).find(t => t.id === id);
 function writing() {
   const drafts = store.get("drafts", {}), w = topicOf("writing", WRITING);
   show(`<div class="wrap narrow writing"><h1>Yozish</h1>
-    <p class="lead">Imtihonda uchala matnga 60 daqiqa beriladi. Hozir darajangizga mos bittasini yozing. Matningiz shu qurilmada saqlanadi.</p>
+    <p class="lead">Imtihonda uchala matnga 60 daqiqa beriladi. Hozir darajangizga mos bittasini yozing. Matningiz ${user ? "akkauntingizda" : "shu qurilmada"} saqlanadi.</p>
         ${topicPicker("writing", WRITING)}
     <h2>Sizga kelgan xat</h2>${ar(w.mail, "p", "text mail")}
     ${byLevel(w.tasks, t => `<section class="task"><div class="tools"><h2>${t.title}</h2><span>${badge(t.level)} ${t.target}</span></div>
@@ -557,9 +557,9 @@ document.addEventListener("input", e => {
 });
 document.addEventListener("submit", e => { e.preventDefault(); if (e.target.id === "profile") saveProfile(e.target); });
 
-const ROUTES = { "": home, "#/": home, "#/today": todayPage, "#/practice": practice, "#/test": test, "#/result": result, "#/mistakes": mistakesPage, "#/words": words, "#/writing": writing, "#/speaking": speaking, "#/mock": mockPage, "#/articles": articles, "#/level": levelPage, "#/settings": settingsPage, "#/place": placePage, "#/course": coursePage };
-function route() { clearInterval(ticker); hush(); stopTalk(); open = false; const [, kind, id] = location.hash.match(/^#\/(articles|course)\/([\w-]+)$/) || []; !level() && location.hash !== "#/place" ? levelPage() : id ? (kind === "course" ? lesson : article)(id) : (ROUTES[location.hash] || home)(); scrollTo(0, 0); }
+const ROUTES = { "": home, "#/": home, "#/today": todayPage, "#/practice": practice, "#/test": test, "#/result": result, "#/mistakes": mistakesPage, "#/words": words, "#/writing": writing, "#/speaking": speaking, "#/mock": mockPage, "#/articles": articles, "#/level": levelPage, "#/settings": settingsPage, "#/login": () => authPage("login"), "#/signup": () => authPage("signup"), "#/place": placePage, "#/course": coursePage };
+function route() { clearInterval(ticker); hush(); stopTalk(); open = false; const [, kind, id] = location.hash.match(/^#\/(articles|course)\/([\w-]+)$/) || []; !level() && !["#/place", "#/login", "#/signup"].includes(location.hash) ? levelPage() : id ? (kind === "course" ? lesson : article)(id) : (ROUTES[location.hash] || home)(); scrollTo(0, 0); }
 addEventListener("hashchange", () => { if (location.hash === "#app") return app.focus(); route(); app.focus({ preventScroll: true }); });
 // The voice list can arrive late: refresh pages that depend on it
 window.speechSynthesis?.addEventListener?.("voiceschanged", () => { if (["today", "practice", "test", "words"].includes(document.body.dataset.page) && [document.body, app].includes(document.activeElement)) route(); });
-initShell(); initNoise(); route();
+initShell(); initNoise(); startAccount();

@@ -42,12 +42,7 @@ let session = null, ticker = null, talk = null;
 function show(html, page) {
   app.innerHTML = html;
   document.body.dataset.page = page;
-  document.querySelectorAll("nav a").forEach(a => a.toggleAttribute("aria-current", (location.hash + "/").startsWith(a.getAttribute("href") + "/")));
-  const n = mistakes().length, count = $("#count");
-  count.hidden = !n; count.textContent = n;
-  const mine = level(), chip = $("#mylevel");
-  document.body.classList.toggle("first", !mine); // no menu until the level is known
-  chip.hidden = !mine; chip.innerHTML = mine ? `<span>Daraja</span> ${badge(mine)}` : ""; chip.setAttribute("aria-label", `Darajangiz ${mine}. O‘zgartirish`);
+  drawShell(page);
 }
 
 /* ---------- Arabic voice ---------- */
@@ -108,10 +103,10 @@ function home() {
   <section class="wrap exam">
     <h2>Imtihonda sizni nima kutadi</h2>
     <dl>
-      <div><dt>Tinglash</dt><dd>35 topshiriq, 45 daqiqa</dd></div>
-      <div><dt>O‘qish</dt><dd>35 topshiriq, 60 daqiqa</dd></div>
-      <div><dt>Yozish</dt><dd>2 ta xat va 1 ta maqola, 60 daqiqa</dd></div>
-      <div><dt>Gapirish</dt><dd>4 qism, 15 daqiqa</dd></div>
+      <div>${tile("headphones")}<dt>Tinglash</dt><dd>35 topshiriq, 45 daqiqa</dd></div>
+      <div>${tile("book")}<dt>O‘qish</dt><dd>35 topshiriq, 60 daqiqa</dd></div>
+      <div>${tile("pen")}<dt>Yozish</dt><dd>2 ta xat va 1 ta maqola, 60 daqiqa</dd></div>
+      <div>${tile("mic")}<dt>Gapirish</dt><dd>4 qism, 15 daqiqa</dd></div>
     </dl>
     <p><a class="btn ghost" href="#/mock">Sinov imtihonini topshirish</a></p>
     <p>Har bo‘lim 75 ballik shkalada baholanadi, daraja to‘rttasining o‘rtachasidan chiqadi: 38 dan B1, 51 dan B2, 65 dan C1.</p>
@@ -128,36 +123,47 @@ function drawFamily(i) {
 
 /* ---------- Today: a plan with all kinds of work ---------- */
 function tasksFor(d) {
-  const mine = SETS.filter(s => s.level === level() && canUse(s)), pool = [...main(mine), ...mine.filter(s => !s.theme)], set = pool[d % pool.length], letter = topicOf("writing", WRITING).tasks.find(t => t.level === level()), speak = d % 2 === 1, due = queue().length;
+  const mine = SETS.filter(s => s.level === level() && canUse(s)), pool = [...main(mine), ...mine.filter(s => !s.theme)], set = pool[d % pool.length], letter = topicOf("writing", WRITING).tasks.find(t => t.level === level()), speak = d % 2 === 1, due = queue().length, read = set.type === "read";
   return [
-    { key: "words", title: "So‘zlarni takrorlash", note: due ? `Bugun ${due} ta so‘z navbatda` : "Bugunga so‘z qolmadi", href: "#/words", min: 5 },
-    { key: "input", title: set.type === "read" ? "Matn o‘qish" : "Tinglash", note: set.title, set: set.id, min: 7 },
-    { key: "grammar", title: "Grammatika", note: "5 ta savol, izohi darhol chiqadi", set: "daily-g", min: 5 },
-    speak ? { key: "output", title: "Gapirish", note: `${topicOf("speaking", SPEAKING).title}, ovozingizni yozib tinglang`, href: "#/speaking", min: 12 }
-      : { key: "output", title: "Yozish", note: `${letter.title}: ${topicOf("writing", WRITING).title}, ${letter.target}`, href: "#/writing", min: { B1: 10, B2: 25, C1: 35 }[level()] }
+    { key: "words", ic: "words", short: "So‘zlar", title: "So‘zlarni takrorlash", note: due ? `Bugun ${due} ta so‘z navbatda` : "Bugunga so‘z qolmadi", href: "#/words", min: 5 },
+    { key: "input", ic: read ? "book" : "headphones", short: read ? "O‘qish" : "Tinglash", title: read ? "Matn o‘qish" : "Tinglash", note: set.title, set: set.id, min: 7 },
+    { key: "grammar", ic: "grammar", short: "Grammatika", title: "Grammatika", note: "5 ta savol, izohi darhol chiqadi", set: "daily-g", min: 5 },
+    speak ? { key: "output", ic: "mic", short: "Gapirish", title: "Gapirish", note: `${topicOf("speaking", SPEAKING).title}, ovozingizni yozib tinglang`, href: "#/speaking", min: 12 }
+      : { key: "output", ic: "pen", short: "Yozish", title: "Yozish", note: `${letter.title}: ${topicOf("writing", WRITING).title}, ${letter.target}`, href: "#/writing", min: { B1: 10, B2: 25, C1: 35 }[level()] }
   ];
 }
+const taskLink = (t, cls, inner) => t.href ? `<a class="${cls}" href="${t.href}">${inner}</a>` : `<button class="${cls}" data-set="${t.set}" data-key="${t.key}">${inner}</button>`;
+// Today's four exercises as a constellation: a finished one lights its star
+function constellation(tasks, done, now) {
+  const at = [[44, 118], [142, 52], [240, 96], [334, 34]], lit = tasks.map(t => done.includes(t.key));
+  return `<svg class="stars4" viewBox="0 0 380 170" role="img" aria-label="Bugungi 4 mashqdan ${lit.filter(Boolean).length} tasi bajarildi">
+    ${at.slice(1).map((p, i) => `<path class="${lit[i] && lit[i + 1] ? "lit" : ""}" d="M${at[i]}L${p}"/>`).join("")}
+    ${tasks.map((t, i) => { const [x, y] = at[i], k = lit[i] ? 1.5 : 1.1; return `<g class="${lit[i] ? "on" : t === now ? "next" : ""}">${lit[i] || t === now ? `<circle cx="${x}" cy="${y}" r="26"/>` : ""}<path transform="translate(${x - 12 * k} ${y - 12 * k}) scale(${k})" d="M12 0l2.2 9.8L24 12l-9.8 2.2L12 24l-2.2-9.8L0 12l9.8-2.2z"/><text x="${x}" y="${y + 44}">${t.short}</text></g>`; }).join("")}</svg>`;
+}
 function todayPage() {
-  const d = today(), log = store.get("log", {}), done = log[d] || [], plan = store.get("plan", {}), tasks = tasksFor(d), now = tasks.find(t => !done.includes(t.key));
-  const left = plan.date ? Math.round((Date.parse(plan.date) - d * 864e5) / 864e5) : null;
+  const d = today(), log = store.get("log", {}), done = log[d] || [], plan = store.get("plan", {}), tasks = tasksFor(d), now = tasks.find(t => !done.includes(t.key)), n = tasks.filter(t => done.includes(t.key)).length;
+  const exam = examDay(), left = exam === null ? null : exam - d, name = profile().name, mine = level();
   const monday = d - (d + 3) % 7; // day 0 (1970-01-01) was a Thursday
-  const days = ["Du", "Se", "Cho", "Pa", "Ju", "Sha", "Ya"];
-  show(`<div class="wrap narrow">
-    <h1>Bugun</h1>
-    <p class="lead">${left > 0 ? `Imtihongacha ${left} kun. ` : left === 0 ? "Imtihon bugun. Omad! " : ""}${plan.when ? `Rejangiz: ${WHEN[plan.when].toLowerCase()} shug‘ullanish.` : "To‘rtta mashq, hammasi darajangizga mos. Vaqtingiz kam bo‘lsa, bittasini bajaring."}</p>
-    ${tasks.map(t => `<${t.href ? `a href="${t.href}"` : `button data-set="${t.set}" data-key="${t.key}"`} class="row ${done.includes(t.key) ? "done" : ""} ${t === now ? "now" : ""}">
-      <span class="tick">${STAR}</span><span><strong>${t.title}</strong><small>${t.note}${done.includes(t.key) ? "" : `, ${t.min} daqiqa`}</small></span><span class="meta">${done.includes(t.key) ? "Bajarildi" : t === now ? "Boshlash" : ""}</span></${t.href ? "a" : "button"}>`).join("")}
-    <div class="week" role="img" aria-label="Shu hafta ${days.filter((_, i) => (log[monday + i] || []).length).length} kun shug‘ullandingiz">${days.map((n, i) =>
-      `<span class="${(log[monday + i] || []).length ? "on" : ""} ${monday + i === d ? "now" : ""}">${STAR}<small>${n}</small></span>`).join("")}</div>
-    ${now ? "" : `<p class="why">Bugungi mashqlar tugadi. Yana xohlasangiz, <a href="#/articles">maqola o‘qing</a> yoki <a href="#/practice">mashq tanlang</a>.</p>`}
-    ${store.get("placeres", null) ? "" : `<a class="row" href="#/place"><span><strong>Darajangizni aniqlang</strong><small>${level()} ni o‘zingiz tanlagansiz. Test uni aniq ko‘rsatadi.</small></span><span class="meta">15–40 daqiqa</span></a>`}
-    <details class="fold"><summary>Imtihon sanasi va vaqt rejasi</summary><form class="plan" id="plan">
-      <p>Aniq vaqt belgilang: «qachondir» degan reja odatda bajarilmaydi.</p>
-      <label>Imtihon sanasi<input type="date" name="date" value="${plan.date || ""}"></label>
-      <label>Qachon shug‘ullanasiz?<select name="when"><option value="">Tanlang</option>${Object.entries(WHEN).map(([k, v]) => `<option value="${k}" ${plan.when === k ? "selected" : ""}>${v}</option>`).join("")}</select></label>
-      <button class="btn ghost">Saqlash</button></form></details>
-    ${backupBox()}
-  </div>`, "today");
+  const days = ["Du", "Se", "Cho", "Pa", "Ju", "Sha", "Ya"], week = days.map((_, i) => (log[monday + i] || []).length > 0);
+  const sets = SETS.filter(s => s.level === mine && canUse(s)), solved = store.get("solved", {}), read = store.get("read", []);
+  const bar = (title, v, all) => `<div class="pbar"><span>${title}</span><b>${v} / ${all}</b><i><u style="width:${all ? Math.min(100, v / all * 100) : 0}%"></u></i></div>`;
+  show(`<div class="wrap today"><section class="hero-day">${night(70)}
+      <div><h1>Assalomu alaykum${name ? `, ${esc(name)}` : ""}!</h1>
+      <p>${now ? (n ? `${n} ta yulduz yondi, ${4 - n} ta qoldi.` : "Bugun to‘rtta qisqa mashq bor. Har biri bitta yulduzni yoqadi.") : "To‘rt yulduz ham yondi. Bugungi reja tugadi."}${plan.when && now ? ` Vaqtingiz: ${WHEN[plan.when].toLowerCase()}.` : ""}</p>
+      ${now ? taskLink(now, "btn light", `${icon("play")}<span>${now.title}<small>${now.min} daqiqa</small></span>`) : `<a class="btn light" href="#/articles">${icon("book")}<span>Maqola o‘qish<small>vaqtingiz bo‘lsa</small></span></a>`}</div>
+      ${constellation(tasks, done, now)}</section>
+    <div class="cols"><div>
+      <section class="panel plan4"><header>${tile("home")}<div><h2>Bugungi reja</h2><p>${now ? `Yana ${tasks.filter(t => !done.includes(t.key)).reduce((s, t) => s + t.min, 0)} daqiqa. Vaqtingiz kam bo‘lsa, bittasini bajaring.` : "Hammasi bajarildi"}</p></div><b class="tally">${n} / 4</b></header>
+        <div class="list flat">${tasks.map(t => { const ok = done.includes(t.key); return taskLink(t, `row ${ok ? "done" : ""} ${t === now ? "now" : ""}`, `${ok ? `<span class="tile lit">${STAR}</span>` : tile(t.ic)}<span><strong>${t.title}</strong><small>${t.note}</small></span><span class="meta">${ok ? "Bajarildi" : t === now ? "Boshlash" : `${t.min} daqiqa`}</span>`); }).join("")}</div></section>
+      ${store.get("placeres", null) ? "" : `<a class="row nudge" href="#/place">${tile("target")}<span><strong>Darajangizni aniqlang</strong><small>${mine} ni o‘zingiz tanlagansiz. Test uni aniq ko‘rsatadi, 15–40 daqiqa.</small></span>${icon("right")}</a>`}
+    </div><div>
+      <section class="panel exam-day"><header>${tile("calendar")}<div><h2>Imtihon</h2></div>${left === null ? "" : `<a class="small-link" href="#/settings" data-part="set-profile">O‘zgartirish</a>`}</header>
+        ${left === null ? `<p>Sana belgilasangiz, qancha kun qolgani shu yerda turadi.</p><a class="btn ghost" href="#/settings" data-part="set-profile">Sanani belgilash</a>`
+          : left > 0 ? `<p class="big"><b>${left}</b> kun qoldi</p><p>${dayName(exam)}</p>` : left === 0 ? `<p class="big"><b>Bugun</b></p><p>Omad! Oson savollardan boshlang.</p>` : `<p>${dayName(exam)}dagi imtihon o‘tdi. Yangi sana belgilang.</p>`}</section>
+      <section class="panel"><header>${tile("chart")}<div><h2>Bu hafta</h2><p>${week.filter(Boolean).length ? `${week.filter(Boolean).length} kun shug‘ullandingiz` : "Birinchi yulduzni bugun yoqing"}</p></div></header>
+        <div class="week" role="img" aria-label="Shu hafta ${week.filter(Boolean).length} kun shug‘ullandingiz">${days.map((x, i) => `<span class="${week[i] ? "on" : ""} ${monday + i === d ? "now" : ""}">${STAR}<small>${x}</small></span>`).join("")}</div>
+        ${bar(`${mine} mashqlari`, sets.filter(s => solved[s.id] !== undefined).length, sets.length)}${bar("O‘rganilgan so‘zlar", wordsKnown(), deck().length)}${bar("O‘qilgan maqolalar", ARTICLES.filter(a => read.includes(a.id)).length, ARTICLES.length)}</section>
+    </div></div></div>`, "today");
 }
 const WHEN = { morning: "Ertalab, nonushtadan keyin", lunch: "Tushlikdan keyin", evening: "Kechki ovqatdan keyin", night: "Uxlashdan oldin" };
 
@@ -170,22 +176,22 @@ function practice() {
   const rows = t => { const all = SETS.filter(s => s.type === t && s.level === lv);
     return [...main(all), ...all.filter(s => !s.theme)].map(s => row(`data-set="${s.id}"`, s.title, canUse(s) ? score(s.id, s.questions.length) : "Bu qurilmada arabcha ovoz yo‘q", badge(lv), solved[s.id] !== undefined)).join(""); };
   const rules = lv === "B1" ? "B1" : "B2", letter = WRITING[0].tasks.find(t => t.level === lv);
-  show(`<div class="wrap narrow">
-    <h1>Mashqlar</h1>
-    <div class="tabs" role="group" aria-label="Daraja">${LV.map(l => `<button data-view="${l}" aria-pressed="${l === lv}">${l}<small>${l === level() ? "Sizning darajangiz" : LV.indexOf(l) < LV.indexOf(level()) ? "Osonroq" : "Qiyinroq"}</small></button>`).join("")}</div>
-    <h2>O‘qish</h2>${rows("read")}${row('href="#/articles"', "Maqolalar", "Uzunroq matnlar: tarjima, lug‘at va ovoz bilan", `${ARTICLES.filter(a => a.level === lv).length} ta ${badge(lv)}`)}
-    <h2>Tinglash</h2>${rows("listen")}
-    <h2>Grammatika</h2>${lv === "C1" ? `<p class="hint">C1 uchun alohida qoidalar hali yo‘q. Eng qiyinlari shular:</p>` : ""}
-    ${GRAMMAR.map(g => [g, g.questions.filter(q => q.level === rules).length]).filter(x => x[1]).map(([g, n]) => row(`data-set="${g.id}" data-lv="${rules}"`, g.title, score(`${g.id}-${rules}`, n), badge(rules), solved[`${g.id}-${rules}`] !== undefined)).join("")}
-    ${lv === level() ? `<h2>Yozish va gapirish</h2>${row('href="#/writing"', letter.title, `${letter.target}, ${WRITING.length} xil mavzu`, badge(lv))}${row('href="#/speaking"', "Suhbat", `Darajangizga mos savollar, ${SPEAKING.length} xil mavzu`, badge(lv))}` : ""}
-    <fieldset class="mode"><legend>O‘qish va tinglash mashqlari qanday ochilsin?</legend>
-      <label><input type="radio" name="help" value="1" ${store.get("help", true) ? "checked" : ""}><span><b>Yordam bilan</b> Harakatlar va lug‘at bor, vaqt cheklanmagan</span></label>
-      <label><input type="radio" name="help" value="" ${store.get("help", true) ? "" : "checked"}><span><b>Imtihondagidek</b> Harakatsiz matn, lug‘atsiz, vaqt bilan</span></label></fieldset>
-    <h2>O‘zingizni sinang</h2>${row('href="#/mock"', "Sinov imtihoni", "Hamma daraja uchun bitta test: 35 tinglash, 35 o‘qish, 45 + 60 daqiqa", LV.map(badge).join(" "))}
-    <details class="fold"><summary>Daraja kalkulyatori</summary><section class="calc"><p>To‘rt bo‘lim ballini kiriting (0–75). Zaif bo‘limni kuchlisi qoplashi mumkin.</p>
-      <div>${["Tinglash", "O‘qish", "Yozish", "Gapirish"].map(n => `<label>${n}<input type="number" min="0" max="75" inputmode="numeric" data-calc></label>`).join("")}</div>
-      <p id="level" role="status"></p></section></details>
-  </div>`, "practice");
+  const group = (ic, title, body, note = "") => `<section class="panel"><header>${tile(ic)}<div><h2>${title}</h2>${note ? `<p>${note}</p>` : ""}</div></header><div class="list flat">${body}</div></section>`;
+  show(`<div class="wrap">
+    <h1>Mashqlar</h1><p class="lead">Boshqa darajadagi mashqni ham ochishingiz mumkin. Yulduz yongan bo‘lsa, mashq ishlangan.</p>
+    <div class="ptop"><div class="tabs" role="group" aria-label="Daraja">${LV.map(l => `<button data-view="${l}" aria-pressed="${l === lv}">${l}<small>${l === level() ? "Sizning darajangiz" : LV.indexOf(l) < LV.indexOf(level()) ? "Osonroq" : "Qiyinroq"}</small></button>`).join("")}</div>
+    <fieldset class="two"><legend class="vh">O‘qish va tinglash mashqlari qanday ochilsin?</legend>${choice("help", "1", store.get("help", true), "Yordam bilan", "Harakatlar va lug‘at bor")}${choice("help", "", !store.get("help", true), "Imtihondagidek", "Harakatsiz, vaqt bilan")}</fieldset></div>
+    <div class="cols even"><div>
+      ${group("book", "O‘qish", `${rows("read")}${row('href="#/articles"', "Maqolalar", "Uzunroq matnlar: tarjima, lug‘at va ovoz bilan", `${ARTICLES.filter(a => a.level === lv).length} ta ${badge(lv)}`)}`)}
+      ${group("grammar", "Grammatika", GRAMMAR.map(g => [g, g.questions.filter(q => q.level === rules).length]).filter(x => x[1]).map(([g, n]) => row(`data-set="${g.id}" data-lv="${rules}"`, g.title, score(`${g.id}-${rules}`, n), badge(rules), solved[`${g.id}-${rules}`] !== undefined)).join(""), lv === "C1" ? "C1 uchun alohida qoidalar hali yo‘q. Eng qiyinlari shular." : "")}
+    </div><div>
+      ${group("headphones", "Tinglash", rows("listen"))}
+      ${lv === level() ? group("pen", "Yozish va gapirish", `${row('href="#/writing"', letter.title, `${letter.target}, ${WRITING.length} xil mavzu`, badge(lv))}${row('href="#/speaking"', "Suhbat", `Darajangizga mos savollar, ${SPEAKING.length} xil mavzu`, badge(lv))}`) : ""}
+      ${group("exam", "O‘zingizni sinang", row('href="#/mock"', "Sinov imtihoni", "Hamma daraja uchun bitta test: 35 tinglash, 35 o‘qish, 45 + 60 daqiqa", LV.map(badge).join(" ")))}
+      <section class="panel"><details class="fold"><summary>Daraja kalkulyatori</summary><div class="calc"><p>To‘rt bo‘lim ballini kiriting (0–75). Zaif bo‘limni kuchlisi qoplashi mumkin.</p>
+        <div>${["Tinglash", "O‘qish", "Yozish", "Gapirish"].map(n => `<label>${n}<input type="number" min="0" max="75" inputmode="numeric" data-calc></label>`).join("")}</div>
+        <p id="level" role="status"></p></div></details></section>
+    </div></div></div>`, "practice");
 }
 function calc() {
   const v = [...document.querySelectorAll("[data-calc]")].map(i => i.value === "" ? NaN : +i.value);
@@ -306,7 +312,7 @@ function mistakesPage() {
   const list = pick(mistakes());
   show(`<div class="wrap narrow review"><h1>Xatolarim</h1>${list.length
     ? `<p class="lead">Savol to‘g‘ri javob berganingizcha shu yerda turadi. Ertaga qayta ishlasangiz, bugungidan foydaliroq.</p><button class="btn" data-act="retry">Qayta ishlash</button>
-       ${list.map(({ q, set }) => `<details><summary>${badge(levelOf({ q, set }))} <span>${mix(q.rule || set.title)}</span><small>${{ read: "O‘qish", listen: "Tinglash", grammar: "Grammatika" }[set.type]}</small></summary>${reviewItem(q)}</details>`).join("")}`
+       <div class="list">${list.map(({ q, set }) => `<details><summary>${badge(levelOf({ q, set }))} <span>${mix(q.rule || set.title)}</span><small>${{ read: "O‘qish", listen: "Tinglash", grammar: "Grammatika" }[set.type]}</small></summary>${reviewItem(q)}</details>`).join("")}</div>`
     : `<p class="lead">Hozircha xato yo‘q. Adashgan har bir savolingiz izohi bilan shu yerga tushadi.</p><a class="btn" href="#/practice">Mashq tanlash</a>`}</div>`, "mistakes");
 }
 
@@ -405,8 +411,8 @@ function speaking() {
   show(`<div class="wrap narrow"><h1>Gapirish</h1>
     <p class="lead">${steps().length} ta savolga birin-ketin javob berasiz, vaqtni sayt o‘zi yuritadi. Ovozingiz faqat shu sahifada turadi, hech qayerga yuborilmaydi.</p>
     ${topicPicker("speaking", SPEAKING)}
-    ${level() === "C1" ? "" : `<fieldset class="mode"><legend>Qaysi savollar?</legend><label><input type="radio" name="talk" value="" ${fullTalk ? "" : "checked"}><span><b>Darajamga mos</b> ${level() === "B1" ? "1-qism: o‘zingiz haqingizda va rasmlar" : "1 va 2-qism: tanish mavzular va hikoya"}</span></label><label><input type="radio" name="talk" value="1" ${fullTalk ? "checked" : ""}><span><b>To‘liq imtihon</b> 4 qismning hammasi, bahsli mavzu bilan</span></label></fieldset>`}
-    <ul class="facts"><li>To‘xtab qolsangiz, misol yoki shaxsiy tajriba qo‘shing.</li>${steps().some(s => s.part === "2") ? "<li>2-qismda oldin 1 daqiqa tayyorlanasiz. Har uch savolga javob bering.</li>" : ""}${steps().some(s => s.part === "3") ? "<li>3-qismda har ikki tomondan 2 tadan band ayting.</li>" : ""}</ul>
+    ${level() === "C1" ? "" : `<fieldset class="two"><legend>Qaysi savollar?</legend>${choice("talk", "", !fullTalk, "Darajamga mos", level() === "B1" ? "1-qism: o‘zingiz haqingizda va rasmlar" : "1 va 2-qism: tanish mavzular va hikoya")}${choice("talk", "1", fullTalk, "To‘liq imtihon", "4 qismning hammasi, bahsli mavzu bilan")}</fieldset>`}
+    <ul class="facts gapup"><li>To‘xtab qolsangiz, misol yoki shaxsiy tajriba qo‘shing.</li>${steps().some(s => s.part === "2") ? "<li>2-qismda oldin 1 daqiqa tayyorlanasiz. Har uch savolga javob bering.</li>" : ""}${steps().some(s => s.part === "3") ? "<li>3-qismda har ikki tomondan 2 tadan band ayting.</li>" : ""}</ul>
     <div class="foot"><button class="btn" data-talk="mic">Mikrofon bilan boshlash</button><button class="btn ghost" data-talk="nomic">Yozib olmasdan mashq qilish</button></div></div>`, "speaking");
 }
 async function startTalk(mic) {
@@ -538,16 +544,11 @@ document.addEventListener("input", e => {
   if (t.name === "talk") { fullTalk = !!t.value; speaking(); $("[name=talk]:checked").focus({ preventScroll: true }); }
   if (t.tagName === "TEXTAREA") { store.set("drafts", { ...store.get("drafts", {}), [t.id]: t.value }); showCount(writingTask(t.id)); }
 });
-document.addEventListener("submit", e => {
-  e.preventDefault();
-  const f = new FormData(e.target);
-  store.set("plan", { date: f.get("date"), when: f.get("when") });
-  todayPage(); scrollTo(0, 0); app.focus({ preventScroll: true });
-});
+document.addEventListener("submit", e => { e.preventDefault(); if (e.target.id === "profile") saveProfile(e.target); });
 
-const ROUTES = { "": home, "#/": home, "#/today": todayPage, "#/practice": practice, "#/test": test, "#/result": result, "#/mistakes": mistakesPage, "#/words": words, "#/writing": writing, "#/speaking": speaking, "#/mock": mockPage, "#/articles": articles, "#/level": levelPage, "#/place": placePage };
+const ROUTES = { "": home, "#/": home, "#/today": todayPage, "#/practice": practice, "#/test": test, "#/result": result, "#/mistakes": mistakesPage, "#/words": words, "#/writing": writing, "#/speaking": speaking, "#/mock": mockPage, "#/articles": articles, "#/level": levelPage, "#/settings": settingsPage, "#/place": placePage };
 function route() { clearInterval(ticker); hush(); stopTalk(); open = false; const id = location.hash.match(/^#\/articles\/(\w+)$/)?.[1]; !level() && location.hash !== "#/place" ? levelPage() : id ? article(id) : (ROUTES[location.hash] || home)(); scrollTo(0, 0); }
 addEventListener("hashchange", () => { if (location.hash === "#app") return app.focus(); route(); app.focus({ preventScroll: true }); });
 // The voice list can arrive late: refresh pages that depend on it
 window.speechSynthesis?.addEventListener?.("voiceschanged", () => { if (["today", "practice", "test", "words"].includes(document.body.dataset.page) && [document.body, app].includes(document.activeElement)) route(); });
-route();
+initShell(); initNoise(); route();

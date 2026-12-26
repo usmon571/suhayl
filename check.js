@@ -43,7 +43,7 @@ for (const a of ARTICLES) {
 for (const w of WORDS) if (!w.uz || !w.root || !w.ex || !w.exuz) fail(w.ar, "missing field");
 unique(WRITING.flatMap(w => w.tasks.map(t => t.id)), "writing id");
 for (const s of SPEAKING) if (s.steps.length !== 8) fail(s.title, "8 steps expected");
-const text = ["data.js", "articles.js", "mock-data.js", "mock.js", "reader.js", "level.js", "place.js", "place-data.js"].map(f => fs.readFileSync(`${__dirname}/${f}`, "utf8")).join("\n");
+const text = ["data.js", "articles.js", "mock-data.js", "mock.js", "reader.js", "level.js", "shell.js", "noise.js", "place.js", "place-data.js"].map(f => fs.readFileSync(`${__dirname}/${f}`, "utf8")).join("\n");
 for (const m of text.matchAll(/[og]['`ʻʼ]/g)) fail("apostrophe", text.slice(m.index - 15, m.index + 10));
 
 // Mock exam: the agency's part sizes, valid answers, bank options used once

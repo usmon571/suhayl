@@ -12,7 +12,7 @@ const level = () => { const l = store.get("level", null); return LV.includes(l) 
 const levelOf = ({ q, set }) => q.level || set.level;
 const badge = l => `<b class="lv lv-${l}" title="${l} daraja">${l}</b>`;
 // The learner's own level first; the other levels stay one tap away
-const byLevel = (list, row) => { const mine = level(), rows = l => list.filter(x => x.level === l).map(row).join("");
+const byLevel = (list, row, cls = "") => { const mine = level(), rows = l => `<div class="${cls}">${list.filter(x => x.level === l).map(row).join("")}</div>`;
   return rows(mine) + LV.filter(l => l !== mine).map(l => `<details class="more"><summary>${badge(l)} ${LV.indexOf(l) < LV.indexOf(mine) ? "Osonroq" : "Qiyinroq"} <small>${list.filter(x => x.level === l).length} ta</small></summary>${rows(l)}</details>`).join(""); };
 
 function levelPage() {

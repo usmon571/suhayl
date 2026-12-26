@@ -24,6 +24,7 @@
 <script src="data.js"></script>
 <script src="articles.js"></script>
 <script src="mock-data.js"></script>
+<script src="place-data.js"></script>
 <script>
 const KEY = "suhayl.review", load = () => { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch { return {}; } };
 const state = load(), save = () => localStorage.setItem(KEY, JSON.stringify(state));
@@ -35,6 +36,7 @@ const items = [
   ...ARTICLES.map(a => ({ id: a.id, group: "Maqolalar", title: `${a.title} (${a.level})`, html: `<p>Manba: ${a.src}</p>${ar(a.ar)}${a.paras.map((p, i) => `${sound(`audio/${a.id}-${i + 1}.mp3`)}${ar(p[0])}<p>${p[1]}</p>`).join("")}${(a.orig || []).map(o => `<p>Asl matn: ${o[0]}</p>${ar(o[1])}`).join("")}${glosses(a)}${a.questions.map(quiz).join("")}` })),
   ...SETS.map(s => ({ id: s.id, group: s.theme ? "Sahobalar va Islom" : "Umumiy matnlar", title: `${s.title} (${s.level})`, html: `${s.src ? `<p>Manba: ${s.src}</p>` : ""}${s.audio ? sound(s.audio) : ""}${ar(s.text)}${glosses(s)}${s.questions.map(quiz).join("")}` })),
   ...GRAMMAR.flatMap(g => g.questions.map(q => ({ id: q.id, group: "Grammatika", title: `${q.rule} (${q.level})`, html: quiz(q) }))),
+  ...Object.entries(LANG).flatMap(([l, qs]) => qs.map((q, i) => ({ id: q.id, group: "Daraja testi", title: `${l}, ${i + 1}-savol`, html: quiz(q) }))),
   ...MOCKS.flatMap(m => ["listen", "read"].flatMap(k => m[k].map((p, i) => ({ id: `${m.id}-${k}-${i + 1}`, group: "Sinov imtihoni", title: `${k === "listen" ? "Tinglash" : "O‘qish"}, ${i + 1}-qism`,
     html: `${ar(p.ask)}${(p.tracks || []).map((t, j) => sound(`audio/${m.id}-${i + 1}-${j + 1}.mp3`) + [].concat(t).map(x => ar(x)).join("")).join("")}${(p.text || []).map(x => ar(x)).join("")}${p.items.map(x => x.o ? quiz(x) : `${ar(x.q, "p", "q")}<p>Javob: ${ar(p.bank[x.a], "b", "")}. ${x.why}</p>`).join("")}` })))),
   ...WORDS.map(w => ({ id: "w:" + w.ar, group: "So‘zlar", title: w.uz, html: `${ar(w.ar)}<p>Ildizi: ${ar(w.root, "span", "")}. ${w.note || ""}</p>${ar(w.ex)}<p>${w.exuz}</p>` })),

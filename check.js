@@ -15,6 +15,15 @@ for (const q of questions) {
   const right = q.why.map((w, i) => w.startsWith("To‘g‘ri.") ? i : -1).filter(i => i >= 0);
   if (right.length !== 1 || right[0] !== q.a) fail(q.id, `answer ${q.a}, explained as ${right}`);
 }
+// Level test: six language questions per level, enough reading and listening for every level
+const { LANG, PARTS } = vm.runInNewContext(fs.readFileSync(__dirname + "/place-data.js", "utf8") + ";({LANG,PARTS})"), placeItems = Object.values(LANG).flat();
+unique([...questions, ...placeItems].map(q => q.id), "level test id");
+for (const l of PARTS.lang.levels) if (LANG[l]?.length !== 6) fail("level test " + l, "6 questions expected");
+for (const q of placeItems) if (q.o.length !== 4 || new Set(q.o).size !== 4 || !q.o[q.a] || !q.why) fail(q.id, "options");
+for (const k of ["read", "listen"]) for (const l of PARTS[k].levels) {
+  const sets = PARTS[k].sets[l].map(id => PRACTICE.find(s => s.id === id));
+  if (sets.some(s => s?.type !== k || s.level !== l) || sets.flatMap(s => s.questions).length < 4) fail(`level test ${k} ${l}`, "sets");
+}
 for (const s of SETS) if (!["B1", "B2", "C1"].includes(s.level)) fail(s.id, "no level");
 for (const q of GRAMMAR.flatMap(g => g.questions)) if (!["B1", "B2", "C1"].includes(q.level)) fail(q.id, "no level");
 for (const s of SETS) {
@@ -34,7 +43,7 @@ for (const a of ARTICLES) {
 for (const w of WORDS) if (!w.uz || !w.root || !w.ex || !w.exuz) fail(w.ar, "missing field");
 unique(WRITING.flatMap(w => w.tasks.map(t => t.id)), "writing id");
 for (const s of SPEAKING) if (s.steps.length !== 8) fail(s.title, "8 steps expected");
-const text = ["data.js", "articles.js", "mock-data.js", "mock.js", "reader.js", "level.js"].map(f => fs.readFileSync(`${__dirname}/${f}`, "utf8")).join("\n");
+const text = ["data.js", "articles.js", "mock-data.js", "mock.js", "reader.js", "level.js", "place.js", "place-data.js"].map(f => fs.readFileSync(`${__dirname}/${f}`, "utf8")).join("\n");
 for (const m of text.matchAll(/[og]['`ʻʼ]/g)) fail("apostrophe", text.slice(m.index - 15, m.index + 10));
 
 // Mock exam: the agency's part sizes, valid answers, bank options used once

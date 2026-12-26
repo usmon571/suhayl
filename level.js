@@ -7,40 +7,32 @@ const LEVELS = {
   C1: { name: "Murakkab matnlarni ham tushunaman", can: "Uzun matndagi nozik ma’nolarni sezaman, bahsli mavzuda bemalol gapiraman va yozaman.",
     ex: "تَبْدُو مُعْظَمُ التَّطْبِيقَاتِ مَجَّانِيَّةً، غَيْرَ أَنَّنَا نَدْفَعُ ثَمَنَهَا بِعُمْلَةٍ أُخْرَى هِيَ الِانْتِبَاهُ." }
 };
-const LV = Object.keys(LEVELS), CHECK = ["r1", "r2", "r3"]; // CHECK: one reading set per level for the short level test
+const LV = Object.keys(LEVELS);
 const level = () => { const l = store.get("level", null); return LV.includes(l) ? l : null; };
 const levelOf = ({ q, set }) => q.level || set.level;
 const badge = l => `<b class="lv lv-${l}" title="${l} daraja">${l}</b>`;
 // The learner's own level first; the other levels stay one tap away
 const byLevel = (list, row) => { const mine = level(), rows = l => list.filter(x => x.level === l).map(row).join("");
   return rows(mine) + LV.filter(l => l !== mine).map(l => `<details class="more"><summary>${badge(l)} ${LV.indexOf(l) < LV.indexOf(mine) ? "Osonroq" : "Qiyinroq"} <small>${list.filter(x => x.level === l).length} ta</small></summary>${rows(l)}</details>`).join(""); };
-let placed = null; // the level suggested by the short test
 
 function levelPage() {
-  const mine = level(), hint = placed || mine;
-  show(`<div class="wrap narrow levels"><h1>${placed ? `Sizga ${placed} daraja mos` : mine ? "Darajangizni o‘zgartirish" : "Arabchani qay darajada bilasiz?"}</h1>
-    <p class="lead">${placed ? "Bu qisqa testning taxminiy xulosasi. Rozi bo‘lsangiz, shu darajani bosing. Boshqasini tanlasangiz ham bo‘ladi."
-      : mine ? "Mashq, test va maqolalar yangi darajaga moslanadi. Natijalaringiz saqlanib qoladi."
-      : "Suhayl arab tili milliy sertifikatiga (B1–C1) tayyorlaydi. Darajangizni bossangiz, sizga mos mashq, test va maqolalarni ko‘rsatamiz. Keyin istalgan payt o‘zgartirasiz."}</p>
-    ${LV.map(l => `<button class="lcard ${l === hint ? "on" : ""}" data-level="${l}" ${l === hint ? 'aria-current="true"' : ""}><span class="ltop">${badge(l)}<strong>${LEVELS[l].name}</strong>${l === hint ? `<small>${placed ? "Tavsiya" : "Hozirgi"}</small>` : ""}</span>
-      <span>${LEVELS[l].can}</span>${ar(LEVELS[l].ex, "span", "lex")}</button>`).join("")}
-    <button class="row" data-act="place"><span><strong>${placed ? "Testni qayta ishlash" : "Bilmayman, tekshirib ko‘raman"}</strong><small>1 tadan 3 tagacha qisqa matn, har birida 3 ta savol. Matn sizga qiyin bo‘lsa, test o‘zi to‘xtaydi.</small></span><span class="meta">3–10 daqiqa</span></button>
-    ${placed && session?.place ? `<p><a href="#/result">Test javoblari va izohlari</a></p>` : ""}</div>`, "level");
+  placeDone = null; // the next visit to #/place starts a new test
+  const mine = level(), res = store.get("placeres", null), going = placeState();
+  show(`<div class="wrap narrow levels"><h1>${mine ? "Darajangiz" : "Avval darajangizni aniqlaymiz"}</h1>
+    <p class="lead">${mine ? "Mashq, test va maqolalar shu darajaga moslanadi. O‘zgartirsangiz, natijalaringiz saqlanib qoladi."
+      : "Suhayl arab tili milliy sertifikatiga (B1–C1) tayyorlaydi. Darajangizga qarab mos mashq, test va maqolalarni ko‘rsatamiz."}</p>
+    <section class="lcard advise"><span class="ltop"><strong>${going ? "Boshlagan testingiz turibdi" : res ? "Testni qayta topshirish" : "Daraja testidan o‘ting"}</strong>${res || going ? "" : "<small>Tavsiya</small>"}</span>
+      <p>${res && !going ? `Oxirgi natija: <b>${placeName(res)}</b>, ${new Date(res.day * 864e5).toLocaleDateString("ru-RU", { timeZone: "UTC" })}. Bir oydan keyin qayta topshirsangiz, o‘sishingiz ko‘rinadi.`
+        : "Grammatika, so‘z boyligi, o‘qish va tinglash tekshiriladi. Savollar javobingizga qarab qiyinlashadi yoki osonlashadi. 15–40 daqiqa ketadi."}</p>
+      <a class="btn" href="#/place">${going ? "Davom ettirish" : "Testga o‘tish"}</a></section>
+    <h2>${mine ? "Boshqa daraja tanlash" : "Yoki darajangizni o‘zingiz tanlang"}</h2>
+    ${mine ? "" : `<p class="hint">Darajangizni aniq bilsangiz. Testni keyin ham topshirsa bo‘ladi.</p>`}
+    ${LV.map(l => `<button class="lcard" data-level="${l}" ${l === mine ? 'aria-current="true"' : ""}><span class="ltop">${badge(l)}<strong>${LEVELS[l].name}</strong>${l === mine ? "<small>Hozirgi</small>" : ""}</span>
+      <span>${LEVELS[l].can}</span>${ar(LEVELS[l].ex, "span", "lex")}</button>`).join("")}</div>`, "level");
 }
 function setLevel(l) {
-  const first = !level(); store.set("level", l); placed = null; viewLv = null;
+  const first = !level(); store.set("level", l); viewLv = null;
   // On the first visit the learner goes on to the page the link was for
-  if (first && !["", "#/", "#/level", "#/test", "#/result"].includes(location.hash)) { route(); app.focus({ preventScroll: true }); }
+  if (first && !["", "#/", "#/level", "#/place"].includes(location.hash)) { route(); app.focus({ preventScroll: true }); }
   else location.hash = "#/today";
-}
-
-/* ---------- Short level test: three questions per level, stops at the first text that is too hard ---------- */
-const startPlace = () => start(CHECK.flatMap(id => { const set = SETS.find(s => s.id === id); return set.questions.map(q => ({ q, set })); }), { place: true });
-const passed = i => session.items.slice(i, i + 3).filter(x => session.picks[x.q.id] === x.q.a).length >= 2;
-// Called after a text's last question: true when the test is over
-const placeOver = () => session.at % 3 === 2 && (session.at === session.items.length - 1 || !passed(session.at - 2));
-function finishPlace() {
-  session.items = session.items.slice(0, session.at + 1); session.done = true;
-  placed = LV[Math.max(0, session.items.length / 3 - 1 - (passed(session.at - 2) ? 0 : 1))];
-  location.hash = "#/level";
 }

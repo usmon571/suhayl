@@ -198,3 +198,10 @@ textarea { font-size: 1.35rem; line-height: 2; resize: vertical; } .count { colo
 .fold { margin-top: 0; } .fold .plan, .fold .backup, .fold .calc { margin: 0; padding: 4px 4px 24px; border: 0; } .plan + .fold { margin-top: 0; }
 @media (max-width: 720px) { .mylevel span { display: none; } .top .mylevel { margin-left: auto; } .top .mylevel:not([hidden]) + .noise { margin-left: 0; } .tabs small { font-size: .75rem; } }
 #gloss:empty { display: none; }
+
+/* Level test */
+.lcard[aria-current] { border-color: var(--night); box-shadow: inset 0 0 0 1px var(--night); background: var(--pick); } .advise, .advise:hover { background: var(--tint); border-color: var(--night); padding: 22px 20px; } .advise .btn { justify-self: start; margin-top: 6px; }
+.levels > h2 { margin: 32px 0 8px; } .levels > .hint { margin: 0 0 14px; }
+.pstages { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; list-style: none; padding: 0; margin: 0 0 24px; font-size: .88rem; color: var(--soft); } .pstages li { border-top: 4px solid var(--line); padding-top: 6px; line-height: 1.35; } .pstages .past { border-color: var(--clay); } .pstages .now { border-color: var(--night); color: var(--ink); font-weight: 600; }
+.pskills { margin: 24px 0; } .pskills div { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 14px 4px; border-top: 1px solid var(--line); } .pskills dt { font-weight: 600; } .pskills dd { margin: 0; }
+.place .source { margin-bottom: 28px; } .place .opt { width: 100%; }

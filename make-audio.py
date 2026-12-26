@@ -13,6 +13,7 @@ here = pathlib.Path(__file__).parent
 JS = """const fs=require('fs'),vm=require('vm');const r=(f,n)=>vm.runInNewContext(fs.readFileSync(f,'utf8')+';'+n,{});
 const out={};for(const s of r('data.js','SETS'))if(s.type==='listen')out[s.id]=[s.text];
 for(const a of r('articles.js','ARTICLES'))a.paras.forEach((p,i)=>out[`${a.id}-${i+1}`]=[p[0]]);
+for(const l of [...r('course-a1.js','COURSE_A1'),...r('course-a2.js','COURSE_A2')]){l.words.forEach((w,i)=>out[`${l.id}-w${i+1}`]=[w[0]]);const t=l.text.lines.map(x=>x[0]);out[`${l.id}-t`]=l.text.talk?t:[t.map(x=>/[.؟!]$/.test(x)?x:x+'.').join(' ')];}
 for(const m of r('mock-data.js','MOCKS'))m.listen.forEach((p,i)=>p.tracks.forEach((t,j)=>out[`${m.id}-${i+1}-${j+1}`]=[].concat(t)));
 process.stdout.write(JSON.stringify(out))"""
 tracks = json.loads(subprocess.run(["node", "-e", JS], cwd=here, capture_output=True, check=True).stdout.decode("utf8"))
@@ -25,7 +26,8 @@ def speak(text, second):
     text = text.replace("ﷺ", "صَلَّى اللهُ عَلَيْهِ وَسَلَّمَ")
     # Before a pause Arabic drops the final short vowel or tanwin; -an becomes a long a
     text = re.sub(r"\u064B?(\u0627)\u064B?(?=[\s»]*[،.؟:؛!]|\s*$)", r"\1", text)
-    text = re.sub(r"[\u064B-\u0650](?=[»\s]*[،.؟:؛!]|\s*$)", "", text)
+    # (a single letter with its vowel, as in the first lessons, keeps it)
+    text = re.sub(r"(?<!^[\u0621-\u064A])(?<!\s[\u0621-\u064A])[\u064B-\u0650](?=[»\s]*[،.؟:؛!]|\s*$)", "", text)
     parts = []
     for sentence in re.split(r"(?<=[.؟:؛])\s+", text):  # a pause after every sentence
         buf = io.BytesIO()

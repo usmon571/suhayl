@@ -22,7 +22,7 @@ const mix = t => t.replace(/[\u0600-\u06FF\uFDFA](?:[\u0600-\u06FF\uFDFA\s]*[\u0
 
 // Every question with the set it belongs to
 const TEXTS = [...SETS, ...ARTICLES];
-const ALL = [...TEXTS, ...GRAMMAR].flatMap(set => set.questions.map(q => ({ q, set })));
+const ALL = [...TEXTS, ...GRAMMAR, ...LESSONS].flatMap(set => set.questions.map(q => ({ q, set })));
 const mistakes = () => store.get("mistakes", []).filter(id => ALL.some(x => x.q.id === id));
 const pick = ids => ids.map(id => ALL.find(x => x.q.id === id));
 const markDone = key => { const log = store.get("log", {}), d = today(); log[d] = [...new Set([...(log[d] || []), key])]; store.set("log", log); };
@@ -89,7 +89,7 @@ function home() {
   <section class="hero">${scene()}
     <div class="hero-text">
       <h1>Arab tilini siz bilgan so‘zlardan boshlang</h1>
-      <p>Sahobalar hayoti va Islom haqidagi matnlar bilan milliy sertifikatga (B1–C1) tayyorlaning. Har bir xato o‘zbekcha tushuntiriladi.</p>
+      <p>Sahobalar hayoti va Islom haqidagi matnlar bilan milliy sertifikatga (B1–C1) tayyorlaning. Noldan boshlayotganlar uchun A1 va A2 darsligi bor. Har bir xato o‘zbekcha tushuntiriladi.</p>
       <a class="btn light" href="#/today">Bugungi mashqni boshlash</a>
     </div>
   </section>
@@ -123,6 +123,7 @@ function drawFamily(i) {
 
 /* ---------- Today: a plan with all kinds of work ---------- */
 function tasksFor(d) {
+  if (beginner()) return courseTasks(d);
   const mine = SETS.filter(s => s.level === level() && canUse(s)), pool = [...main(mine), ...mine.filter(s => !s.theme)], set = pool[d % pool.length], letter = topicOf("writing", WRITING).tasks.find(t => t.level === level()), speak = d % 2 === 1, due = queue().length, read = set.type === "read";
   return [
     { key: "words", ic: "words", short: "So‘zlar", title: "So‘zlarni takrorlash", note: due ? `Bugun ${due} ta so‘z navbatda` : "Bugunga so‘z qolmadi", href: "#/words", min: 5 },
@@ -142,15 +143,15 @@ function constellation(tasks, done, now) {
 }
 function todayPage() {
   const d = today(), log = store.get("log", {}), done = log[d] || [], plan = store.get("plan", {}), tasks = tasksFor(d), now = tasks.find(t => !done.includes(t.key)), n = tasks.filter(t => done.includes(t.key)).length;
-  const exam = examDay(), left = exam === null ? null : exam - d, name = profile().name, mine = level();
+  const exam = examDay(), left = exam === null ? null : exam - d, name = profile().name, mine = myLevel();
   const monday = d - (d + 3) % 7; // day 0 (1970-01-01) was a Thursday
   const days = ["Du", "Se", "Cho", "Pa", "Ju", "Sha", "Ya"], week = days.map((_, i) => (log[monday + i] || []).length > 0);
-  const sets = SETS.filter(s => s.level === mine && canUse(s)), solved = store.get("solved", {}), read = store.get("read", []);
+  const sets = SETS.filter(s => s.level === level() && canUse(s)), solved = store.get("solved", {}), read = store.get("read", []);
   const bar = (title, v, all) => `<div class="pbar"><span>${title}</span><b>${v} / ${all}</b><i><u style="width:${all ? Math.min(100, v / all * 100) : 0}%"></u></i></div>`;
   show(`<div class="wrap today"><section class="hero-day">${night(70)}
       <div><h1>Assalomu alaykum${name ? `, ${esc(name)}` : ""}!</h1>
       <p>${now ? (n ? `${n} ta yulduz yondi, ${4 - n} ta qoldi.` : "Bugun to‘rtta qisqa mashq bor. Har biri bitta yulduzni yoqadi.") : "To‘rt yulduz ham yondi. Bugungi reja tugadi."}${plan.when && now ? ` Vaqtingiz: ${WHEN[plan.when].toLowerCase()}.` : ""}</p>
-      ${now ? taskLink(now, "btn light", `${icon("play")}<span>${now.title}<small>${now.min} daqiqa</small></span>`) : `<a class="btn light" href="#/articles">${icon("book")}<span>Maqola o‘qish<small>vaqtingiz bo‘lsa</small></span></a>`}</div>
+      ${now ? taskLink(now, "btn light", `${icon("play")}<span>${now.title}<small>${now.min} daqiqa</small></span>`) : `<a class="btn light" href="${beginner() ? "#/course" : "#/articles"}">${icon("book")}<span>${beginner() ? "Darslikni ochish" : "Maqola o‘qish"}<small>vaqtingiz bo‘lsa</small></span></a>`}</div>
       ${constellation(tasks, done, now)}</section>
     <div class="cols"><div>
       <section class="panel plan4"><header>${tile("home")}<div><h2>Bugungi reja</h2><p>${now ? `Yana ${tasks.filter(t => !done.includes(t.key)).reduce((s, t) => s + t.min, 0)} daqiqa. Vaqtingiz kam bo‘lsa, bittasini bajaring.` : "Hammasi bajarildi"}</p></div><b class="tally">${n} / 4</b></header>
@@ -162,7 +163,7 @@ function todayPage() {
           : left > 0 ? `<p class="big"><b>${left}</b> kun qoldi</p><p>${dayName(exam)}</p>` : left === 0 ? `<p class="big"><b>Bugun</b></p><p>Omad! Oson savollardan boshlang.</p>` : `<p>${dayName(exam)}dagi imtihon o‘tdi. Yangi sana belgilang.</p>`}</section>
       <section class="panel"><header>${tile("chart")}<div><h2>Bu hafta</h2><p>${week.filter(Boolean).length ? `${week.filter(Boolean).length} kun shug‘ullandingiz` : "Birinchi yulduzni bugun yoqing"}</p></div></header>
         <div class="week" role="img" aria-label="Shu hafta ${week.filter(Boolean).length} kun shug‘ullandingiz">${days.map((x, i) => `<span class="${week[i] ? "on" : ""} ${monday + i === d ? "now" : ""}">${STAR}<small>${x}</small></span>`).join("")}</div>
-        ${bar(`${mine} mashqlari`, sets.filter(s => solved[s.id] !== undefined).length, sets.length)}${bar("O‘rganilgan so‘zlar", wordsKnown(), deck().length)}${bar("O‘qilgan maqolalar", ARTICLES.filter(a => read.includes(a.id)).length, ARTICLES.length)}</section>
+        ${beginner() ? Object.keys(COURSES).map(l => bar(`${l} darslari`, courseDone(l), COURSES[l].length)).join("") : bar(`${mine} mashqlari`, sets.filter(s => solved[s.id] !== undefined).length, sets.length)}${bar("O‘rganilgan so‘zlar", wordsKnown(), deck().length)}${beginner() ? "" : bar("O‘qilgan maqolalar", ARTICLES.filter(a => read.includes(a.id)).length, ARTICLES.length)}</section>
     </div></div></div>`, "today");
 }
 const WHEN = { morning: "Ertalab, nonushtadan keyin", lunch: "Tushlikdan keyin", evening: "Kechki ovqatdan keyin", night: "Uxlashdan oldin" };
@@ -179,7 +180,8 @@ function practice() {
   const group = (ic, title, body, note = "") => `<section class="panel"><header>${tile(ic)}<div><h2>${title}</h2>${note ? `<p>${note}</p>` : ""}</div></header><div class="list flat">${body}</div></section>`;
   show(`<div class="wrap">
     <h1>Mashqlar</h1><p class="lead">Boshqa darajadagi mashqni ham ochishingiz mumkin. Yulduz yongan bo‘lsa, mashq ishlangan.</p>
-    <div class="ptop"><div class="tabs" role="group" aria-label="Daraja">${LV.map(l => `<button data-view="${l}" aria-pressed="${l === lv}">${l}<small>${l === level() ? "Sizning darajangiz" : LV.indexOf(l) < LV.indexOf(level()) ? "Osonroq" : "Qiyinroq"}</small></button>`).join("")}</div>
+    ${beginner() ? `<a class="row nudge" href="#/course">${tile("cap")}<span><strong>Avval ${myLevel()} darsligi</strong><small>Bu yerdagi mashqlar B1 dan boshlanadi. Darslikni tugatgach, ular osonroq bo‘ladi.</small></span>${icon("right")}</a>` : ""}
+    <div class="ptop"><div class="tabs" role="group" aria-label="Daraja">${LV.map(l => `<button data-view="${l}" aria-pressed="${l === lv}">${l}<small>${l === myLevel() ? "Sizning darajangiz" : LV.indexOf(l) < LV.indexOf(myLevel()) ? "Osonroq" : "Qiyinroq"}</small></button>`).join("")}</div>
     <fieldset class="two"><legend class="vh">O‘qish va tinglash mashqlari qanday ochilsin?</legend>${choice("help", "1", store.get("help", true), "Yordam bilan", "Harakatlar va lug‘at bor")}${choice("help", "", !store.get("help", true), "Imtihondagidek", "Harakatsiz, vaqt bilan")}</fieldset></div>
     <div class="cols even"><div>
       ${group("book", "O‘qish", `${rows("read")}${row('href="#/articles"', "Maqolalar", "Uzunroq matnlar: tarjima, lug‘at va ovoz bilan", `${ARTICLES.filter(a => a.level === lv).length} ta ${badge(lv)}`)}`)}
@@ -207,7 +209,7 @@ function start(items, opt = {}) {
   if (!items.length) return;
   hush();
   session = { items, solve: opt.solve, at: 0, picks: {}, marked: {}, cut: {}, plays: {}, help: store.get("help", true), harakat: true, key: opt.key,
-    instant: items.every(x => x.set.type === "grammar"), end: Date.now() + items.length * PACE * 1000, done: false };
+    instant: items.every(x => ["grammar", "lesson"].includes(x.set.type)), end: Date.now() + items.length * PACE * 1000, done: false };
   if (location.hash === "#/test") route(); else location.hash = "#/test";
 }
 function startSet(id, key, lv) {
@@ -216,7 +218,8 @@ function startSet(id, key, lv) {
     const all = ALL.filter(x => x.set.type === "grammar"), g = [...all.filter(x => level() !== "B1" && x.q.level !== "B1"), ...all.filter(x => x.q.level === "B1")], from = today() % Math.ceil(g.length / 5) * 5;
     return start(g.slice(from, from + 5), { key });
   }
-  const set = [...TEXTS, ...GRAMMAR].find(s => s.id === id);
+  if (id === "daily-c") return start(courseReview(), { key });
+  const set = [...TEXTS, ...GRAMMAR, ...LESSONS].find(s => s.id === id);
   start(set.questions.filter(q => !lv || q.level === lv).map(q => ({ q, set })), { solve: lv ? `${id}-${lv}` : id, key: key || (set.type === "grammar" ? "grammar" : "input") });
 }
 const secondsLeft = () => Math.max(0, Math.ceil((session.end - Date.now()) / 1000));
@@ -228,6 +231,12 @@ const tokens = (text, set, harakat) => text.split(" ").map(w => {
   }).join(" ");
 const passage = (set, full, harakat) => ar(full ? tokens(set.text, set, harakat) : strip(set.text).replace(/\n/g, "<br>"), "p", "text");
 const harakatBtn = on => `<button class="link" data-act="harakat" aria-pressed="${on}">${on ? "Harakatlarni yashirish" : "Harakatlarni ko‘rsatish"}</button>`;
+
+// Textbook questions and options may be in Uzbek with Arabic words inside
+const isAr = t => /[\u0600-\u06FF]/.test(t) && !/[a-z]/i.test(t);
+const question = (t, tag) => isAr(t) ? ar(t, tag, "q") : `<${tag} class="q uz">${mix(t)}</${tag}>`;
+const optDir = q => q.o.some(isAr) ? "rtl" : "ltr";
+const optText = o => isAr(o) ? `<span class="ar" lang="ar">${o}</span>` : `<span class="uz">${o}</span>`;
 
 function source({ set }) {
   if (set.type === "read") return `<section class="source"><div class="tools"><span>${set.title} ${badge(set.level)}</span>${session.help ? harakatBtn(session.harakat) : ""}</div>
@@ -249,11 +258,11 @@ function test() {
     <div class="bar"><span>${at + 1}-savol, jami ${items.length} ta</span>${timed ? `<time id="time">${clock(secondsLeft())}</time>` : ""}
       ${instant ? `<span>${q.rule && shown ? mix(q.rule) : ""} ${badge(levelOf(item))}</span>` : `<button class="link" data-act="mark" aria-pressed="${!!marked[q.id]}">${marked[q.id] ? "Belgilandi" : "Keyin qaytish"}</button>`}</div>
     ${src}
-    <section class="ask"><h1 class="q" lang="ar" dir="rtl">${q.q}</h1>
-    <div class="options" dir="rtl">${q.o.map((o, i) => `<div class="optline ${cuts.includes(i) ? "cut" : ""}">
-      <button class="opt ${shown ? (i === q.a ? "right" : i === chosen ? "wrong" : "") : chosen === i ? "picked" : ""}" data-pick="${i}" aria-pressed="${chosen === i}" ${shown ? "disabled" : ""}><i>${LETTERS[i]}</i><span lang="ar">${o}</span></button>
+    <section class="ask">${question(q.q, "h1")}
+    <div class="options" dir="${optDir(q)}">${q.o.map((o, i) => `<div class="optline ${cuts.includes(i) ? "cut" : ""}">
+      <button class="opt ${shown ? (i === q.a ? "right" : i === chosen ? "wrong" : "") : chosen === i ? "picked" : ""}" data-pick="${i}" aria-pressed="${chosen === i}" ${shown ? "disabled" : ""}><i>${LETTERS[i]}</i>${optText(o)}</button>
       ${instant ? "" : `<button class="x" data-cut="${i}" aria-pressed="${cuts.includes(i)}" aria-label="${LETTERS[i]} variantni chiqarib tashlash" title="Chiqarib tashlash">✕</button>`}</div>`).join("")}</div>
-    ${shown ? `<div class="why" role="status">${chosen !== q.a ? `<p>${mix(q.why[chosen])}</p>` : ""}<p>${mix(q.why[q.a])}</p></div>` : ""}
+    ${shown ? `<div class="why" role="status">${chosen === q.a ? "" : `<p>${mix(q.why[chosen] || `Xato. To‘g‘ri javob: ${q.o[q.a]}`)}</p>`}<p>${mix(chosen !== q.a && !q.why[chosen] ? q.why[q.a].replace(/^To‘g‘ri\. /, "") : q.why[q.a])}</p></div>` : ""}
     ${instant ? "" : `<div class="dots">${items.map((x, i) => `<button data-go="${i}" class="${picks[x.q.id] !== undefined ? "has" : ""} ${marked[x.q.id] ? "flag" : ""}" ${i === at ? 'aria-current="step"' : ""} aria-label="${i + 1}-savol${marked[x.q.id] ? ", belgilangan" : ""}">${i + 1}</button>`).join("")}</div>`}
     <div class="foot">${instant ? "<span></span>" : `<button class="btn ghost" data-act="prev" ${at ? "" : "disabled"}>Oldingi</button>`}
       ${at < items.length - 1 ? `<button class="btn" data-act="next" ${instant && !shown ? "disabled" : ""}>Keyingi</button>` : `<button class="btn" data-act="finish" ${instant && !shown ? "disabled" : ""}>Yakunlash</button>`}</div>
@@ -294,13 +303,13 @@ function result() {
       ${passage(s, true, true)}<div class="gloss" role="status"><small>Tagi chizilgan so‘zni bossangiz, ma’nosi chiqadi.</small></div>
       ${s.audio || voice() ? `<button class="btn ghost" data-shadow="${s.id}">Tinglab, ortidan takrorlash</button>` : ""}${s.src ? `<p class="hint">Manba: ${s.src}.</p>` : ""}</section>`).join("")}
     <h2>Izohlar</h2>${items.map((x, i) => reviewItem(x.q, picks[x.q.id], i + 1)).join("")}
-    <div class="foot"><a class="btn ghost" href="#/today">Bugungi reja</a>${mistakes().length ? `<button class="btn" data-act="retry">Xatolarni qayta ishlash</button>` : `<a class="btn" href="#/practice">Boshqa mashq</a>`}</div></div>`, "result");
+    <div class="foot"><a class="btn ghost" href="#/today">Bugungi reja</a>${mistakes().length ? `<button class="btn" data-act="retry">Xatolarni qayta ishlash</button>` : sets[0].type === "lesson" ? "" : `<a class="btn" href="#/practice">Boshqa mashq</a>`}${sets.length === 1 && sets[0].type === "lesson" ? lessonNext(sets[0]) : ""}</div></div>`, "result");
 }
 function reviewItem(q, chosen, n) {
   const good = chosen === q.a;
   return `<article id="r-${q.id}" tabindex="-1"><h3>${n ? `${n}-savol` : ""}${q.rule ? `${n ? ": " : ""}${mix(q.rule)}` : ""} ${n ? `<em class="${good ? "g" : "b"}">${good ? "to‘g‘ri" : chosen === undefined ? "javob berilmagan" : "xato"}</em>` : ""}</h3>
-    ${ar(q.q, "p", "q")}<ol class="explain">${q.o.map((o, i) => `<li class="${i === q.a ? "right" : i === chosen ? "wrong" : ""}">
-      <div dir="rtl"><i>${LETTERS[i]}</i><span class="ar" lang="ar">${o}</span></div><p>${i === chosen && !good ? "<strong>Sizning javobingiz. </strong>" : ""}${mix(q.why[i])}</p></li>`).join("")}</ol></article>`;
+    ${question(q.q, "p")}<ol class="explain">${q.o.map((o, i) => `<li class="${i === q.a ? "right" : i === chosen ? "wrong" : ""}">
+      <div dir="${optDir(q)}"><i>${LETTERS[i]}</i>${optText(o)}</div><p>${i === chosen && !good ? "<strong>Sizning javobingiz. </strong>" : ""}${mix(q.why[i])}</p></li>`).join("")}</ol></article>`;
 }
 function glossBox(box, set, key, tokenText) {
   const [uz, root] = set.gloss[key], own = store.get("own", []), has = own.some(w => bare(w.ar) === key);
@@ -312,13 +321,14 @@ function mistakesPage() {
   const list = pick(mistakes());
   show(`<div class="wrap narrow review"><h1>Xatolarim</h1>${list.length
     ? `<p class="lead">Savol to‘g‘ri javob berganingizcha shu yerda turadi. Ertaga qayta ishlasangiz, bugungidan foydaliroq.</p><button class="btn" data-act="retry">Qayta ishlash</button>
-       <div class="list">${list.map(({ q, set }) => `<details><summary>${badge(levelOf({ q, set }))} <span>${mix(q.rule || set.title)}</span><small>${{ read: "O‘qish", listen: "Tinglash", grammar: "Grammatika" }[set.type]}</small></summary>${reviewItem(q)}</details>`).join("")}</div>`
+       <div class="list">${list.map(({ q, set }) => `<details><summary>${badge(levelOf({ q, set }))} <span>${mix(q.rule || set.title)}</span><small>${{ read: "O‘qish", listen: "Tinglash", grammar: "Grammatika", lesson: "Darslik" }[set.type]}</small></summary>${reviewItem(q)}</details>`).join("")}</div>`
     : `<p class="lead">Hozircha xato yo‘q. Adashgan har bir savolingiz izohi bilan shu yerga tushadi.</p><a class="btn" href="#/practice">Mashq tanlash</a>`}</div>`, "mistakes");
 }
 
 /* ---------- Words: spaced repetition ---------- */
 let open = false, late = []; // late: words to repeat again within this sitting
-const deck = () => [...WORDS, ...store.get("own", [])];
+// Beginners learn the words of the lessons they finished; from B1 on those come after the exam words
+const deck = () => { const seen = new Set(); return [...(beginner() ? [] : WORDS), ...lessonWords(), ...store.get("own", [])].filter(w => !seen.has(w.ar) && seen.add(w.ar)); };
 function queue() {
   const s = store.get("srs", {}), d = today(), all = deck();
   const due = all.filter(w => s[w.ar] && s[w.ar].due <= d && !late.includes(w.ar));
@@ -329,6 +339,7 @@ function queue() {
 const nextStep = w => STEPS[Math.min((store.get("srs", {})[w.ar]?.box ?? 0), STEPS.length - 1)];
 function words() {
   const s = store.get("srs", {}), q = queue(), w = q[0], learned = Object.values(s).filter(x => x.box >= 3).length;
+  if (!w && !deck().length) return show(`<div class="wrap narrow words"><h1>So‘zlar</h1><p class="lead">Darsni tugatsangiz, uning so‘zlari shu yerga tushadi va kerakli kunda qayta so‘raladi.</p><a class="btn" href="#/course/${nextLesson().id}">Darsni ochish</a></div>`, "words");
   if (!w) {
     const next = Math.min(...Object.values(s).map(x => x.due)) - today();
     show(`<div class="wrap narrow words"><h1>So‘zlar</h1><p class="lead">Mustahkam o‘rganilgan: ${learned} ta. Jami: ${deck().length} ta.</p>
@@ -340,8 +351,8 @@ function words() {
   const front = recall ? `<p class="mean">${w.uz}</p>${open ? ar(w.ar, "p", "word") : `<p class="ex">Arabchasini ovoz chiqarib ayting</p>`}` : `${ar(w.ar, "p", "word")}${open ? `<p class="mean">${w.uz}</p>` : ""}`;
   show(`<div class="wrap narrow words"><h1>So‘zlar</h1><p class="lead">Navbatda ${q.length} ta. Avval o‘zingiz eslang, keyin javobni oching.</p>
     <div class="card">${front}
-      ${open ? `${w.note ? `<p class="note ${w.kind || ""}">${mix(w.note)}</p>` : ""}${w.ex ? ar(w.ex, "p", "sent") + `<p class="ex">${w.exuz}</p>` : ""}<p class="ex">Ildizi: ${ar(w.root)}</p>` : ""}
-      ${voice() ? `<button class="link" data-say="${w.ar}">Talaffuzini tinglash</button>` : ""}</div>
+      ${open ? `${w.note ? `<p class="note ${w.kind || ""}">${mix(w.note)}</p>` : ""}${w.ex ? ar(w.ex, "p", "sent") + `<p class="ex">${w.exuz}</p>` : ""}${w.root ? `<p class="ex">Ildizi: ${ar(w.root)}</p>` : ""}` : ""}
+      ${(w.file || voice()) && (open || !recall) ? `<button class="link" data-say="${w.ar}" ${w.file ? `data-file="${w.file}"` : ""}>Talaffuzini tinglash</button>` : ""}</div>
     <div class="foot">${open ? `<button class="btn ghost" data-word="again">Bilmadim<small>hozir yana</small></button><button class="btn ghost" data-word="hard">Qiyin<small>ertaga</small></button><button class="btn" data-word="good">Bildim<small>${nextStep(w)} kundan keyin</small></button>`
       : `<button class="btn" data-word="open">Javobni ko‘rsatish</button>`}</div></div>`, "words");
 }
@@ -483,7 +494,7 @@ document.addEventListener("click", e => {
     b.textContent = "Qo‘shildi"; b.disabled = true;
   }
   else if (d.shadow) { const s = TEXTS.find(x => x.id === d.shadow); say(s.text, s.audio, .75); }
-  else if (d.say) say(d.say);
+  else if (d.say) say(d.say, d.file);
   else if (d.word) { if (d.word === "open") open = true; else rate(d.word); words(); ($(".foot .btn:last-child")).focus({ preventScroll: true }); }
   else if (d.topic) { topic[d.kind] = +d.topic; (d.kind === "writing" ? writing : speaking)(); $(`[data-topic="${d.topic}"]`).focus({ preventScroll: true }); }
   else if (d.check) checkText(d.check);
@@ -546,8 +557,8 @@ document.addEventListener("input", e => {
 });
 document.addEventListener("submit", e => { e.preventDefault(); if (e.target.id === "profile") saveProfile(e.target); });
 
-const ROUTES = { "": home, "#/": home, "#/today": todayPage, "#/practice": practice, "#/test": test, "#/result": result, "#/mistakes": mistakesPage, "#/words": words, "#/writing": writing, "#/speaking": speaking, "#/mock": mockPage, "#/articles": articles, "#/level": levelPage, "#/settings": settingsPage, "#/place": placePage };
-function route() { clearInterval(ticker); hush(); stopTalk(); open = false; const id = location.hash.match(/^#\/articles\/(\w+)$/)?.[1]; !level() && location.hash !== "#/place" ? levelPage() : id ? article(id) : (ROUTES[location.hash] || home)(); scrollTo(0, 0); }
+const ROUTES = { "": home, "#/": home, "#/today": todayPage, "#/practice": practice, "#/test": test, "#/result": result, "#/mistakes": mistakesPage, "#/words": words, "#/writing": writing, "#/speaking": speaking, "#/mock": mockPage, "#/articles": articles, "#/level": levelPage, "#/settings": settingsPage, "#/place": placePage, "#/course": coursePage };
+function route() { clearInterval(ticker); hush(); stopTalk(); open = false; const [, kind, id] = location.hash.match(/^#\/(articles|course)\/([\w-]+)$/) || []; !level() && location.hash !== "#/place" ? levelPage() : id ? (kind === "course" ? lesson : article)(id) : (ROUTES[location.hash] || home)(); scrollTo(0, 0); }
 addEventListener("hashchange", () => { if (location.hash === "#app") return app.focus(); route(); app.focus({ preventScroll: true }); });
 // The voice list can arrive late: refresh pages that depend on it
 window.speechSynthesis?.addEventListener?.("voiceschanged", () => { if (["today", "practice", "test", "words"].includes(document.body.dataset.page) && [document.body, app].includes(document.activeElement)) route(); });

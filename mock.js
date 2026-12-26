@@ -141,7 +141,7 @@ const CLEAN = {
   read: v => Array.isArray(v) ? v.filter(safe) : undefined,
   readat: v => obj(v) ? Object.fromEntries(Object.entries(v).filter(([k, x]) => articleOf(k)?.paras[x])) : undefined,
   reader: v => obj(v) ? { size: SIZES[v.size] ? +v.size : 2, harakat: v.harakat !== false, uz: v.uz === true } : undefined,
-  level: v => LV.includes(v) ? v : undefined,
+  level: v => typeof v === "string" && Object.hasOwn(ALL_LEVELS, v) ? v : undefined,
   placeres: v => obj(v) && num(v.day) && num(v.rank) && obj(v.skills) ? { day: v.day, rank: Math.max(0, Math.min(3, Math.floor(v.rank))), low: v.low === true, skills: Object.fromEntries(Object.keys(PARTS).map(k => [k, ["A2", ...LV].includes(v.skills[k]) ? v.skills[k] : v.skills[k] === "skip" ? "skip" : null])) } : undefined,
   solved: v => obj(v) ? Object.fromEntries(Object.entries(v).filter(([k, x]) => safe(k) && num(x))) : undefined,
   help: v => typeof v === "boolean" ? v : undefined,

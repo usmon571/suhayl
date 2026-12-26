@@ -43,7 +43,7 @@ for (const a of ARTICLES) {
 for (const w of WORDS) if (!w.uz || !w.root || !w.ex || !w.exuz) fail(w.ar, "missing field");
 unique(WRITING.flatMap(w => w.tasks.map(t => t.id)), "writing id");
 for (const s of SPEAKING) if (s.steps.length !== 8) fail(s.title, "8 steps expected");
-const text = ["data.js", "articles.js", "mock-data.js", "mock.js", "reader.js", "level.js", "shell.js", "noise.js", "place.js", "place-data.js"].map(f => fs.readFileSync(`${__dirname}/${f}`, "utf8")).join("\n");
+const text = ["data.js", "articles.js", "mock-data.js", "mock.js", "reader.js", "level.js", "shell.js", "noise.js", "place.js", "place-data.js", "course.js", "course-a1.js", "course-a2.js"].map(f => fs.readFileSync(`${__dirname}/${f}`, "utf8")).join("\n");
 for (const m of text.matchAll(/[og]['`ʻʼ]/g)) fail("apostrophe", text.slice(m.index - 15, m.index + 10));
 
 // Mock exam: the agency's part sizes, valid answers, bank options used once
@@ -64,6 +64,20 @@ for (const m of MOCKS) for (const [k, sizes] of Object.entries(SIZES)) {
   });
 }
 
+// Textbook: 12 lessons per level, every lesson complete and recorded
+const COURSE = [["course-a1.js", "COURSE_A1"], ["course-a2.js", "COURSE_A2"]].map(([f, n]) => vm.runInNewContext(fs.readFileSync(`${__dirname}/${f}`, "utf8") + ";" + n)), lessons = COURSE.flat();
+unique([...sets, ...lessons].map(s => s.id), "lesson id"); unique(lessons.flatMap(l => l.words.map(w => w[0])), "lesson word");
+if (lessons.flatMap(l => (l.letters || []).map(x => x[0])).join("") !== "ابتثجحخدذرزسشصضطظعغفقكلمنهوي") fail("course", "alphabet");
+for (const c of COURSE) if (c.length !== 12) fail("course", "12 lessons expected");
+for (const l of lessons) {
+  if (!l.title || !l.ar || !l.goal || !l.rules.length || !l.text.title || l.quiz.length !== 6) fail(l.id, "incomplete lesson");
+  const lines = [...l.words, ...l.rules.flatMap(r => r.t || []), ...l.text.lines];
+  if (lines.some(x => !x[0] || !x[1]) || l.rules.some(r => !r.h || !r.p)) fail(l.id, "missing text");
+  for (const w of lines.flatMap(x => x[0].split(" "))) if (/[\u0621-\u064A]{3}/.test(w) && !/[\u064B-\u0652]/.test(w)) fail(l.id, `no harakat: ${w}`);
+  for (const [q, o, why, rule] of l.quiz) if (!q || o.length !== 4 || new Set(o).size !== 4 || !why || !rule) fail(l.id, `question ${q}`);
+  l.words.forEach((_, i) => audio(`audio/${l.id}-w${i + 1}.mp3`)); audio(`audio/${l.id}-t.mp3`);
+}
+
 const at = {}; questions.filter(q => q.o.length === 4).forEach(q => at[q.a] = (at[q.a] || 0) + 1);
-console.log(`sets ${PRACTICE.length}, articles ${ARTICLES.length}, grammar ${GRAMMAR.length}, questions ${questions.length}, words ${WORDS.length}, writing ${WRITING.length}, speaking ${SPEAKING.length}; answers`, at);
+console.log(`sets ${PRACTICE.length}, articles ${ARTICLES.length}, lessons ${lessons.length}, grammar ${GRAMMAR.length}, questions ${questions.length}, words ${WORDS.length}, writing ${WRITING.length}, speaking ${SPEAKING.length}; answers`, at);
 console.log(bad.length ? bad.join("\n") : "OK"); process.exit(bad.length ? 1 : 0);

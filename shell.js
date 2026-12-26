@@ -5,6 +5,7 @@ const ICONS = {
   target: `<circle cx="12" cy="12" r="9.5"/><circle cx="12" cy="12" r="5.5"/><circle cx="12" cy="12" r="1.5"/>`,
   exam: `<rect x="8" y="2.5" width="8" height="4" rx="1"/><path d="M16 4.5h2a2 2 0 0 1 2 2V19a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6.5a2 2 0 0 1 2-2h2M9 14l2 2 4-4"/>`,
   book: `<path d="M12 7v13M3 18a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/>`,
+  cap: `<path d="M12 4 1.5 9.5 12 15l10.5-5.5zM5.5 11.8V17c1.6 1.6 3.9 2.5 6.5 2.5s4.9-.9 6.5-2.5v-5.2M22.5 9.5V15"/>`,
   words: `<path d="m16 6 4 14M12 6v14M8 8v12M4 4v16"/>`,
   wrong: `<path d="M14 2.5H6a2 2 0 0 0-2 2v15a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-11zM14 2.5v6h6M9.5 12.5l5 5M14.5 12.5l-5 5"/>`,
   pen: `<path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/>`,
@@ -56,7 +57,7 @@ function night(n) {
 
 /* ---------- Side menu and header ---------- */
 const MENU = [
-  [["#/today", "home", "Bugun"], ["#/practice", "target", "Mashqlar"], ["#/mock", "exam", "Sinov imtihoni"], ["#/articles", "book", "Maqolalar"]],
+  [["#/today", "home", "Bugun"], ["#/course", "cap", "Darslik"], ["#/practice", "target", "Mashqlar"], ["#/mock", "exam", "Sinov imtihoni"], ["#/articles", "book", "Maqolalar"]],
   [["#/words", "words", "So‘zlar", "due"], ["#/mistakes", "wrong", "Xatolarim", "bad"], ["#/writing", "pen", "Yozish"], ["#/speaking", "mic", "Gapirish"]],
   [["#/settings", "gear", "Sozlamalar"]]
 ];
@@ -69,7 +70,7 @@ function initShell() {
 }
 // Called by show() on every page
 function drawShell(page) {
-  const mine = level(), body = document.body, p = profile(), name = p.name ? esc(p.name) : "Ismingizni yozing";
+  const mine = myLevel(), body = document.body, p = profile(), name = p.name ? esc(p.name) : "Ismingizni yozing";
   if (mine && p.since === null) store.set("profile", { ...p, since: Math.min(today(), ...activeDays()) });
   body.classList.toggle("first", !mine); // no menu until the level is known
   body.classList.toggle("app", !!mine && page !== "home");
@@ -130,7 +131,7 @@ function mockBars() {
     return `<div class="mbar"><span>${s.title}</span><b>${r ? `${r.n} / 35` : "topshirilmagan"}</b><i><u style="width:${r ? r.n / 35 * 100 : 0}%"></u>${[10, 18, 28].map((n, i) => `<s style="left:${n / 35 * 100}%" title="${LV[i]}"></s>`).join("")}</i>${r ? `<small>Taxminan ${bandOf(r.n)}</small>` : ""}</div>`; }).join("");
 }
 function settingsPage() {
-  const p = profile(), plan = store.get("plan", {}), r = readerPrefs(), mine = level(), n = mistakes().length, days = activeDays().length, res = store.get("placeres", null);
+  const p = profile(), plan = store.get("plan", {}), r = readerPrefs(), mine = myLevel(), n = mistakes().length, days = activeDays().length, res = store.get("placeres", null);
   const facts = [[Object.keys(store.get("solved", {})).length, "mashq ishlangan"], [wordsKnown(), "so‘z o‘rganilgan"], [store.get("read", []).length, "maqola o‘qilgan"], [days, "kun shug‘ullangan"]];
   show(`<div class="wrap settings"><section class="phero">${night(80)}
       <div class="pwho">${face("big")}<div><h1>${p.name ? esc(p.name) : "Profilingiz"}</h1><p class="tags"><a href="#/level">${mine} daraja</a>${p.since !== null ? `<span>${dayName(p.since)}dan beri</span>` : ""}</p></div></div>
@@ -150,7 +151,7 @@ function settingsPage() {
         ${toggle('data-reader="harakat"', r.harakat, "Harakatlar", "Maqolalarda qisqa unlilar belgisi ko‘rinadi")}${toggle('data-reader="uz"', r.uz, "Tarjima ochiq tursin", "Har xatboshi ostida o‘zbekcha tarjima chiqadi")}`)}
       ${card("set-noise", "note", "Brown noise", `<span class="nstate"></span>`, `<div class="nline">${noiseButton()}${noiseRange()}</div>${toggle('data-noise="show"', noiseShown(), "Ovoz panelini ko‘rsatish", "Kompyuterda suriladigan panel, telefonda yuqoridagi nota tugmasi")}<p class="hint">Arabcha yozuv yangraganda yoki ovozingiz yozilayotganda o‘zi jim bo‘ladi.</p>`)}
     </div><div>
-      ${card("set-level", "target", `${mine} daraja`, LEVELS[mine].name, `<p>${LEVELS[mine].can}</p>${res ? `<p class="hint">Oxirgi test: <b>${placeName(res)}</b>, ${dayName(res.day)}</p>` : ""}<div class="stack"><a class="btn ghost" href="#/level">Darajani o‘zgartirish</a><a class="btn ghost" href="#/place">${placeState() ? "Daraja testini davom ettirish" : res ? "Testni qayta topshirish" : "Daraja testidan o‘tish"}</a></div>`)}
+      ${card("set-level", "target", `${mine} daraja`, ALL_LEVELS[mine].name, `<p>${ALL_LEVELS[mine].can}</p>${res ? `<p class="hint">Oxirgi test: <b>${placeName(res)}</b>, ${dayName(res.day)}</p>` : ""}<div class="stack"><a class="btn ghost" href="#/level">Darajani o‘zgartirish</a><a class="btn ghost" href="#/place">${placeState() ? "Daraja testini davom ettirish" : res ? "Testni qayta topshirish" : "Daraja testidan o‘tish"}</a></div>`)}
       <section class="panel"><h2 class="ptitle">Tezkor o‘tish</h2><div class="list flat">${[["#/today", "home", "Bugungi reja", "To‘rtta qisqa mashq"], ["#/mistakes", "wrong", "Xatolarim", n ? `${n} ta savol takrorlashni kutyapti` : "Hozircha xato yo‘q"], ["#/mock", "exam", "Sinov imtihoni", "Tinglash va o‘qish, 35 tadan"]].map(([h, i, t, s]) => `<a class="row" href="${h}">${tile(i)}<span><strong>${t}</strong><small>${s}</small></span>${icon("right")}</a>`).join("")}</div></section>
       ${card("set-data", "device", "Boshqa qurilmaga ko‘chirish", "", `<p>So‘zlar, xatolar va yozgan matnlaringiz faqat shu brauzerda turadi. Faylga yuklab oling, keyin boshqa qurilmada oching.</p>
         <div class="stack backup"><button class="btn ghost" data-m="export">${icon("download")}Faylga yuklab olish</button><label class="btn ghost">${icon("upload")}Fayldan tiklash<input class="vh" type="file" id="import" accept=".json,application/json"></label></div>`)}

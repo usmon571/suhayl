@@ -75,15 +75,15 @@ function finishPlace(p) {
   placeEnd(placeDone); scrollTo(0, 0); app.focus({ preventScroll: true });
 }
 function placeEnd({ p, r }) {
-  const go = LV[Math.max(0, r.rank - 1)], tested = PORDER.filter(k => r.skills[k] !== "skip" && p.blocks.some(b => b.part === k)), rank = k => RANK[r.skills[k]] ?? 0;
+  const go = placeName(r), tested = PORDER.filter(k => r.skills[k] !== "skip" && p.blocks.some(b => b.part === k)), rank = k => RANK[r.skills[k]] ?? 0;
   const low = Math.min(...tested.map(rank)), weak = tested.filter(k => rank(k) === low), uneven = tested.some(k => rank(k) > low);
-  const text = { 0: r.low ? "Hozircha asosiy so‘z va qoidalarni mustahkamlash kerak. Saytdagi matnlar B1 dan boshlanadi, shuning uchun parallel ravishda boshlang‘ich darslik yoki ustoz bilan ishlang."
-      : "Asoslarni bilasiz, B1 ga oz qoldi. B1 mashqlarini «Yordam bilan» rejimida, lug‘at va harakatlar bilan ishlang.",
+  const text = { 0: r.low ? "Asosiy so‘z va qoidalardan boshlaymiz. A1 darsligi harflardan boshlab 12 darsda oddiy gaplargacha olib boradi."
+      : "Asoslarni bilasiz, B1 ga oz qoldi. A2 darsligidagi 12 dars yetishmayotgan qoida va so‘zlarni to‘ldiradi.",
     1: "Kundalik mavzudagi oddiy matnlarni tushunasiz. Keyingi maqsad — B2.", 2: "Maqola va suhbatlarning asosiy fikrini mustaqil tushunasiz. Keyingi maqsad — C1.", 3: "Murakkab matnlarni ham yaxshi tushunasiz. Endi yozish va gapirishga ko‘proq e’tibor bering." }[r.rank];
   show(`<div class="wrap narrow place review"><h1>Darajangiz: ${placeName(r)}</h1><p class="lead">${text}</p>
     <dl class="pskills">${PORDER.map(k => `<div><dt>${PARTS[k].title}</dt><dd>${tested.includes(k) ? (LV.includes(r.skills[k]) ? badge(r.skills[k]) : r.skills[k] === "A2" ? "A2" : k === "lang" ? "A1" : "B1 dan past") : "Tekshirilmadi"}</dd></div>`).join("")}</dl>
     ${uneven ? `<p class="why">Ko‘proq ishlash kerak: <b>${weak.map(k => PARTS[k].title.toLowerCase()).join(", ")}</b>.</p>` : ""}
-    <div class="foot"><a class="btn ghost" href="#/level">Boshqa daraja tanlash</a><button class="btn" data-level="${go}">${go} mashqlarini boshlash</button></div>
+    <div class="foot"><a class="btn ghost" href="#/level">Boshqa daraja tanlash</a><button class="btn" data-level="${go}">${go} ${r.rank ? "mashqlarini" : "darsligini"} boshlash</button></div>
     <p class="hint">Bu rasmiy sertifikat emas, taxminiy baho. Yozish va gapirish tekshirilmadi: ularni ustoz baholagani ishonchli.${r.skills.listen === "skip" ? " Tinglash qismisiz natija kamroq aniq." : ""}</p>
     <h2>Javoblaringiz</h2>${p.blocks.map(b => { const items = blockItems(b); return `<details><summary>${PARTS[b.part].title}, ${b.lv} <small>${blockRight(b)} / ${items.length}</small></summary>${items.map(({ q, set }, i) => { const c = b.picks[i], ok = c === q.a, why = [].concat(q.why);
       return `${set && set !== items[i - 1]?.set ? ar(set.text, "p", "text") : ""}<article><h3>${i + 1}-savol <em class="${ok ? "g" : "b"}">${ok ? "to‘g‘ri" : c < 0 ? "bilmayman" : "xato"}</em></h3>${ar(q.q, "p", "mq")}

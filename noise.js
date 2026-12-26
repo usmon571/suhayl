@@ -2,15 +2,21 @@
 // It goes quiet by itself while a recording plays or the learner's voice is being recorded.
 const noise = { on: false, busy: false, ctx: null, gain: null, src: null, timer: null, volume: .6 };
 
+// Deep and soft: rumble from 12 Hz up, the hiss above 800 Hz rolled off twice as fast. Left and right differ, which makes it wide.
 function brownBuffer(ctx) {
-  const rate = ctx.sampleRate, fade = rate, n = rate * 20, raw = new Float32Array(n + fade);
-  let last = 0; for (let i = 0; i < raw.length; i++) raw[i] = last = (last + .02 * (Math.random() * 2 - 1)) / 1.02;
-  const buffer = ctx.createBuffer(1, n, rate), out = buffer.getChannelData(0);
-  out.set(raw.subarray(0, n));
-  // The end flows into the start, so that the loop has no click
-  for (let i = 0; i < fade; i++) { const x = i / fade * Math.PI / 2; out[i] = raw[i] * Math.sin(x) + raw[n + i] * Math.cos(x); }
-  let peak = 0; for (const x of out) peak = Math.max(peak, Math.abs(x));
-  for (let i = 0; i < n; i++) out[i] *= .8 / peak;
+  const rate = ctx.sampleRate, fade = rate, n = rate * 20, buffer = ctx.createBuffer(2, n, rate), sides = [0, 1].map(c => buffer.getChannelData(c));
+  const deep = Math.exp(-2 * Math.PI * 12 / rate), soft = 1 - Math.exp(-2 * Math.PI * 800 / rate);
+  let peak = 0;
+  for (const out of sides) {
+    const raw = new Float32Array(n + fade);
+    let brown = 0, last = 0;
+    for (let i = -rate; i < raw.length; i++) { brown = brown * deep + Math.random() * 2 - 1; last += soft * (brown - last); if (i >= 0) raw[i] = last; } // the first second only settles the filters
+    out.set(raw.subarray(0, n));
+    // The end flows into the start, so that the loop has no click
+    for (let i = 0; i < fade; i++) { const x = i / fade * Math.PI / 2; out[i] = raw[i] * Math.sin(x) + raw[n + i] * Math.cos(x); }
+    for (const x of out) peak = Math.max(peak, Math.abs(x));
+  }
+  for (const out of sides) for (let i = 0; i < n; i++) out[i] *= .9 / peak;
   return buffer;
 }
 const noiseBusy = () => (sound && !sound.paused && !sound.ended) || window.speechSynthesis?.speaking || talk?.rec?.state === "recording" || [...document.querySelectorAll("audio")].some(a => !a.paused);

@@ -1,6 +1,6 @@
-# Installs the site on the always-on Windows PC that already runs the bots (Tailscale).
-# 1) Git and Node.js if missing  2) the site in %USERPROFILE%\suhayl  3) a task that starts it with Windows, without sign-in
-# 4) an internet address through Tailscale Funnel on its own port, so the bots' address (443) stays as it is.
+# Installs the site on an always-on Windows PC and opens it to the internet (Tailscale).
+# 1) Git, Node.js and Tailscale if missing  2) the site in %USERPROFILE%\suhayl  3) a task that starts it with Windows, without sign-in
+# 4) an internet address through Tailscale Funnel on its own port, so an address already used on 443 (the bots) stays as it is.
 # Safe to run again. Messages are plain ASCII: Windows PowerShell 5.1 misreads other letters in a file without BOM.
 param([switch]$Admin, [string]$TaskUser = '', [string]$Node = '', [string]$Root = (Join-Path $env:USERPROFILE 'suhayl'))
 $ErrorActionPreference = 'Continue'
@@ -56,14 +56,36 @@ for ($i = 0; $i -lt 20 -and -not (Test-Site); $i++) { Start-Sleep 1 }
 if (-not (Test-Site)) { Stop-Setup "Sayt javob bermayapti (port $Port)." }
 Ok "Sayt ishlayapti: http://localhost:$Port"
 
-$ts = Find-Exe 'tailscale' @("$env:ProgramFiles\Tailscale\tailscale.exe")
-if (-not $ts) { Stop-Setup 'Tailscale topilmadi. Botlar serverida ekaningizni tekshiring.' }
+$tsPaths = @("$env:ProgramFiles\Tailscale\tailscale.exe")
+if (-not (Find-Exe 'tailscale' $tsPaths)) {
+    if ((Read-Host "Tailscale topilmadi (internet manzili uchun kerak). O'rnataymi? (y/n)") -notmatch '^[yYhH]') { Stop-Setup 'Sayt faqat shu kompyuterda ochiladi.' }
+    winget install --id Tailscale.Tailscale -e --source winget
+}
+$ts = Find-Exe 'tailscale' $tsPaths
+if (-not $ts) { Stop-Setup "Tailscale o'rnatilmadi. https://tailscale.com/download dan o'rnatib, qayta ishga tushiring." }
+function Get-TsState { try { return ((& $ts status --json | Out-String) | ConvertFrom-Json).BackendState } catch { return '' } }
+# The service needs a few seconds after installation or a restart
+for ($i = 0; $i -lt 30 -and (Get-TsState) -notin 'Running', 'NeedsLogin', 'Stopped'; $i++) { Start-Sleep 1 }
+if ((Get-TsState) -ne 'Running') {
+    Write-Host 'Tailscale ga kiring: brauzer ochilmasa, pastdagi havolani oching.'
+    & $ts up
+    if ((Get-TsState) -ne 'Running') { Stop-Setup 'Tailscale ulanmadi. Kirib, qayta ishga tushiring.' }
+}
+# Stay connected when nobody is signed in to Windows
+& $ts set --unattended=true
+if ($LASTEXITCODE -ne 0) { Warn 'Tailscale: "Run unattended" yoqilmadi. Uni Tailscale menyusidan yoqing.' }
+Ok 'Tailscale ulangan'
+if ((Read-Host 'Kompyuter tokda turganda uxlamasinmi? Uxlasa, sayt ochilmaydi. (y/n)') -match '^[yYhH]') {
+    powercfg /change standby-timeout-ac 0
+    if ($LASTEXITCODE -eq 0) { Ok 'Uyqu rejimi ochirildi (tokda)' } else { Warn 'Uyqu rejimini Windows sozlamalaridan ochiring.' }
+}
 $used = (& $ts funnel status --json | Out-String)
 # Funnel allows only 443, 8443 and 10000; 443 is never taken because the bots use it
 $out = @(8443, 10000) | Where-Object { $used -match ":$_`"[\s\S]{0,160}127\.0\.0\.1:$Port\b" } | Select-Object -First 1
 if (-not $out) { $out = @(8443, 10000) | Where-Object { $used -notmatch "`"$_`"|:$_`"" } | Select-Object -First 1 }
-if (-not $out) { Stop-Setup 'Funnel portlari band (8443, 10000). Botlarga tegmadim.' }
-Write-Host 'Sayt internetda hammaga ko''rinadi. Botlar manzili o''zgarmaydi.'
+if (-not $out) { Stop-Setup 'Funnel portlari band (8443, 10000). Ularga tegmadim.' }
+Write-Host 'Funnel yoqilmagan bo''lsa, havola chiqadi: uni ochib, ruxsat bering.'
+Write-Host 'Sayt internetda hammaga ko''rinadi. Boshqa manzillar o''zgarmaydi.'
 if ((Read-Host 'Internetga ochaymi? (y/n)') -match '^[yYhH]') {
     & $ts funnel --bg --yes "--https=$out" $Port
     if ($LASTEXITCODE -ne 0) { Stop-Setup 'Funnel yoqilmadi. Yuqoridagi xabarni o''qing.' }

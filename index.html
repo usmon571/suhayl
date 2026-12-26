@@ -31,8 +31,22 @@
 </header>
 <div class="nbar" id="nbar" role="group" aria-label="Brown noise"></div>
 <div class="npop" id="npop" role="group" aria-label="Brown noise" hidden></div>
-<main id="app" tabindex="-1"></main>
+<main id="app" tabindex="-1"><p id="wait" role="status" style="padding:3rem 1.25rem;text-align:center">Yuklanmoqda…</p></main>
 <div class="toast" id="toast" role="status"></div>
+<script>
+// A script lost on a weak connection leaves the page empty: reload twice by itself, then offer a button
+(() => {
+  const KEY = "suhayl.reloads", tries = () => { try { return +sessionStorage.getItem(KEY) || 0; } catch { return 2; } };
+  let lost = false;
+  addEventListener("error", e => {
+    if (e.target?.tagName !== "SCRIPT" || lost) return;
+    lost = true; const n = tries();
+    if (n < 2) { try { sessionStorage.setItem(KEY, n + 1); } catch { } return setTimeout(() => location.reload(), 1000); }
+    const w = document.getElementById("wait"); if (w) w.innerHTML = 'Sayt to‘liq yuklanmadi. Internetni tekshiring.<br><br><button class="btn" onclick="location.reload()">Qayta yuklash</button>';
+  }, true);
+  addEventListener("load", () => { if (!lost) try { sessionStorage.removeItem(KEY); } catch { } });
+})();
+</script>
 <script src="data.js"></script>
 <script src="articles.js"></script>
 <script src="mock-data.js"></script>

@@ -15,24 +15,23 @@
 </head>
 <body>
 <a class="skip" href="#app">Asosiy qismga o‘tish</a>
-<button class="veil" id="veil" tabindex="-1" aria-label="Menyuni yopish"></button>
-<aside class="side" id="side" aria-label="Menyu"></aside>
 <header class="top">
-  <button class="ibtn" id="burger" aria-label="Menyuni ochish" aria-expanded="false" aria-controls="side"></button>
   <a class="brand" href="#/" aria-label="Suhayl, bosh sahifa">
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0l2.2 9.8L24 12l-9.8 2.2L12 24l-2.2-9.8L0 12l9.8-2.2z"/></svg>
     <span>Suhayl</span>
   </a>
-  <span class="gap"></span>
+  <nav aria-label="Asosiy menyu">
+    <a href="#/today">Bugun</a>
+    <a href="#/practice">Mashqlar</a>
+    <a href="#/articles">Maqolalar</a>
+    <a href="#/words">So‘zlar</a>
+    <a href="#/mistakes">Xatolarim <b id="count" hidden></b></a>
+  </nav>
   <a class="mylevel" id="mylevel" href="#/level" hidden></a>
-  <button id="sun"></button>
-  <button class="ibtn" id="nbtn" aria-expanded="false" aria-controls="npop"></button>
-  <div class="account"><button id="account" aria-label="Akkaunt menyusi" aria-expanded="false" aria-controls="amenu"></button><div class="amenu" id="amenu" hidden></div></div>
+  <div class="noise" id="noise"></div>
+  <details class="theme" id="theme"></details>
 </header>
-<div class="nbar" id="nbar" role="group" aria-label="Brown noise"></div>
-<div class="npop" id="npop" role="group" aria-label="Brown noise" hidden></div>
 <main id="app" tabindex="-1"></main>
-<div class="toast" id="toast" role="status"></div>
 <script src="data.js"></script>
 <script src="articles.js"></script>
 <script src="mock-data.js"></script>
@@ -41,8 +40,7 @@
 <script src="place-data.js"></script>
 <script src="level.js"></script>
 <script src="place.js"></script>
-<script src="shell.js"></script>
-<script src="noise.js"></script>
 <script src="app.js"></script>
+<script src="noise.js"></script>
 </body>
 </html>

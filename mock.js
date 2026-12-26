@@ -21,11 +21,10 @@ function mockPage() {
   const last = store.get("mockres", []);
   show(`<div class="wrap narrow"><h1>Sinov imtihoni ${LV.map(badge).join(" ")}</h1>
     <p class="lead">Test hamma daraja uchun bitta: natijangiz darajangizni ko‘rsatadi, shuning uchun hamma savolga javob bera olmasangiz, bu tabiiy. Tuzilishi agentlikning arab tili namunasidagidek: 6 qismli tinglash va 5 qismli o‘qish, har birida 35 topshiriq. Matnlar rasmiy imtihondagidan qisqaroq. Bo‘limlarni alohida topshirsangiz ham bo‘ladi.</p>
-    ${MOCKS.map(m => `<h2>${m.title}</h2><div class="list">${Object.entries(SECTIONS).map(([k, s]) => { const r = last.filter(x => x.id === m.id && x.section === k).pop();
-      return `<button class="row" data-m="start" data-id="${m.id}" data-section="${k}">${tile(k === "listen" ? "headphones" : "book")}<span><strong>${s.title}</strong><small>35 topshiriq${r ? `, oxirgi natija: ${r.n} / 35` : ""}</small></span><span class="meta">${s.min} daqiqa</span></button>`; }).join("")}</div>`).join("")}
-    <h2>Yozish va gapirish</h2><div class="list">
-    <a class="row" href="#/writing">${tile("pen")}<span><strong>Yozish</strong><small>2 ta xat va 1 ta maqola</small></span><span class="meta">60 daqiqa</span></a>
-    <a class="row" href="#/speaking">${tile("mic")}<span><strong>Gapirish</strong><small>4 qism, vaqt o‘zi yuradi</small></span><span class="meta">15 daqiqa</span></a></div>
+    ${MOCKS.map(m => `<h2>${m.title}</h2>${Object.entries(SECTIONS).map(([k, s]) => { const r = last.filter(x => x.id === m.id && x.section === k).pop();
+      return `<button class="row" data-m="start" data-id="${m.id}" data-section="${k}"><span><strong>${s.title}</strong><small>35 topshiriq${r ? `, oxirgi natija: ${r.n} / 35` : ""}</small></span><span class="meta">${s.min} daqiqa</span></button>`; }).join("")}`).join("")}
+    <a class="row" href="#/writing"><span><strong>Yozish</strong><small>2 ta xat va 1 ta maqola</small></span><span class="meta">60 daqiqa</span></a>
+    <a class="row" href="#/speaking"><span><strong>Gapirish</strong><small>4 qism, vaqt o‘zi yuradi</small></span><span class="meta">15 daqiqa</span></a>
     <ul class="facts"><li>Har yozuv 2 marta eshittiriladi. Ovoz kompyuterda yaratilgan.</li><li>Vaqt tugasa, javoblar o‘zi yakunlanadi. Sahifani yopsangiz ham vaqt to‘xtamaydi.</li><li>Izoh va to‘liq matnlar yakunlaganingizdan keyin ochiladi.</li></ul></div>`, "mock");
 }
 function field(o, n, chosen, bank, label) {
@@ -126,6 +125,9 @@ function writingClock() {
 }
 
 /* ---------- Progress backup ---------- */
+const backupBox = () => `<details class="fold"><summary>Natijalarni boshqa qurilmaga ko‘chirish</summary><section class="backup">
+  <p>So‘zlar, xatolar va yozgan matnlaringiz faqat shu brauzerda turadi. Faylga yuklab oling, keyin boshqa qurilmada oching.</p>
+  <div class="foot"><button class="btn ghost" data-m="export">Faylga yuklab olish</button><label class="btn ghost">Fayldan tiklash<input class="vh" type="file" id="import" accept=".json,application/json"></label></div><p id="backup" role="status"></p></section></details>`;
 const obj = x => x && typeof x === "object" && !Array.isArray(x), num = x => Number.isFinite(x), safe = x => typeof x === "string" && x.length < 300 && !/[<>&"]/.test(x);
 // The file may come from anywhere: keep only the fields and value types the site itself writes
 const CLEAN = {
@@ -136,8 +138,6 @@ const CLEAN = {
   plan: v => obj(v) ? { date: /^\d{4}-\d\d-\d\d$/.test(v.date) ? v.date : "", when: Object.hasOwn(WHEN, v.when) ? v.when : "" } : undefined,
   drafts: v => obj(v) ? Object.fromEntries(Object.entries(v).filter(([k, x]) => safe(k) && typeof x === "string" && x.length < 20000)) : undefined,
   theme: v => typeof v === "string" && Object.hasOwn(THEMES, v) ? v : undefined,
-  mode: v => ["light", "dark"].includes(v) ? v : undefined,
-  profile: v => obj(v) ? { name: typeof v.name === "string" ? v.name.slice(0, 40) : "", since: num(v.since) ? Math.floor(v.since) : null } : undefined,
   read: v => Array.isArray(v) ? v.filter(safe) : undefined,
   readat: v => obj(v) ? Object.fromEntries(Object.entries(v).filter(([k, x]) => articleOf(k)?.paras[x])) : undefined,
   reader: v => obj(v) ? { size: SIZES[v.size] ? +v.size : 2, harakat: v.harakat !== false, uz: v.uz === true } : undefined,
@@ -154,14 +154,14 @@ function exportProgress() {
   a.href = URL.createObjectURL(new Blob([JSON.stringify(data)], { type: "application/json" }));
   a.download = `suhayl-${new Date().toISOString().slice(0, 10)}.json`; a.click();
   setTimeout(() => URL.revokeObjectURL(a.href), 10000);
-  toast("Fayl yuklab olindi");
+  $("#backup").textContent = "Fayl yuklab olindi.";
 }
 async function importProgress(file) {
   let data; try { data = JSON.parse(await file.text()); } catch {}
-  if (!obj(data) || data.app !== "suhayl") return toast("Bu Suhayl fayli emas. Hech narsa o‘zgarmadi.");
+  if (!obj(data) || data.app !== "suhayl") return $("#backup").textContent = "Bu Suhayl fayli emas. Hech narsa o‘zgarmadi.";
   if (!confirm("Bu qurilmadagi natijalar fayldagilar bilan almashtiriladi. Davom etasizmi?")) return;
   for (const [k, clean] of Object.entries(CLEAN)) { const v = clean(data[k]); if (v !== undefined) store.set(k, v); }
-  settingsPage(); toast("Natijalar tiklandi");
+  applyTheme(themeNow()); todayPage(); $("#backup").closest("details").open = true; $("#backup").textContent = "Natijalar tiklandi.";
 }
 
 /* ---------- Events ---------- */

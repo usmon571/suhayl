@@ -7,12 +7,12 @@ const articleMin = a => Math.max(1, Math.round(articleWords(a) / 60)); // learne
 let reading = null; // { a, playing: paragraph number or null }
 
 function articles() {
-  const read = store.get("read", []), row = a => `<a class="acard ${read.includes(a.id) ? "done" : ""}" href="#/articles/${a.id}">
-    ${ar(a.ar, "b", "art-ar")}<strong>${a.title}</strong><small>${a.about}</small>
-    <span class="ameta">${badge(a.level)}<span>${articleMin(a)} daqiqa</span>${read.includes(a.id) ? `<em>${STAR}O‘qildi</em>` : ""}</span></a>`;
-  show(`<div class="wrap"><h1>Maqolalar</h1>
+  const read = store.get("read", []), row = a => `<a class="row art ${read.includes(a.id) ? "done" : ""}" href="#/articles/${a.id}">
+    <span class="tick">${STAR}</span><span><strong>${a.title}</strong><small>${a.about}</small>${ar(a.ar, "b", "art-ar")}</span>
+    <span class="meta">${read.includes(a.id) ? "O‘qildi" : `${articleMin(a)} daqiqa`} ${badge(a.level)}</span></a>`;
+  show(`<div class="wrap narrow"><h1>Maqolalar</h1>
     <p class="lead">Shoshilmay o‘qing. Harf o‘lchamini, harakatlarni va tarjimani o‘zingizga moslang, notanish so‘zni bosing yoki maqolani tinglang.</p>
-    ${byLevel(ARTICLES, row, "agrid")}</div>`, "articles");
+    ${byLevel(ARTICLES, row)}</div>`, "articles");
 }
 
 const parText = (a, i) => ar(tokens(a.paras[i][0], a, readerPrefs().harakat), "p", "text");
@@ -59,7 +59,7 @@ function readAloud(i) {
   mine.addEventListener("error", () => { stop(); if (reading === me && $("[data-r=play]")) $("[data-r=play]").textContent = "Yuklanmadi"; });
   readerButtons();
   const box = $("#p-" + i).getBoundingClientRect();
-  if (box.top < 140 || box.top > innerHeight * .7) $("#p-" + i).scrollIntoView();
+  if (box.top < 70 || box.top > innerHeight * .7) $("#p-" + i).scrollIntoView();
 }
 const closeSheet = () => { const s = $(".sheet"); if (!s || s.hidden) return; s.hidden = true; const w = $(".reader .w.on"); w?.classList.remove("on"); if (s.contains(document.activeElement) || document.activeElement === document.body) w?.focus({ preventScroll: true }); };
 

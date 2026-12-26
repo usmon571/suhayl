@@ -111,7 +111,7 @@ function home() {
     <p><a class="btn ghost" href="#/mock">Sinov imtihonini topshirish</a></p>
     <p>Har bo‘lim 75 ballik shkalada baholanadi, daraja to‘rttasining o‘rtachasidan chiqadi: 38 dan B1, 51 dan B2, 65 dan C1.</p>
   </section>
-  <footer class="wrap">Suhayl — mustaqil loyiha. U Bilim va malakalarni baholash agentligiga aloqador emas. Topshiriqlar mualliflik asosida tuzilgan, rasmiy test savollari emas. Matnlar hali ustoz tekshiruvidan o‘tmagan, tinglash matnlari kompyuter ovozida. Imtihon tartibini agentlik saytidan tekshiring.</footer>`, "home");
+  <footer class="wrap">Suhayl — mustaqil loyiha. U Bilim va malakalarni baholash agentligiga aloqador emas. Topshiriqlar mualliflik asosida tuzilgan, rasmiy test savollari emas. Matnlar hali ustoz tekshiruvidan o‘tmagan, tinglash matnlari kompyuter ovozida. Imtihon tartibini agentlik saytidan tekshiring. <a href="privacy.html">Maxfiylik siyosati</a></footer>`, "home");
   drawFamily(3);
 }
 function drawFamily(i) {

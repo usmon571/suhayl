@@ -3,7 +3,7 @@
 // `node backup.js` every hour (task «Suhayl zaxira»): takes one copy a day. `node backup.js now` takes one at once.
 const fs = require("fs"), os = require("os"), path = require("path"), crypto = require("crypto"), { spawnSync } = require("child_process");
 const DIR = process.env.SUHAYL_BACKUP || path.join(os.homedir(), "suhayl-zaxira"), at = (...p) => path.join(DIR, ...p);
-const KEEP = 30, LATE = 3 * 864e5; // the last 30 copies and the first one of every month; a warning after three days without a copy
+const KEEP = 30, LATE = 3 * 864e5; // the last 30 copies and the first one of every month for a year (privacy.html promises that); a warning after three days without a copy
 const day = (d = new Date()) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
 const copies = () => fs.readdirSync(DIR).filter(f => /^suhayl-\d{4}-\d\d-\d\d\.db$/.test(f)).sort();
 const log = t => { console.log(t); fs.appendFileSync(at("log.txt"), `${day()} ${new Date().toTimeString().slice(0, 8)} ${t}\n`); };
@@ -28,7 +28,8 @@ async function take() {
   } finally { db.close(); }
   fs.renameSync(part, at(`suhayl-${day()}.db`)); log(`OK, ${users} accounts, ${Math.ceil(r.headers.get("content-length") / 1024)} KB`);
   const all = copies(), monthly = new Set(all.filter((f, i) => f.slice(0, 14) !== all[i - 1]?.slice(0, 14)));
-  for (const f of all.slice(0, -KEEP)) if (!monthly.has(f)) fs.rmSync(at(f));
+  const old = `suhayl-${day(new Date(Date.now() - 365 * 864e5))}.db`;
+  for (const f of all.slice(0, -KEEP)) if (!monthly.has(f) || f < old) fs.rmSync(at(f));
 }
 // A backup that has quietly stopped is worse than none: says so on the screen, once a day
 function warn() {

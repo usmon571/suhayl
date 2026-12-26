@@ -114,7 +114,7 @@ function authPage(kind) {
       ${passField("password", "Parol", up ? "new-password" : "current-password", up ? "Kamida 8 belgi" : "")}
       <p class="wide ferr" id="ferr" role="alert"></p>
       <button class="btn wide">${up ? "Akkaunt ochish" : "Kirish"}</button></form>
-    ${up ? `<p class="hint">Email, ism va mashg‘ulot natijalaringiz Suhayl serverida saqlanadi. Akkauntni sozlamalarda istalgan payt o‘chira olasiz.</p>`
+    ${up ? `<p class="hint">Email, ism va mashg‘ulot natijalaringiz Suhayl serverida saqlanadi. Akkauntni sozlamalarda istalgan payt o‘chira olasiz. <a href="privacy.html">Maxfiylik siyosati</a></p>`
       : `<details class="forgot"><summary>Parolni unutdingizmi?</summary><p>${ways.length ? "Shu emailga tegishli Google yoki Apple ID bilan kiring, keyin sozlamalarda yangi parol qo‘ying." : "Sayt egasiga murojaat qiling, u sizga yangi parol beradi."}</p></details>`}
     <p class="swap">${up ? `Akkauntingiz bormi? <a href="#/login">Kirish</a>` : `Akkauntingiz yo‘qmi? <a href="#/signup">Ro‘yxatdan o‘tish</a>`}</p></section></div>`, kind);
 }

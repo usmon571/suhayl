@@ -9,21 +9,21 @@ let reading = null; // { a, playing: paragraph number or null }
 function articles() {
   const read = store.get("read", []), row = a => `<a class="row art ${read.includes(a.id) ? "done" : ""}" href="#/articles/${a.id}">
     <span class="tick">${STAR}</span><span><strong>${a.title}</strong><small>${a.about}</small>${ar(a.ar, "b", "art-ar")}</span>
-    <span class="meta">${read.includes(a.id) ? "O‘qildi" : `${articleMin(a)} daqiqa`}</span></a>`;
+    <span class="meta">${read.includes(a.id) ? "O‘qildi" : `${articleMin(a)} daqiqa`} ${badge(a.level)}</span></a>`;
   show(`<div class="wrap narrow"><h1>Maqolalar</h1>
     <p class="lead">Shoshilmay o‘qing. Harf o‘lchamini, harakatlarni va tarjimani o‘zingizga moslang, notanish so‘zni bosing yoki maqolani tinglang.</p>
-    ${["B1", "B2", "C1"].map(l => `<h2>${l}</h2>${ARTICLES.filter(a => a.level === l).map(row).join("")}`).join("")}</div>`, "articles");
+    ${byLevel(ARTICLES, row)}</div>`, "articles");
 }
 
 const parText = (a, i) => ar(tokens(a.paras[i][0], a, readerPrefs().harakat), "p", "text");
 function article(id) {
   const a = articleOf(id); if (!a) return location.replace("#/articles");
-  const p = readerPrefs(), at = store.get("readat", {})[id] || 0, next = ARTICLES[(ARTICLES.indexOf(a) + 1) % ARTICLES.length];
+  const p = readerPrefs(), at = store.get("readat", {})[id] || 0, same = ARTICLES.filter(x => x.level === a.level), next = same[(same.indexOf(a) + 1) % same.length];
   reading = { a, playing: null };
   show(`<article class="wrap reader source" data-src="${id}" style="--ar:${SIZES[p.size] || SIZES[2]}rem">
     <a class="back" href="#/articles">Barcha maqolalar</a>
     <h1 class="ar" lang="ar" dir="rtl"><span>${tokens(a.ar, { gloss: {} }, p.harakat)}</span></h1>
-    <p class="sub">${a.title}<small>${a.level}, ${articleWords(a)} so‘z, ${articleMin(a)} daqiqa</small></p>
+    <p class="sub">${a.title}<small>${badge(a.level)} ${articleWords(a)} so‘z, ${articleMin(a)} daqiqa</small></p>
     <div class="rbar"><div class="rtools" role="group" aria-label="O‘qish sozlamalari">
       <button data-r="play" class="listen-btn"></button>
       <button data-r="harakat" aria-pressed="${p.harakat}">Harakat</button>
@@ -36,7 +36,7 @@ function article(id) {
       <p class="tr" id="tr-${i}" ${p.uz ? "" : "hidden"}>${mix(x[1])}</p></section>`).join("")}
     <p class="hint">Manba: ${a.src}.</p>${a.orig ? `<details class="orig"><summary>Hadisning asl matni</summary>${a.orig.map(([book, text]) => `<h2>${book}</h2>${ar(text, "p", "text")}`).join("")}</details>` : ""}<p class="hint">Matn hali ustoz tekshiruvidan o‘tmagan, ovoz kompyuterniki.</p>
     <div class="foot"><button class="btn ghost" data-r="done"></button><button class="btn" data-set="${id}">Tushundimmi? ${a.questions.length} ta savol</button></div>
-    <a class="row next" href="#/articles/${next.id}"><span><small>Keyingi maqola</small><strong>${next.title}</strong></span><span class="meta">${next.level}</span></a>
+    <a class="row next" href="#/articles/${next.id}"><span><small>Keyingi maqola</small><strong>${next.title}</strong></span><span class="meta">${badge(next.level)}</span></a>
     <div class="sheet" hidden><div class="gloss" role="status"></div><button class="x" data-r="close" aria-label="Lug‘atni yopish">✕</button></div>
   </article>`, "article");
   readerButtons(); readerScroll();

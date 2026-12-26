@@ -1,6 +1,7 @@
 // Original practice material in the style of Uzbekistan's Multilevel Arabic exam.
 // Texts are stored WITH harakat; the site strips them for exam mode.
 // q: question, o: options, a: index of the correct option, why: one Uzbek explanation per option.
+// level: B1, B2 or C1; sets carry it, grammar carries it on every question.
 // Listening sets may set `audio: "audio/file.mp3"`; without it the browser's Arabic voice reads the text.
 
 const SETS = [
@@ -874,156 +875,156 @@ SETS.filter(s => s.type === "listen").forEach(s => s.audio ??= `audio/${s.id}.mp
 
 const GRAMMAR = [
   { id: "gi1", type: "grammar", theme: "islom", title: "Fe’l qoidalari", questions: [
-    { id: "gi1a", rule: "Majhul nisbat", q: "______ الإمام البخاري في بخارى.", o: ["وَلَدَ", "وُلِدَ", "يُولَدُ", "مَوْلِدُ"], a: 1, why: [
+    { id: "gi1a", level: "B2", rule: "Majhul nisbat", q: "______ الإمام البخاري في بخارى.", o: ["وَلَدَ", "وُلِدَ", "يُولَدُ", "مَوْلِدُ"], a: 1, why: [
       "وَلَدَ — «tug‘di». Bu yerda «tug‘ildi» kerak.",
       "To‘g‘ri. O‘tgan zamon majhuli فُعِلَ qolipida: وُلِدَ — «tug‘ildi», كُتِبَ — «yozildi», أُرْسِلَ — «yuborildi».",
       "Muzori’ majhuli: «tug‘iladi». Voqea esa o‘tmishda bo‘lgan.",
       "مولد — ot: «tug‘ilgan joy yoki vaqt». Bu yerda fe’l kerak."] },
-    { id: "gi1b", rule: "Ikkilikda fe’l", q: "الصحابيان ______ إلى الحبشة.", o: ["هاجر", "هاجروا", "هاجرتا", "هاجرا"], a: 3, why: [
+    { id: "gi1b", level: "B1", rule: "Ikkilikda fe’l", q: "الصحابيان ______ إلى الحبشة.", o: ["هاجر", "هاجروا", "هاجرتا", "هاجرا"], a: 3, why: [
       "Birlik. Ega oldin kelgani uchun fe’l u bilan sonda ham moslashadi.",
       "Ko‘plik, ya’ni uch va undan ortiq kishi uchun.",
       "Muannas ikkilik uchun: الصحابيتان هاجرتا.",
       "To‘g‘ri. ان — ikkilik belgisi, fe’l ham alif oladi: الصحابيان هاجرا."] },
-    { id: "gi1c", rule: "إنْ bilan shart gap", q: "إِنْ ______ فِي طَلَبِ العِلْمِ تَنْجَحْ.", o: ["تَجْتَهِدْ", "تَجْتَهِدُ", "تَجْتَهِدَ", "مُجْتَهِدٌ"], a: 0, why: [
+    { id: "gi1c", level: "B2", rule: "إنْ bilan shart gap", q: "إِنْ ______ فِي طَلَبِ العِلْمِ تَنْجَحْ.", o: ["تَجْتَهِدْ", "تَجْتَهِدُ", "تَجْتَهِدَ", "مُجْتَهِدٌ"], a: 0, why: [
       "To‘g‘ri. إنْ ikki muzori’ni jazm qiladi: shart (تجتهدْ) va javob (تنجحْ). Ikkalasida ham sukun.",
       "Damma oddiy darak gapda bo‘ladi. إنْ esa jazm qiladi.",
       "Fatha أنْ, لنْ, لِـ dan keyin keladi. إنْ (agar) va أنْ ni adashtirmang.",
       "إنْ dan keyin fe’l kerak, sifat emas."] },
-    { id: "gi1d", rule: "ما زال va uning xabari", q: "مَا زَالَ المَسْجِدُ ______ لِلنَّاسِ.", o: ["مَفْتُوحٌ", "مَفْتُوحٍ", "مَفْتُوحًا", "المَفْتُوحُ"], a: 2, why: [
+    { id: "gi1d", level: "B2", rule: "ما زال va uning xabari", q: "مَا زَالَ المَسْجِدُ ______ لِلنَّاسِ.", o: ["مَفْتُوحٌ", "مَفْتُوحٍ", "مَفْتُوحًا", "المَفْتُوحُ"], a: 2, why: [
       "ما زال bo‘lmasa, raf bo‘lardi: المسجدُ مفتوحٌ.",
       "Jar uchun predlog yoki izofa kerak.",
       "To‘g‘ri. ما زال («hali ham») كان kabi ishlaydi: xabari nasb holatida.",
       "Xabar bu yerda noaniq va nasb holatida bo‘lishi kerak."] },
-    { id: "gi1e", rule: "لِـ bilan maqsad", q: "سافر بعض الصحابة ______ الناس القرآن.", o: ["لِيُعَلِّمُونَ", "لِيُعَلِّمُوا", "لِيُعَلِّمَ", "لِتُعَلِّمَ"], a: 1, why: [
+    { id: "gi1e", level: "B1", rule: "لِـ bilan maqsad", q: "سافر بعض الصحابة ______ الناس القرآن.", o: ["لِيُعَلِّمُونَ", "لِيُعَلِّمُوا", "لِيُعَلِّمَ", "لِتُعَلِّمَ"], a: 1, why: [
       "لِـ fe’lni nasb qiladi, oxiridagi ن tushishi kerak.",
       "To‘g‘ri. «O‘rgatish uchun»: لِـ dan keyin يعلّمون dagi ن tushadi — ليعلّموا.",
       "Birlik. Ega — ko‘pchilik: بعض الصحابة oldin kelgan, fe’l ko‘plikda bo‘ladi.",
       "«Sen» yoki «u (ayol)» shakli, egaga mos emas."] },
-    { id: "gi1f", rule: "Buyruq fe’li, muannas", q: "يا فاطمة، ______ القصة بصوت واضح.", o: ["اِقْرَأْ", "تَقْرَئِينَ", "اِقْرَؤُوا", "اِقْرَئِي"], a: 3, why: [
+    { id: "gi1f", level: "B1", rule: "Buyruq fe’li, muannas", q: "يا فاطمة، ______ القصة بصوت واضح.", o: ["اِقْرَأْ", "تَقْرَئِينَ", "اِقْرَؤُوا", "اِقْرَئِي"], a: 3, why: [
       "Erkak kishiga: يا أحمد، اقرأ.",
       "Bu darak: «o‘qiyapsan». Murojaatdan keyin buyruq kerak.",
       "Ko‘pchilikka: يا طلاب، اقرؤوا.",
       "To‘g‘ri. Ayol kishiga buyruqda ي qo‘shiladi: اقرئي، اكتبي، اسمعي."] },
-    { id: "gi1g", rule: "Fe’l va predlog", q: "دعا مصعب أهل المدينة ______ الإسلام.", o: ["إلى", "عن", "على", "من"], a: 0, why: [
+    { id: "gi1g", level: "B1", rule: "Fe’l va predlog", q: "دعا مصعب أهل المدينة ______ الإسلام.", o: ["إلى", "عن", "على", "من"], a: 0, why: [
       "To‘g‘ri. دعا ... إلى — «...ga chaqirdi». Fe’lni predlogi bilan birga yodlang.",
       "عن — «...dan, ... haqida». دعا bilan bu ma’noda kelmaydi.",
       "دعا على — «duoibad qildi». Predlog ma’noni butunlay o‘zgartiradi!",
       "من — «...dan». Yo‘nalish uchun إلى kerak."] },
-    { id: "gi1h", rule: "Masdar", q: "بدأ المسلمون ______ الخندق.", o: ["حَفَرُوا", "حَافِرٌ", "حَفْرَ", "مَحْفُورٌ"], a: 2, why: [
+    { id: "gi1h", level: "B2", rule: "Masdar", q: "بدأ المسلمون ______ الخندق.", o: ["حَفَرُوا", "حَافِرٌ", "حَفْرَ", "مَحْفُورٌ"], a: 2, why: [
       "Ikki o‘tgan zamon fe’li bunday ketma-ket kelmaydi. بدأ dan keyin masdar yoki muzori’ keladi: بدؤوا يحفرون.",
       "حافر — «qazuvchi». Ma’no chiqmaydi.",
       "To‘g‘ri. Masdar ish nomini bildiradi: حَفْر — «qazish». بدأ ning to‘ldiruvchisi, shuning uchun fatha.",
       "محفور — «qazilgan»."] },
-    { id: "gi1i", rule: "لا bilan taqiq", q: "يَا أَخِي، لَا ______ خَبَرًا قَبْلَ أَنْ تَتَحَقَّقَ مِنْهُ! (نهي)", o: ["نَشَرْتَ", "تَنْشُرْ", "اُنْشُرْ", "تَنْشُرَ"], a: 1, why: [
+    { id: "gi1i", level: "B1", rule: "لا bilan taqiq", q: "يَا أَخِي، لَا ______ خَبَرًا قَبْلَ أَنْ تَتَحَقَّقَ مِنْهُ! (نهي)", o: ["نَشَرْتَ", "تَنْشُرْ", "اُنْشُرْ", "تَنْشُرَ"], a: 1, why: [
       "O‘tgan zamon taqiqni bildirmaydi.",
       "To‘g‘ri. نهي — taqiq. لا + jazmli muzori’: لا تنشرْ — «tarqatma».",
       "Buyruq fe’li oldiga لا qo‘yilmaydi.",
       "Fatha أن, لن, لِـ dan keyin keladi. Taqiqda sukun bo‘ladi."] },
-    { id: "gi1j", rule: "لن bilan kelasi zamon inkori", q: "قال الطالب: لَنْ ______ صلاة الفجر بعد اليوم.", o: ["أَتْرُكُ", "أَتْرُكْ", "تَرَكْتُ", "أَتْرُكَ"], a: 3, why: [
+    { id: "gi1j", level: "B1", rule: "لن bilan kelasi zamon inkori", q: "قال الطالب: لَنْ ______ صلاة الفجر بعد اليوم.", o: ["أَتْرُكُ", "أَتْرُكْ", "تَرَكْتُ", "أَتْرُكَ"], a: 3, why: [
       "Damma لا bilan bo‘ladi: لا أتركُ. لن esa nasb qiladi.",
       "Sukun لم bilan: لم أتركْ — «tark etmadim».",
       "لن dan keyin faqat muzori’ keladi.",
       "To‘g‘ri. لن + fathali muzori’ — kelajakdagi qat’iy inkor: «hech qachon tark etmayman»."] }
   ] },
   { id: "gi2", type: "grammar", theme: "islom", title: "Ot va son qoidalari", questions: [
-    { id: "gi2a", rule: "11–19 sonlari", q: "ألف البخاري كتابه في نحو ______ سنة.", o: ["سِتَّةَ عَشَرَ", "سِتَّةَ عَشْرَةَ", "سِتَّ عَشْرَةَ", "سِتَّ عَشَرَ"], a: 2, why: [
+    { id: "gi2a", level: "B2", rule: "11–19 sonlari", q: "ألف البخاري كتابه في نحو ______ سنة.", o: ["سِتَّةَ عَشَرَ", "سِتَّةَ عَشْرَةَ", "سِتَّ عَشْرَةَ", "سِتَّ عَشَرَ"], a: 2, why: [
       "Bu muzakkar ot bilan: ستة عشر يومًا. سنة esa muannas.",
       "Ikkala qismda ham ة bo‘lmaydi.",
       "To‘g‘ri. 13–19 da birlik qismi teskari jinsda (ست), o‘nlik qismi ot bilan bir jinsda (عشرة) keladi.",
       "عشر muannas ot bilan ة oladi: عشرة."] },
-    { id: "gi2b", rule: "Sondan keyingi ot", q: "في القرآن الكريم مئة وأربع عشرة ______ .", o: ["سُورَةً", "سُوَرٍ", "سُورَةٍ", "سُوَرًا"], a: 0, why: [
+    { id: "gi2b", level: "B2", rule: "Sondan keyingi ot", q: "في القرآن الكريم مئة وأربع عشرة ______ .", o: ["سُورَةً", "سُوَرٍ", "سُورَةٍ", "سُوَرًا"], a: 0, why: [
       "To‘g‘ri. 11–99 dan keyin ot birlikda va nasb holatida keladi. Sonning oxirgi qismiga qarang: أربع عشرة.",
       "Ko‘plik va jar 3–10 dan keyin: أربع سورٍ.",
       "Birlik va jar 100 ning o‘zidan keyin: مئة سورةٍ. Bu yerda oxirgi qism — 14.",
       "Nasb to‘g‘ri, lekin birlik kerak."] },
-    { id: "gi2c", rule: "Besh ism: أبو، أبا، أبي", q: "هاجر النبي ﷺ مع ______ بكر.", o: ["أبو", "أبي", "أبا", "أب"], a: 1, why: [
+    { id: "gi2c", level: "B2", rule: "Besh ism: أبو، أبا، أبي", q: "هاجر النبي ﷺ مع ______ بكر.", o: ["أبو", "أبي", "أبا", "أب"], a: 1, why: [
       "أبو — raf holati, ega bo‘lganda: أسلم أبو بكر.",
       "To‘g‘ri. مع dan keyin jar holati, bu ismda u ي bilan bildiriladi: أبي بكر.",
       "أبا — nasb holati, to‘ldiruvchi bo‘lganda: اختار المسلمون أبا بكر.",
       "Izofada bu ism uzun unli oladi: أبو، أبا، أبي."] },
-    { id: "gi2d", rule: "Qiyosiy daraja", q: "صَوْتُ هَذَا المُؤَذِّنِ ______ مِنْ صَوْتِي.", o: ["جَمِيلٌ", "الأَجْمَلُ", "جَمِيلَةٌ", "أَجْمَلُ"], a: 3, why: [
+    { id: "gi2d", level: "B1", rule: "Qiyosiy daraja", q: "صَوْتُ هَذَا المُؤَذِّنِ ______ مِنْ صَوْتِي.", o: ["جَمِيلٌ", "الأَجْمَلُ", "جَمِيلَةٌ", "أَجْمَلُ"], a: 3, why: [
       "Oddiy sifat. من bilan qiyoslashda أفعل qolipi kerak.",
       "ال bilan «eng chiroyli» bo‘ladi va undan keyin من kelmaydi.",
       "صوت muzakkar, bundan tashqari qiyos shakli kerak.",
       "To‘g‘ri. أَفْعَلُ مِنْ — «...dan ko‘ra ...roq»: أجمل من، أكبر من، أعقل من."] },
-    { id: "gi2e", rule: "Ikkilik, nasb holati", q: "صَلَّى المُسَافِرُ ______ .", o: ["رَكْعَتَانِ", "رَكْعَتَيْنِ", "رَكْعَتَا", "رَكْعَتَيْ"], a: 1, why: [
+    { id: "gi2e", level: "B1", rule: "Ikkilik, nasb holati", q: "صَلَّى المُسَافِرُ ______ .", o: ["رَكْعَتَانِ", "رَكْعَتَيْنِ", "رَكْعَتَا", "رَكْعَتَيْ"], a: 1, why: [
       "ان — raf holati (ega). Bu yerda to‘ldiruvchi.",
       "To‘g‘ri. Ikkilik nasb va jar holatida ـَيْنِ oladi: صلّى ركعتين.",
       "ن faqat izofada tushadi, bu yerda izofa yo‘q.",
       "Bu izofadagi shakl: ركعتي الفجر — «bomdodning ikki rakati»."] },
-    { id: "gi2f", rule: "ون va ين ko‘pligi", q: "شكر الناس ______ على صبرهم.", o: ["المُعَلِّمُونَ", "مُعَلِّمُو", "المُعَلِّمِينَ", "مُعَلِّمُونَ"], a: 2, why: [
+    { id: "gi2f", level: "B1", rule: "ون va ين ko‘pligi", q: "شكر الناس ______ على صبرهم.", o: ["المُعَلِّمُونَ", "مُعَلِّمُو", "المُعَلِّمِينَ", "مُعَلِّمُونَ"], a: 2, why: [
       "ون — raf. Shukr qilgan الناس, muallimlar esa to‘ldiruvchi.",
       "ن izofada tushadi: معلمو المدرسة. Bu yerda izofa yo‘q.",
       "To‘g‘ri. To‘ldiruvchi nasb holatida: المعلمين.",
       "Ham raf holati, ham noaniq."] },
-    { id: "gi2g", rule: "Tanvin olmaydigan otlar", q: "صَلَّيْتُ فِي ______ كَثِيرَةٍ.", o: ["مَسَاجِدَ", "مَسَاجِدٍ", "مَسَاجِدُ", "مَسَاجِدٌ"], a: 0, why: [
+    { id: "gi2g", level: "B2", rule: "Tanvin olmaydigan otlar", q: "صَلَّيْتُ فِي ______ كَثِيرَةٍ.", o: ["مَسَاجِدَ", "مَسَاجِدٍ", "مَسَاجِدُ", "مَسَاجِدٌ"], a: 0, why: [
       "To‘g‘ri. مفاعل qolipidagi ko‘plik tanvin olmaydi, noaniq holatda jarda ham fatha bo‘ladi: في مساجدَ، في مدارسَ.",
       "Bu qolip tanvin olmaydi. ال bilan esa kasra qaytadi: في المساجدِ.",
       "Damma raf uchun, في dan keyin emas.",
       "Raf ham, tanvin ham to‘g‘ri kelmaydi."] },
-    { id: "gi2h", rule: "Ishora olmoshi", q: "______ الصحابة هاجروا إلى الحبشة.", o: ["هذا", "هذه", "ذلك", "هؤلاء"], a: 3, why: [
+    { id: "gi2h", level: "B1", rule: "Ishora olmoshi", q: "______ الصحابة هاجروا إلى الحبشة.", o: ["هذا", "هذه", "ذلك", "هؤلاء"], a: 3, why: [
       "هذا — muzakkar birlik: هذا الصحابي.",
       "هذه jonsiz ko‘plik bilan keladi: هذه الكتب. Bu yerda esa insonlar.",
       "ذلك — muzakkar birlik, uzoqdagi.",
       "To‘g‘ri. Insonlar ko‘pligi uchun هؤلاء, fe’l ham ko‘plikda: هاجروا."] },
-    { id: "gi2i", rule: "Sifat moslashuvi", q: "قَرَأْتُ السِّيرَةَ ______ .", o: ["نَبَوِيَّةً", "النَّبَوِيَّةَ", "النَّبَوِيَّ", "النَّبَوِيَّةُ"], a: 1, why: [
+    { id: "gi2i", level: "B1", rule: "Sifat moslashuvi", q: "قَرَأْتُ السِّيرَةَ ______ .", o: ["نَبَوِيَّةً", "النَّبَوِيَّةَ", "النَّبَوِيَّ", "النَّبَوِيَّةُ"], a: 1, why: [
       "السيرة aniq holatda, sifat ham ال olishi kerak.",
       "To‘g‘ri. Sifat otga to‘rt jihatda mos: jins, son, aniqlik va holat. السيرةَ النبويةَ.",
       "السيرة — muannas, sifatda ham ة kerak.",
       "Ot nasb holatida, sifat ham fatha olishi kerak."] },
-    { id: "gi2j", rule: "رغم va لأن farqi", q: "اشتهر ابن عباس بالعلم ______ صغر سنه.", o: ["لأن", "لذلك", "رغم", "لكن"], a: 2, why: [
+    { id: "gi2j", level: "B2", rule: "رغم va لأن farqi", q: "اشتهر ابن عباس بالعلم ______ صغر سنه.", o: ["لأن", "لذلك", "رغم", "لكن"], a: 2, why: [
       "Yoshlik ilmga sabab emas. لأن dan keyin to‘liq gap ham kerak bo‘lardi.",
       "لذلك dan keyin natija keladi, bu yerda esa qarama-qarshi holat.",
       "To‘g‘ri. رغم + ot — «...ga qaramay»: رغم صغر سنه — «yosh bo‘lishiga qaramay».",
       "لكن dan keyin to‘liq gap keladi: لكنه كان صغيرًا."] }
   ] },
   { id: "g", type: "grammar", title: "10 ta asosiy qoida", questions: [
-    { id: "g1", rule: "3–10 sonlari", q: "في الصف ______ طالبات.", o: ["خمسة", "خمس", "الخمسة", "خامس"], a: 1, why: [
+    { id: "g1", level: "B1", rule: "3–10 sonlari", q: "في الصف ______ طالبات.", o: ["خمسة", "خمس", "الخمسة", "خامس"], a: 1, why: [
       "طالبات — muannas, xuddi shu sababli ة kerak emas. 3–10 sonlari sanalgan otga teskari jinsda keladi.",
       "To‘g‘ri. Ot muannas (طالبة), son esa ة siz: خمس طالبات. Erkaklar bilan aksincha: خمسة طلاب.",
       "Son bu yerda ال olmaydi, chunki طالبات noaniq holatda.",
       "خامس — «beshinchi», tartib son. Bizga miqdor kerak."] },
-    { id: "g2", rule: "كان va uning xabari", q: "كَانَ الطَّالِبُ ______ .", o: ["مُجْتَهِدٌ", "مُجْتَهِدٍ", "المُجْتَهِدُ", "مُجْتَهِدًا"], a: 3, why: [
+    { id: "g2", level: "B1", rule: "كان va uning xabari", q: "كَانَ الطَّالِبُ ______ .", o: ["مُجْتَهِدٌ", "مُجْتَهِدٍ", "المُجْتَهِدُ", "مُجْتَهِدًا"], a: 3, why: [
       "Agar كان bo‘lmasa, to‘g‘ri bo‘lardi: الطالبُ مجتهدٌ. كان esa xabarni nasb qiladi.",
       "Jar holati uchun predlog yoki izofa kerak, bu yerda ikkalasi ham yo‘q.",
       "Xabar bu yerda noaniq bo‘ladi, raf holati ham كان ga to‘g‘ri kelmaydi.",
       "To‘g‘ri. كان dan keyin ism raf holatida (الطالبُ), xabar nasb holatida (مجتهدًا) keladi."] },
-    { id: "g3", rule: "إنّ va uning ismi", q: "إِنَّ ______ مُفِيدَةٌ.", o: ["القِرَاءَةُ", "القِرَاءَةَ", "القِرَاءَةِ", "قِرَاءَةٌ"], a: 1, why: [
+    { id: "g3", level: "B1", rule: "إنّ va uning ismi", q: "إِنَّ ______ مُفِيدَةٌ.", o: ["القِرَاءَةُ", "القِرَاءَةَ", "القِرَاءَةِ", "قِرَاءَةٌ"], a: 1, why: [
       "Oddiy gapda to‘g‘ri bo‘lardi, ammo إنّ o‘z ismini nasb qiladi.",
       "To‘g‘ri. إنّ — كان ning teskarisi: ismi nasb (القراءةَ), xabari raf (مفيدةٌ).",
       "إنّ predlog emas, shuning uchun kasra kelmaydi.",
       "Raf holati to‘g‘ri kelmaydi, umumiy tushuncha esa arabchada ال bilan aytiladi."] },
-    { id: "g4", rule: "Jonsiz otlar ko‘pligi", q: "السيارات ______ أمام البيت.", o: ["واقفون", "واقفين", "واقفة", "واقف"], a: 2, why: [
+    { id: "g4", level: "B1", rule: "Jonsiz otlar ko‘pligi", q: "السيارات ______ أمام البيت.", o: ["واقفون", "واقفين", "واقفة", "واقف"], a: 2, why: [
       "ون faqat insonlar (erkaklar) uchun ishlatiladi.",
       "ين ham insonlar uchun, bundan tashqari bu yerda raf holati kerak.",
       "To‘g‘ri. Insondan boshqa narsalar ko‘pligi birlikdagi muannas kabi moslashadi: السيارات واقفة.",
       "Muzakkar birlik. Jonsiz ko‘plik esa muannas birlik bilan keladi."] },
-    { id: "g5", rule: "لم bilan inkor", q: "لَمْ ______ الرِّسَالَةَ بَعْدُ.", o: ["أَكْتُبْ", "أَكْتُبُ", "كَتَبْتُ", "أَكْتُبَ"], a: 0, why: [
+    { id: "g5", level: "B1", rule: "لم bilan inkor", q: "لَمْ ______ الرِّسَالَةَ بَعْدُ.", o: ["أَكْتُبْ", "أَكْتُبُ", "كَتَبْتُ", "أَكْتُبَ"], a: 0, why: [
       "To‘g‘ri. لم + muzori’ majzum (sukun bilan) o‘tgan zamon inkorini beradi: «hali yozmadim».",
       "Damma — odatdagi holat. لم fe’lni jazm qiladi, damma tushadi.",
       "O‘tgan zamon fe’li ما bilan inkor qilinadi: ما كتبتُ. لم bilan emas.",
       "Fatha لن va أن dan keyin keladi, لم dan keyin emas."] },
-    { id: "g6", rule: "أن va fe’lning ن si", q: "يريد الطلاب أن ______ مبكرًا.", o: ["يسافرون", "سافروا", "يسافروا", "يسافرن"], a: 2, why: [
+    { id: "g6", level: "B1", rule: "أن va fe’lning ن si", q: "يريد الطلاب أن ______ مبكرًا.", o: ["يسافرون", "سافروا", "يسافروا", "يسافرن"], a: 2, why: [
       "أن dan keyin «besh fe’l» oxiridagi ن tushib qoladi.",
       "Istak kelajakka qaratilgan, shuning uchun muzori’ kerak, o‘tgan zamon emas.",
       "To‘g‘ri. أن fe’lni nasb qiladi: يسافرون dan ن tushadi va jim alif yoziladi — يسافروا.",
       "Bu ayollar ko‘pligi, الطلاب esa muzakkar."] },
-    { id: "g7", rule: "Nisbiy olmosh", q: "الكتاب ______ قرأته ممتع.", o: ["التي", "الذي", "الذين", "اللتان"], a: 1, why: [
+    { id: "g7", level: "B1", rule: "Nisbiy olmosh", q: "الكتاب ______ قرأته ممتع.", o: ["التي", "الذي", "الذين", "اللتان"], a: 1, why: [
       "التي muannas uchun: المجلة التي قرأتها. الكتاب esa muzakkar.",
       "To‘g‘ri. الكتاب — muzakkar, birlik, aniq holat: الذي. قرأته dagi ه ham kitobga qaytadi.",
       "الذين — insonlar ko‘pligi uchun.",
       "اللتان — muannas ikkilik uchun."] },
-    { id: "g8", rule: "Izofa", q: "زُرْتُ ______ المَدِينَةِ.", o: ["المَتْحَفَ", "مَتْحَفًا", "مَتْحَفٌ", "مَتْحَفَ"], a: 3, why: [
+    { id: "g8", level: "B1", rule: "Izofa", q: "زُرْتُ ______ المَدِينَةِ.", o: ["المَتْحَفَ", "مَتْحَفًا", "مَتْحَفٌ", "مَتْحَفَ"], a: 3, why: [
       "Izofaning birinchi qismi ال olmaydi. Aniqlikni ikkinchi qism beradi.",
       "Izofaning birinchi qismi tanvin ham olmaydi.",
       "Bu to‘ldiruvchi, nasb holati kerak. Tanvin ham ortiqcha.",
       "To‘g‘ri. Ikkita «yo‘q»: ال yo‘q, tanvin yo‘q. زرت ning to‘ldiruvchisi bo‘lgani uchun fatha."] },
-    { id: "g9", rule: "Fe’l–ega moslashuvi", q: "______ المهندسون إلى القاعة.", o: ["دخل", "دخلوا", "دخلن", "يدخلون"], a: 0, why: [
+    { id: "g9", level: "B1", rule: "Fe’l–ega moslashuvi", q: "______ المهندسون إلى القاعة.", o: ["دخل", "دخلوا", "دخلن", "يدخلون"], a: 0, why: [
       "To‘g‘ri. Fe’l egadan oldin kelsa, birlikda turadi: دخل المهندسون.",
       "Ega oldin kelsa to‘g‘ri bo‘lardi: المهندسون دخلوا. Tartib o‘zgarsa, fe’l ham o‘zgaradi.",
       "دخلن — ayollar ko‘pligi.",
       "Muzori’da ham qoida bir xil: يدخل المهندسون."] },
-    { id: "g10", rule: "Bog‘lovchilar", q: "درست كثيرًا، ______ نجحت في الامتحان.", o: ["لكن", "لأن", "لذلك", "بالرغم من"], a: 2, why: [
+    { id: "g10", level: "B1", rule: "Bog‘lovchilar", q: "درست كثيرًا، ______ نجحت في الامتحان.", o: ["لكن", "لأن", "لذلك", "بالرغم من"], a: 2, why: [
       "لكن zidlikni bildiradi. Ko‘p o‘qish va muvaffaqiyat esa bir-biriga zid emas.",
       "لأن dan keyin sabab keladi, bu yerda esa natija turibdi. Undan keyin ism yoki olmosh ham kerak bo‘lardi.",
       "To‘g‘ri. لذلك — «shuning uchun»: birinchi qism sabab, ikkinchisi natija. Insho yozishda juda kerak bo‘ladi.",

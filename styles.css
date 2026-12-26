@@ -186,3 +186,15 @@ textarea { font-size: 1.35rem; line-height: 2; resize: vertical; } .count { colo
 @media (max-width: 420px) { nav a { font-size: .85rem; } nav b { padding: 1px 6px; } }
 @media (max-width: 360px) { .rtools { gap: 4px; } .rtools button { padding: 6px; font-size: .85rem; } .rtools .listen-btn { min-width: 74px; } }
 .orig { margin-top: 18px; } .orig h2 { font-size: 1.05rem; margin: 12px 0 0; } .orig .text { font-size: calc(var(--ar) * .9); }
+
+/* Learner's level */
+.lv { display: inline-block; min-width: 34px; padding: 2px 7px; border: 1px solid var(--edge); border-radius: 6px; font: 600 .8rem/1.4 var(--body); text-align: center; vertical-align: middle; color: var(--ink); background: var(--card); } .lv-B2 { background: var(--mark); } .lv-C1 { background: var(--night); border-color: var(--night); color: #fff; }
+.mylevel { display: flex; align-items: center; gap: 8px; min-height: 44px; text-decoration: none; white-space: nowrap; font-size: .95rem; } .mylevel[hidden] { display: none; }
+.first .top nav { display: none; } .first .top .noise { margin-left: auto; }
+.lcard { width: 100%; display: grid; gap: 8px; text-align: left; margin-bottom: 14px; padding: 18px 20px; background: var(--card); border: 1px solid var(--edge); border-radius: 14px; } .lcard:hover { border-color: var(--night); background: var(--hover); } .lcard.on { border-color: var(--night); box-shadow: inset 0 0 0 1px var(--night); background: var(--pick); }
+.ltop { display: flex; align-items: center; gap: 12px; } .ltop strong { flex: 1; font: 700 1.25rem/1.4 var(--display); word-spacing: .1em; } .ltop small { font-weight: 600; } .lcard .lex { direction: rtl; text-align: right; font-size: 1.35rem; line-height: 1.9; }
+.tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 20px 0; } .tabs button { padding: 10px 8px; background: var(--card); border: 1px solid var(--edge); border-radius: 10px; font-weight: 600; } .tabs button:hover { border-color: var(--night); } .tabs small { display: block; font-weight: 400; font-size: .85rem; } .tabs [aria-pressed=true] { background: var(--night); border-color: var(--night); color: #fff; }
+.row.now { background: var(--pick); border: 1px solid var(--night); border-radius: 12px; padding-block: 20px; } .row.now + .row { border-top-color: transparent; } .row.now .meta { background: var(--night); color: #fff; font-weight: 600; padding: 8px 18px; border-radius: 8px; }
+.fold { margin-top: 0; } .fold .plan, .fold .backup, .fold .calc { margin: 0; padding: 4px 4px 24px; border: 0; } .plan + .fold { margin-top: 0; }
+@media (max-width: 720px) { .mylevel span { display: none; } .top .mylevel { margin-left: auto; } .top .mylevel:not([hidden]) + .noise { margin-left: 0; } .tabs small { font-size: .75rem; } }
+#gloss:empty { display: none; }

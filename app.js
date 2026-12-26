@@ -33,7 +33,9 @@ const topic = {};
 const topicOf = (kind, list) => list[topic[kind] ?? Math.floor(today() / 2) % main(list).length];
 const topicPicker = (kind, list) => `<div class="topics" role="group" aria-label="Mavzu">${list.map((t, i) =>
   `<button data-topic="${i}" data-kind="${kind}" aria-pressed="${t === topicOf(kind, list)}">${t.title}</button>`).join("")}</div>`;
-const steps = () => topicOf("speaking", SPEAKING).steps;
+// Speaking parts up to the learner's level, or the whole exam
+let fullTalk = false;
+const steps = () => topicOf("speaking", SPEAKING).steps.filter(s => fullTalk || !LV.includes(s.level) || LV.indexOf(s.level) <= LV.indexOf(level()));
 
 let session = null, ticker = null, talk = null;
 
@@ -41,8 +43,11 @@ function show(html, page) {
   app.innerHTML = html;
   document.body.dataset.page = page;
   document.querySelectorAll("nav a").forEach(a => a.toggleAttribute("aria-current", (location.hash + "/").startsWith(a.getAttribute("href") + "/")));
-  const n = mistakes().length, badge = $("#count");
-  badge.hidden = !n; badge.textContent = n;
+  const n = mistakes().length, count = $("#count");
+  count.hidden = !n; count.textContent = n;
+  const mine = level(), chip = $("#mylevel");
+  document.body.classList.toggle("first", !mine); // no menu until the level is known
+  chip.hidden = !mine; chip.innerHTML = mine ? `<span>Daraja</span> ${badge(mine)}` : ""; chip.setAttribute("aria-label", `Darajangiz ${mine}. O‘zgartirish`);
 }
 
 /* ---------- Arabic voice ---------- */
@@ -123,56 +128,62 @@ function drawFamily(i) {
 
 /* ---------- Today: a plan with all kinds of work ---------- */
 function tasksFor(d) {
-  const pool = main(SETS).filter(canUse), set = pool[d % pool.length], speak = d % 2 === 1, due = queue().length;
+  const mine = SETS.filter(s => s.level === level() && canUse(s)), pool = [...main(mine), ...mine.filter(s => !s.theme)], set = pool[d % pool.length], letter = topicOf("writing", WRITING).tasks.find(t => t.level === level()), speak = d % 2 === 1, due = queue().length;
   return [
     { key: "words", title: "So‘zlarni takrorlash", note: due ? `Bugun ${due} ta so‘z navbatda` : "Bugunga so‘z qolmadi", href: "#/words", min: 5 },
-    { key: "input", title: set.type === "read" ? "Matn o‘qish" : "Tinglash", note: `${set.title}, ${set.level}`, set: set.id, min: 7 },
+    { key: "input", title: set.type === "read" ? "Matn o‘qish" : "Tinglash", note: set.title, set: set.id, min: 7 },
     { key: "grammar", title: "Grammatika", note: "5 ta savol, izohi darhol chiqadi", set: "daily-g", min: 5 },
     speak ? { key: "output", title: "Gapirish", note: `${topicOf("speaking", SPEAKING).title}, ovozingizni yozib tinglang`, href: "#/speaking", min: 12 }
-      : { key: "output", title: "Yozish", note: `${topicOf("writing", WRITING).title}, 50 so‘zli xat`, href: "#/writing", min: 10 }
+      : { key: "output", title: "Yozish", note: `${letter.title}: ${topicOf("writing", WRITING).title}, ${letter.target}`, href: "#/writing", min: { B1: 10, B2: 25, C1: 35 }[level()] }
   ];
 }
 function todayPage() {
-  const d = today(), log = store.get("log", {}), done = log[d] || [], plan = store.get("plan", {}), tasks = tasksFor(d);
+  const d = today(), log = store.get("log", {}), done = log[d] || [], plan = store.get("plan", {}), tasks = tasksFor(d), now = tasks.find(t => !done.includes(t.key));
   const left = plan.date ? Math.round((Date.parse(plan.date) - d * 864e5) / 864e5) : null;
   const monday = d - (d + 3) % 7; // day 0 (1970-01-01) was a Thursday
   const days = ["Du", "Se", "Cho", "Pa", "Ju", "Sha", "Ya"];
   show(`<div class="wrap narrow">
     <h1>Bugun</h1>
-    <p class="lead">${left > 0 ? `Imtihongacha ${left} kun. ` : left === 0 ? "Imtihon bugun. Omad! " : ""}${plan.when ? `Rejangiz: ${WHEN[plan.when].toLowerCase()} shug‘ullanish.` : "To‘rt xil mashq, jami yarim soatcha. Vaqtingiz kam bo‘lsa, bittasidan boshlang."}</p>
-    ${tasks.map(t => `<${t.href ? `a href="${t.href}"` : `button data-set="${t.set}" data-key="${t.key}"`} class="row ${done.includes(t.key) ? "done" : ""}">
-      <span class="tick">${STAR}</span><span><strong>${t.title}</strong><small>${t.note}</small></span><span class="meta">${done.includes(t.key) ? "Bajarildi" : `${t.min} daqiqa`}</span></${t.href ? "a" : "button"}>`).join("")}
+    <p class="lead">${left > 0 ? `Imtihongacha ${left} kun. ` : left === 0 ? "Imtihon bugun. Omad! " : ""}${plan.when ? `Rejangiz: ${WHEN[plan.when].toLowerCase()} shug‘ullanish.` : "To‘rtta mashq, hammasi darajangizga mos. Vaqtingiz kam bo‘lsa, bittasini bajaring."}</p>
+    ${tasks.map(t => `<${t.href ? `a href="${t.href}"` : `button data-set="${t.set}" data-key="${t.key}"`} class="row ${done.includes(t.key) ? "done" : ""} ${t === now ? "now" : ""}">
+      <span class="tick">${STAR}</span><span><strong>${t.title}</strong><small>${t.note}${done.includes(t.key) ? "" : `, ${t.min} daqiqa`}</small></span><span class="meta">${done.includes(t.key) ? "Bajarildi" : t === now ? "Boshlash" : ""}</span></${t.href ? "a" : "button"}>`).join("")}
     <div class="week" role="img" aria-label="Shu hafta ${days.filter((_, i) => (log[monday + i] || []).length).length} kun shug‘ullandingiz">${days.map((n, i) =>
       `<span class="${(log[monday + i] || []).length ? "on" : ""} ${monday + i === d ? "now" : ""}">${STAR}<small>${n}</small></span>`).join("")}</div>
-    <form class="plan" id="plan"><h2>Rejangiz</h2>
+    ${now ? "" : `<p class="why">Bugungi mashqlar tugadi. Yana xohlasangiz, <a href="#/articles">maqola o‘qing</a> yoki <a href="#/practice">mashq tanlang</a>.</p>`}
+    <details class="fold"><summary>Imtihon sanasi va vaqt rejasi</summary><form class="plan" id="plan">
       <p>Aniq vaqt belgilang: «qachondir» degan reja odatda bajarilmaydi.</p>
       <label>Imtihon sanasi<input type="date" name="date" value="${plan.date || ""}"></label>
       <label>Qachon shug‘ullanasiz?<select name="when"><option value="">Tanlang</option>${Object.entries(WHEN).map(([k, v]) => `<option value="${k}" ${plan.when === k ? "selected" : ""}>${v}</option>`).join("")}</select></label>
-      <button class="btn ghost">Saqlash</button></form>
+      <button class="btn ghost">Saqlash</button></form></details>
     ${backupBox()}
   </div>`, "today");
 }
 const WHEN = { morning: "Ertalab, nonushtadan keyin", lunch: "Tushlikdan keyin", evening: "Kechki ovqatdan keyin", night: "Uxlashdan oldin" };
 
 /* ---------- Practice list ---------- */
+let viewLv = null; // the level open on the practice page, when it is not the learner's own
 function practice() {
-  const row = (attr, title, note, meta) => `<${attr.startsWith("href") ? "a" : "button"} class="row" ${attr}><span><strong>${title}</strong><small>${note}</small></span><span class="meta">${meta}</span></${attr.startsWith("href") ? "a" : "button"}>`;
-  const rows = list => list.map(s => row(`data-set="${s.id}"`, s.title, canUse(s) ? `${s.questions.length} ta savol` : "Bu qurilmada arabcha ovoz yo‘q", s.level)).join("");
-  const sets = t => { const all = SETS.filter(s => s.type === t), other = all.filter(s => !s.theme);
-    return `${rows(main(all))}<details class="more"><summary>Umumiy mavzular <small>${other.length} ta, imtihonda ular ham chiqadi</small></summary>${rows(other)}</details>`; };
+  const lv = viewLv || level(), solved = store.get("solved", {});
+  const row = (attr, title, note, meta = "", done = false) => { const tag = attr.startsWith("href") ? "a" : "button"; return `<${tag} class="row ${done ? "done" : ""}" ${attr}><span class="tick">${STAR}</span><span><strong>${title}</strong><small>${note}</small></span><span class="meta">${meta}</span></${tag}>`; };
+  const score = (key, n) => solved[key] === undefined ? `${n} ta savol` : `${n} tadan ${solved[key]} ta to‘g‘ri`;
+  const rows = t => { const all = SETS.filter(s => s.type === t && s.level === lv);
+    return [...main(all), ...all.filter(s => !s.theme)].map(s => row(`data-set="${s.id}"`, s.title, canUse(s) ? score(s.id, s.questions.length) : "Bu qurilmada arabcha ovoz yo‘q", badge(lv), solved[s.id] !== undefined)).join(""); };
+  const rules = lv === "B1" ? "B1" : "B2", letter = WRITING[0].tasks.find(t => t.level === lv);
   show(`<div class="wrap narrow">
     <h1>Mashqlar</h1>
-    ${row('href="#/mock"', "Sinov imtihoni", "Rasmiy namuna tuzilishida: 35 tinglash, 35 o‘qish", "45 + 60 daqiqa")}
-    <fieldset class="mode"><legend>Qanday ishlaysiz?</legend>
+    <div class="tabs" role="group" aria-label="Daraja">${LV.map(l => `<button data-view="${l}" aria-pressed="${l === lv}">${l}<small>${l === level() ? "Sizning darajangiz" : LV.indexOf(l) < LV.indexOf(level()) ? "Osonroq" : "Qiyinroq"}</small></button>`).join("")}</div>
+    <h2>O‘qish</h2>${rows("read")}${row('href="#/articles"', "Maqolalar", "Uzunroq matnlar: tarjima, lug‘at va ovoz bilan", `${ARTICLES.filter(a => a.level === lv).length} ta ${badge(lv)}`)}
+    <h2>Tinglash</h2>${rows("listen")}
+    <h2>Grammatika</h2>${lv === "C1" ? `<p class="hint">C1 uchun alohida qoidalar hali yo‘q. Eng qiyinlari shular:</p>` : ""}
+    ${GRAMMAR.map(g => [g, g.questions.filter(q => q.level === rules).length]).filter(x => x[1]).map(([g, n]) => row(`data-set="${g.id}" data-lv="${rules}"`, g.title, score(`${g.id}-${rules}`, n), badge(rules), solved[`${g.id}-${rules}`] !== undefined)).join("")}
+    ${lv === level() ? `<h2>Yozish va gapirish</h2>${row('href="#/writing"', letter.title, `${letter.target}, ${WRITING.length} xil mavzu`, badge(lv))}${row('href="#/speaking"', "Suhbat", `Darajangizga mos savollar, ${SPEAKING.length} xil mavzu`, badge(lv))}` : ""}
+    <fieldset class="mode"><legend>O‘qish va tinglash mashqlari qanday ochilsin?</legend>
       <label><input type="radio" name="help" value="1" ${store.get("help", true) ? "checked" : ""}><span><b>Yordam bilan</b> Harakatlar va lug‘at bor, vaqt cheklanmagan</span></label>
       <label><input type="radio" name="help" value="" ${store.get("help", true) ? "" : "checked"}><span><b>Imtihondagidek</b> Harakatsiz matn, lug‘atsiz, vaqt bilan</span></label></fieldset>
-    <h2>O‘qish</h2>${row('href="#/articles"', "Maqolalar", "Uzunroq matnlar: tarjima, lug‘at va ovoz bilan", `${ARTICLES.length} ta`)}${sets("read")}
-    <h2>Tinglash</h2>${sets("listen")}
-    <h2>Grammatika</h2>${GRAMMAR.map(g => row(`data-set="${g.id}"`, g.title, `${g.questions.length} ta savol, izohi darhol chiqadi`, "B1–B2")).join("")}
-    <h2>Yozish va gapirish</h2>${row('href="#/writing"', "Uchta matn", `2 ta xat va maqola, ${WRITING.length} xil mavzu`, "60 daqiqa")}${row('href="#/speaking"', "To‘rt qismli suhbat", `Vaqt imtihondagidek, ${SPEAKING.length} xil mavzu`, "15 daqiqa")}
-    <section class="calc"><h2>Daraja kalkulyatori</h2><p>To‘rt bo‘lim ballini kiriting (0–75). Zaif bo‘limni kuchlisi qoplashi mumkin.</p>
+    <h2>O‘zingizni sinang</h2>${row('href="#/mock"', "Sinov imtihoni", "Hamma daraja uchun bitta test: 35 tinglash, 35 o‘qish, 45 + 60 daqiqa", LV.map(badge).join(" "))}
+    <details class="fold"><summary>Daraja kalkulyatori</summary><section class="calc"><p>To‘rt bo‘lim ballini kiriting (0–75). Zaif bo‘limni kuchlisi qoplashi mumkin.</p>
       <div>${["Tinglash", "O‘qish", "Yozish", "Gapirish"].map(n => `<label>${n}<input type="number" min="0" max="75" inputmode="numeric" data-calc></label>`).join("")}</div>
-      <p id="level" role="status"></p></section>
+      <p id="level" role="status"></p></section></details>
   </div>`, "practice");
 }
 function calc() {
@@ -188,17 +199,18 @@ function calc() {
 function start(items, opt = {}) {
   if (!items.length) return;
   hush();
-  session = { items, at: 0, picks: {}, marked: {}, cut: {}, plays: {}, help: store.get("help", true), harakat: true, key: opt.key,
+  session = { items, place: !!opt.place, solve: opt.solve, at: 0, picks: {}, marked: {}, cut: {}, plays: {}, help: !opt.place && store.get("help", true), harakat: true, key: opt.key,
     instant: items.every(x => x.set.type === "grammar"), end: Date.now() + items.length * PACE * 1000, done: false };
   if (location.hash === "#/test") route(); else location.hash = "#/test";
 }
-function startSet(id, key) {
+function startSet(id, key, lv) {
   if (id === "daily-g") {
-    const g = ALL.filter(x => x.set.type === "grammar"), from = today() % Math.ceil(g.length / 5) * 5;
+    // B1 stays with its own rules; higher levels meet the harder ones first
+    const all = ALL.filter(x => x.set.type === "grammar"), g = [...all.filter(x => level() !== "B1" && x.q.level !== "B1"), ...all.filter(x => x.q.level === "B1")], from = today() % Math.ceil(g.length / 5) * 5;
     return start(g.slice(from, from + 5), { key });
   }
   const set = [...TEXTS, ...GRAMMAR].find(s => s.id === id);
-  start(set.questions.map(q => ({ q, set })), { key: key || (set.type === "grammar" ? "grammar" : "input") });
+  start(set.questions.filter(q => !lv || q.level === lv).map(q => ({ q, set })), { solve: lv ? `${id}-${lv}` : id, key: key || (set.type === "grammar" ? "grammar" : "input") });
 }
 const secondsLeft = () => Math.max(0, Math.ceil((session.end - Date.now()) / 1000));
 
@@ -211,11 +223,11 @@ const passage = (set, full, harakat) => ar(full ? tokens(set.text, set, harakat)
 const harakatBtn = on => `<button class="link" data-act="harakat" aria-pressed="${on}">${on ? "Harakatlarni yashirish" : "Harakatlarni ko‘rsatish"}</button>`;
 
 function source({ set }) {
-  if (set.type === "read") return `<section class="source"><div class="tools"><span>${set.title}, ${set.level}</span>${session.help ? harakatBtn(session.harakat) : ""}</div>
+  if (set.type === "read") return `<section class="source"><div class="tools"><span>${set.title} ${session.place ? "" : badge(set.level)}</span>${session.help ? harakatBtn(session.harakat) : ""}</div>
     ${passage(set, session.help, session.harakat)}<div id="gloss" role="status">${session.help ? "<small>Tagi chizilgan so‘zni bossangiz, ma’nosi chiqadi.</small>" : ""}</div></section>`;
   if (set.type === "listen") {
     const n = session.plays[set.id] || 0, max = session.help ? Infinity : 2, ok = set.audio || voice();
-    return `<section class="source listen"><div class="tools"><span>${set.title}, ${set.level}</span></div>
+    return `<section class="source listen"><div class="tools"><span>${set.title} ${badge(set.level)}</span></div>
       <button class="play" data-act="play" ${n >= max || !ok ? "disabled" : ""}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg>${n ? "Yana tinglash" : "Tinglash"}</button>
       <p>${!ok ? "Bu qurilmada arabcha ovoz topilmadi. Matnni telefonda tinglab ko‘ring yoki tizim sozlamalaridan arabcha ovoz qo‘shing." : session.help ? "Istagancha tinglashingiz mumkin. Matn javobdan keyin ochiladi." : `Imtihondagidek 2 marta: ${Math.max(0, 2 - n)} ta qoldi.`}</p></section>`;
   }
@@ -224,19 +236,19 @@ function source({ set }) {
 
 function test() {
   if (!session || session.done) { location.replace("#/practice"); return; }
-  const { items, at, picks, marked, cut, instant, help } = session, item = items[at], q = item.q;
-  const cuts = cut[q.id] || [], chosen = picks[q.id], shown = instant && chosen !== undefined, src = source(item), timed = !help && !instant;
+  const { items, at, picks, marked, cut, instant, help, place } = session, item = items[at], q = item.q;
+  const cuts = cut[q.id] || [], chosen = picks[q.id], shown = instant && chosen !== undefined, src = source(item), timed = !help && !instant && !place;
   show(`<div class="wrap ${src ? "split" : "narrow"} test">
-    <div class="bar"><span>${at + 1} / ${items.length}</span>${timed ? `<time id="time">${clock(secondsLeft())}</time>` : ""}
-      ${instant ? `<span>${q.rule && shown ? mix(q.rule) : ""}</span>` : `<button class="link" data-act="mark" aria-pressed="${!!marked[q.id]}">${marked[q.id] ? "Belgilandi" : "Keyin qaytish"}</button>`}</div>
+    <div class="bar"><span>${place ? `${Math.floor(at / 3) + 1}-matn, ${at % 3 + 1}-savol` : `${at + 1}-savol, jami ${items.length} ta`}</span>${timed ? `<time id="time">${clock(secondsLeft())}</time>` : ""}
+      ${instant ? `<span>${q.rule && shown ? mix(q.rule) : ""} ${badge(levelOf(item))}</span>` : place ? `<a href="#/level">To‘xtatish</a>` : `<button class="link" data-act="mark" aria-pressed="${!!marked[q.id]}">${marked[q.id] ? "Belgilandi" : "Keyin qaytish"}</button>`}</div>
     ${src}
     <section class="ask"><h1 class="q" lang="ar" dir="rtl">${q.q}</h1>
     <div class="options" dir="rtl">${q.o.map((o, i) => `<div class="optline ${cuts.includes(i) ? "cut" : ""}">
       <button class="opt ${shown ? (i === q.a ? "right" : i === chosen ? "wrong" : "") : chosen === i ? "picked" : ""}" data-pick="${i}" aria-pressed="${chosen === i}" ${shown ? "disabled" : ""}><i>${LETTERS[i]}</i><span lang="ar">${o}</span></button>
-      ${instant ? "" : `<button class="x" data-cut="${i}" aria-pressed="${cuts.includes(i)}" aria-label="${LETTERS[i]} variantni chiqarib tashlash" title="Chiqarib tashlash">✕</button>`}</div>`).join("")}</div>
+      ${instant || place ? "" : `<button class="x" data-cut="${i}" aria-pressed="${cuts.includes(i)}" aria-label="${LETTERS[i]} variantni chiqarib tashlash" title="Chiqarib tashlash">✕</button>`}</div>`).join("")}</div>
     ${shown ? `<div class="why" role="status">${chosen !== q.a ? `<p>${mix(q.why[chosen])}</p>` : ""}<p>${mix(q.why[q.a])}</p></div>` : ""}
-    ${instant ? "" : `<div class="dots">${items.map((x, i) => `<button data-go="${i}" class="${picks[x.q.id] !== undefined ? "has" : ""} ${marked[x.q.id] ? "flag" : ""}" ${i === at ? 'aria-current="step"' : ""} aria-label="${i + 1}-savol${marked[x.q.id] ? ", belgilangan" : ""}">${i + 1}</button>`).join("")}</div>`}
-    <div class="foot">${instant ? "<span></span>" : `<button class="btn ghost" data-act="prev" ${at ? "" : "disabled"}>Oldingi</button>`}
+    ${instant || place ? "" : `<div class="dots">${items.map((x, i) => `<button data-go="${i}" class="${picks[x.q.id] !== undefined ? "has" : ""} ${marked[x.q.id] ? "flag" : ""}" ${i === at ? 'aria-current="step"' : ""} aria-label="${i + 1}-savol${marked[x.q.id] ? ", belgilangan" : ""}">${i + 1}</button>`).join("")}</div>`}
+    ${place ? `<p class="hint">Bilmasangiz, taxmin qilmang: javobsiz «Keyingi»ni bosing.</p>` : ""}<div class="foot">${instant ? "<span></span>" : `<button class="btn ghost" data-act="prev" ${at ? "" : "disabled"}>Oldingi</button>`}
       ${at < items.length - 1 ? `<button class="btn" data-act="next" ${instant && !shown ? "disabled" : ""}>Keyingi</button>` : `<button class="btn" data-act="finish" ${instant && !shown ? "disabled" : ""}>Yakunlash</button>`}</div>
     <p id="warn" role="status"></p></section>
   </div>`, "test");
@@ -254,6 +266,7 @@ function finish() {
   session.items.forEach(({ q }) => session.picks[q.id] === q.a ? bad.delete(q.id) : bad.add(q.id));
   store.set("mistakes", [...bad]);
   if (session.key) markDone(session.key);
+  if (session.solve) store.set("solved", { ...store.get("solved", {}), [session.solve]: session.items.filter(x => session.picks[x.q.id] === x.q.a).length });
   location.hash = "#/result";
 }
 
@@ -270,11 +283,11 @@ function result() {
       ${items.map((x, i) => `<button class="star ${ok(x) ? "on" : ""}" style="left:${pts[i][0]}%;top:${pts[i][1] / .8}%" data-jump="${x.q.id}" aria-label="${i + 1}-savol: ${ok(x) ? "to‘g‘ri" : "takrorlash kerak"}">${STAR}<b>${i + 1}</b></button>`).join("")}</div>
     </div></section>
     <div class="wrap narrow review">
-    ${sets.filter(s => s.text).map(s => `<section class="source" data-src="${s.id}"><div class="tools"><h2>${s.title}</h2>${harakatBtn(true)}</div>
+    ${sets.filter(s => s.text).map(s => `<section class="source" data-src="${s.id}"><div class="tools"><h2>${s.title} ${badge(s.level)}</h2>${harakatBtn(true)}</div>
       ${passage(s, true, true)}<div class="gloss" role="status"><small>Tagi chizilgan so‘zni bossangiz, ma’nosi chiqadi.</small></div>
       ${s.audio || voice() ? `<button class="btn ghost" data-shadow="${s.id}">Tinglab, ortidan takrorlash</button>` : ""}${s.src ? `<p class="hint">Manba: ${s.src}.</p>` : ""}</section>`).join("")}
     <h2>Izohlar</h2>${items.map((x, i) => reviewItem(x.q, picks[x.q.id], i + 1)).join("")}
-    <div class="foot"><a class="btn ghost" href="#/today">Bugungi reja</a>${mistakes().length ? `<button class="btn" data-act="retry">Xatolarni qayta ishlash</button>` : `<a class="btn" href="#/practice">Boshqa mashq</a>`}</div></div>`, "result");
+    <div class="foot">${session.place ? `<a class="btn" href="#/level">Daraja tanlash</a>` : `<a class="btn ghost" href="#/today">Bugungi reja</a>`}${session.place ? "" : mistakes().length ? `<button class="btn" data-act="retry">Xatolarni qayta ishlash</button>` : `<a class="btn" href="#/practice">Boshqa mashq</a>`}</div></div>`, "result");
 }
 function reviewItem(q, chosen, n) {
   const good = chosen === q.a;
@@ -292,7 +305,7 @@ function mistakesPage() {
   const list = pick(mistakes());
   show(`<div class="wrap narrow review"><h1>Xatolarim</h1>${list.length
     ? `<p class="lead">Savol to‘g‘ri javob berganingizcha shu yerda turadi. Ertaga qayta ishlasangiz, bugungidan foydaliroq.</p><button class="btn" data-act="retry">Qayta ishlash</button>
-       ${list.map(({ q, set }) => `<details><summary><span>${mix(q.rule || set.title)}</span><small>${{ read: "O‘qish", listen: "Tinglash", grammar: "Grammatika" }[set.type]}</small></summary>${reviewItem(q)}</details>`).join("")}`
+       ${list.map(({ q, set }) => `<details><summary>${badge(levelOf({ q, set }))} <span>${mix(q.rule || set.title)}</span><small>${{ read: "O‘qish", listen: "Tinglash", grammar: "Grammatika" }[set.type]}</small></summary>${reviewItem(q)}</details>`).join("")}`
     : `<p class="lead">Hozircha xato yo‘q. Adashgan har bir savolingiz izohi bilan shu yerga tushadi.</p><a class="btn" href="#/practice">Mashq tanlash</a>`}</div>`, "mistakes");
 }
 
@@ -341,16 +354,16 @@ const writingTask = id => WRITING.flatMap(w => w.tasks).find(t => t.id === id);
 function writing() {
   const drafts = store.get("drafts", {}), w = topicOf("writing", WRITING);
   show(`<div class="wrap narrow writing"><h1>Yozish</h1>
-    <p class="lead">Imtihonda uchala matnga 60 daqiqa beriladi: ikki xatga 25, maqolaga 35 daqiqa. Bugun bittasini yozsangiz ham bo‘ladi. Matnlar shu qurilmada saqlanadi.</p>
-    <p class="wclock" id="wclock"></p>
-    ${topicPicker("writing", WRITING)}
+    <p class="lead">Imtihonda uchala matnga 60 daqiqa beriladi. Hozir darajangizga mos bittasini yozing. Matningiz shu qurilmada saqlanadi.</p>
+        ${topicPicker("writing", WRITING)}
     <h2>Sizga kelgan xat</h2>${ar(w.mail, "p", "text mail")}
-    ${w.tasks.map(t => `<section class="task"><div class="tools"><h2>${t.title}</h2><span>${t.level}, ${t.target}</span></div>
+    ${byLevel(w.tasks, t => `<section class="task"><div class="tools"><h2>${t.title}</h2><span>${badge(t.level)} ${t.target}</span></div>
       <p>${t.ask.replace(/«([^»]*[\u0600-\u06FF][^»]*)»/, (_, x) => ar(`«${x}»`))}</p>
       <details><summary>Foydali iboralar</summary><ul class="phr">${t.phrases.map(p => `<li>${ar(p[0])}<span>${p[1]}</span></li>`).join("")}</ul><p>Tayyor iboralar foydali. Yodlangan tayyor matn esa imtihonda 0 ball oladi.</p></details>
       <label class="vh" for="${t.id}">${t.title}</label><textarea id="${t.id}" lang="ar" dir="rtl" rows="${t.max <= 60 ? 5 : 10}" spellcheck="false" placeholder="اكتب هنا"></textarea>
       <p class="count" id="${t.id}-n"></p>
-      <button class="btn ghost" data-check="${t.id}">Matnni tekshirish</button><div id="${t.id}-c"></div></section>`).join("")}</div>`, "writing");
+      <button class="btn ghost" data-check="${t.id}">Matnni tekshirish</button><div id="${t.id}-c"></div></section>`)}
+    <h2>Imtihondagidek vaqt bilan</h2><p class="hint">Uchala matnni ketma-ket yozmoqchi bo‘lsangiz, soatni yoqing: ikki xatga 25, maqolaga 35 daqiqa.</p><p class="wclock" id="wclock"></p></div>`, "writing");
   w.tasks.forEach(t => { $("#" + t.id).value = drafts[t.id] || ""; showCount(t); });
   writingClock();
 }
@@ -389,9 +402,10 @@ function stopTalk() {
 function speaking() {
   stopTalk(); talk = null;
   show(`<div class="wrap narrow"><h1>Gapirish</h1>
-    <p class="lead">8 qadam, 4 qism. Vaqt imtihondagidek: 1-qismda tayyorgarlik yo‘q, 2 va 3-qismda 1 daqiqadan bor. Ovozingiz faqat shu sahifada turadi, hech qayerga yuborilmaydi.</p>
+    <p class="lead">${steps().length} ta savolga birin-ketin javob berasiz, vaqtni sayt o‘zi yuritadi. Ovozingiz faqat shu sahifada turadi, hech qayerga yuborilmaydi.</p>
     ${topicPicker("speaking", SPEAKING)}
-    <ul class="facts"><li>To‘xtab qolsangiz, misol yoki shaxsiy tajriba qo‘shing.</li><li>2-qismda rasmni tasvirlamang, savollarga javob bering.</li><li>3-qismda har ikki tomondan 2 tadan band ayting.</li></ul>
+    ${level() === "C1" ? "" : `<fieldset class="mode"><legend>Qaysi savollar?</legend><label><input type="radio" name="talk" value="" ${fullTalk ? "" : "checked"}><span><b>Darajamga mos</b> ${level() === "B1" ? "1-qism: o‘zingiz haqingizda va rasmlar" : "1 va 2-qism: tanish mavzular va hikoya"}</span></label><label><input type="radio" name="talk" value="1" ${fullTalk ? "checked" : ""}><span><b>To‘liq imtihon</b> 4 qismning hammasi, bahsli mavzu bilan</span></label></fieldset>`}
+    <ul class="facts"><li>To‘xtab qolsangiz, misol yoki shaxsiy tajriba qo‘shing.</li>${steps().some(s => s.part === "2") ? "<li>2-qismda oldin 1 daqiqa tayyorlanasiz. Har uch savolga javob bering.</li>" : ""}${steps().some(s => s.part === "3") ? "<li>3-qismda har ikki tomondan 2 tadan band ayting.</li>" : ""}</ul>
     <div class="foot"><button class="btn" data-talk="mic">Mikrofon bilan boshlash</button><button class="btn ghost" data-talk="nomic">Yozib olmasdan mashq qilish</button></div></div>`, "speaking");
 }
 async function startTalk(mic) {
@@ -404,7 +418,7 @@ async function startTalk(mic) {
 function stage(phase) {
   const s = steps()[talk.at], secs = phase === "prep" ? s.prep : s.answer;
   talk.phase = phase; talk.end = Date.now() + secs * 1000;
-  show(`<div class="wrap narrow talk"><div class="bar"><span>${s.part}-qism, ${s.level}</span><time id="ttime">${clock(secs)}</time><span>${talk.at + 1} / ${steps().length}</span></div>
+  show(`<div class="wrap narrow talk"><div class="bar"><span>${s.part}-qism ${LV.includes(s.level) ? badge(s.level) : s.level}</span><time id="ttime">${clock(secs)}</time><span>${talk.at + 1} / ${steps().length}</span></div>
     <p class="phase ${phase}">${phase === "prep" ? "Tayyorlaning" : talk.stream ? "Gapiring, ovoz yozilmoqda" : "Gapiring"}</p>
     ${s.pics ? `<div class="pics">${PICS[s.pics]}</div>` : ""}${s.q.map(t => ar(t, "p", "q")).join("")}
     ${s.pro ? `<div class="sides" dir="rtl"><div><h3 lang="ar">مع</h3><ul lang="ar">${s.pro.map(x => `<li>${x}</li>`).join("")}</ul></div><div><h3 lang="ar">ضد</h3><ul lang="ar">${s.con.map(x => `<li>${x}</li>`).join("")}</ul></div></div>` : ""}
@@ -446,7 +460,10 @@ document.addEventListener("click", e => {
   const b = e.target.closest("button"); if (!b) return;
   const d = b.dataset, page = document.body.dataset.page;
   if (d.fam) { drawFamily(+d.fam); $(`[data-fam="${d.fam}"]`).focus(); }
-  else if (d.set) startSet(d.set, d.key);
+  else if (d.level) setLevel(d.level);
+  else if (d.view) { viewLv = d.view; practice(); $(`[data-view="${d.view}"]`).focus({ preventScroll: true }); }
+  else if (d.act === "place") startPlace();
+  else if (d.set) startSet(d.set, d.key, d.lv);
   else if (d.act === "retry") start(pick(mistakes()));
   else if (d.jump) { const r = document.getElementById("r-" + d.jump); r.scrollIntoView(); r.focus({ preventScroll: true }); }
   else if (d.gloss) {
@@ -497,9 +514,10 @@ document.addEventListener("click", e => {
     else if (d.act === "play") { if (say(set.text, set.audio)) session.plays[set.id] = (session.plays[set.id] || 0) + 1; focus = '[data-act="play"]'; }
     else if (d.act === "harakat") { session.harakat = !session.harakat; focus = '[data-act="harakat"]'; }
     else if (d.act === "mark") { session.marked[q.id] = !session.marked[q.id]; focus = '[data-act="mark"]'; }
-    else if (d.act === "next") session.at++;
+    else if (d.act === "next") { if (session.place && placeOver()) return finishPlace(); session.at++; }
     else if (d.act === "prev") session.at--;
     else if (d.act === "finish") {
+      if (session.place) return finishPlace();
       const blank = session.items.filter(x => session.picks[x.q.id] === undefined).length;
       if (blank && !session.warned) {
         session.warned = true;
@@ -518,6 +536,7 @@ document.addEventListener("input", e => {
   const t = e.target;
   if (t.matches("[data-calc]")) calc();
   if (t.name === "help") store.set("help", !!t.value);
+  if (t.name === "talk") { fullTalk = !!t.value; speaking(); $("[name=talk]:checked").focus({ preventScroll: true }); }
   if (t.tagName === "TEXTAREA") { store.set("drafts", { ...store.get("drafts", {}), [t.id]: t.value }); showCount(writingTask(t.id)); }
 });
 document.addEventListener("submit", e => {
@@ -527,8 +546,8 @@ document.addEventListener("submit", e => {
   todayPage(); scrollTo(0, 0); app.focus({ preventScroll: true });
 });
 
-const ROUTES = { "": home, "#/": home, "#/today": todayPage, "#/practice": practice, "#/test": test, "#/result": result, "#/mistakes": mistakesPage, "#/words": words, "#/writing": writing, "#/speaking": speaking, "#/mock": mockPage, "#/articles": articles };
-function route() { clearInterval(ticker); hush(); stopTalk(); open = false; const id = location.hash.match(/^#\/articles\/(\w+)$/)?.[1]; id ? article(id) : (ROUTES[location.hash] || home)(); scrollTo(0, 0); }
+const ROUTES = { "": home, "#/": home, "#/today": todayPage, "#/practice": practice, "#/test": test, "#/result": result, "#/mistakes": mistakesPage, "#/words": words, "#/writing": writing, "#/speaking": speaking, "#/mock": mockPage, "#/articles": articles, "#/level": levelPage };
+function route() { clearInterval(ticker); hush(); stopTalk(); open = false; const id = location.hash.match(/^#\/articles\/(\w+)$/)?.[1], testing = session?.place && location.hash === (session.done ? "#/result" : "#/test"); !level() && !testing ? levelPage() : id ? article(id) : (ROUTES[location.hash] || home)(); scrollTo(0, 0); }
 addEventListener("hashchange", () => { if (location.hash === "#app") return app.focus(); route(); app.focus({ preventScroll: true }); });
 // The voice list can arrive late: refresh pages that depend on it
 window.speechSynthesis?.addEventListener?.("voiceschanged", () => { if (["today", "practice", "test", "words"].includes(document.body.dataset.page) && [document.body, app].includes(document.activeElement)) route(); });

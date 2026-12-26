@@ -15,6 +15,8 @@ for (const q of questions) {
   const right = q.why.map((w, i) => w.startsWith("To‘g‘ri.") ? i : -1).filter(i => i >= 0);
   if (right.length !== 1 || right[0] !== q.a) fail(q.id, `answer ${q.a}, explained as ${right}`);
 }
+for (const s of SETS) if (!["B1", "B2", "C1"].includes(s.level)) fail(s.id, "no level");
+for (const q of GRAMMAR.flatMap(g => g.questions)) if (!["B1", "B2", "C1"].includes(q.level)) fail(q.id, "no level");
 for (const s of SETS) {
   const tokens = s.text.split(" ").map(bare);
   for (const k of Object.keys(s.gloss)) if (!tokens.includes(k)) fail(s.id, `gloss ${k} is not in the text`);
@@ -32,7 +34,7 @@ for (const a of ARTICLES) {
 for (const w of WORDS) if (!w.uz || !w.root || !w.ex || !w.exuz) fail(w.ar, "missing field");
 unique(WRITING.flatMap(w => w.tasks.map(t => t.id)), "writing id");
 for (const s of SPEAKING) if (s.steps.length !== 8) fail(s.title, "8 steps expected");
-const text = ["data.js", "articles.js", "mock-data.js", "mock.js", "reader.js"].map(f => fs.readFileSync(`${__dirname}/${f}`, "utf8")).join("\n");
+const text = ["data.js", "articles.js", "mock-data.js", "mock.js", "reader.js", "level.js"].map(f => fs.readFileSync(`${__dirname}/${f}`, "utf8")).join("\n");
 for (const m of text.matchAll(/[og]['`ʻʼ]/g)) fail("apostrophe", text.slice(m.index - 15, m.index + 10));
 
 // Mock exam: the agency's part sizes, valid answers, bank options used once
